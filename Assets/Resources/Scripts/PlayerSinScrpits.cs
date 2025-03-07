@@ -43,7 +43,7 @@ public class PlayerSinScrpits : MonoBehaviour {
         if(Condition.Compare("this.move==1",scopeList)){
                 Action.PlaySound("Footsteps",gameObject);
                 Action.Animation("1",gameObject);
-                Action.RotateTowardsMouse("this");
+                Action.RotateTowardsMouse("PlayerSinScrpits",scopeList);
         }
     }
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();

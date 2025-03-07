@@ -43,7 +43,7 @@
 				},
 				{
 					"When": ["this.move==1"],
-					"Do": ["PlaySound(Footsteps)", "Animation(1)", "RotateTowardsMouse(this)"]
+					"Do": ["PlaySound(Footsteps)", "Animation(1)", "RotateTowardsMouse(PlayerSinScrpits)"]
 				}
 			]
 		},{
