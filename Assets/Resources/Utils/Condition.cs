@@ -30,4 +30,16 @@ public static class Condition {
         script.GetType().GetField("Mouse" + type).SetValue(script, false);
         return value;
     }
+    public static bool MousePosition(out Vector3 worldPosition)
+    {
+        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+        RaycastHit hit;
+        if (Physics.Raycast(ray, out hit))
+        {
+            worldPosition = hit.point;
+            return true;
+        }
+        worldPosition = Vector3.zero;
+        return false;
+    }
 }
