@@ -108,7 +108,6 @@ GameObject:
   - component: {fileID: 1569959002012706888}
   - component: {fileID: 1833933073600456102}
   - component: {fileID: 2895854447714578336}
-  - component: {fileID: 9165379781359535244}
   m_Layer: 5
   m_Name: MenuCanvas
   m_TagString: Untagged
@@ -202,18 +201,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   paused: {fileID: 24500000, guid: 5b84db49d40ea449aa4f3e3bd229ab5b, type: 2}
   unpaused: {fileID: 24500003, guid: 5b84db49d40ea449aa4f3e3bd229ab5b, type: 2}
---- !u!114 &9165379781359535244
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 580883698527126199}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 19ed055c6eb86c94ba753f5adfd3bf80, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
   masterMixer: {fileID: 24100000, guid: 5b84db49d40ea449aa4f3e3bd229ab5b, type: 2}
 --- !u!1 &686873855716238321
 GameObject:
@@ -420,8 +407,8 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 9165379781359535244}
-        m_TargetAssemblyTypeName: MixLevels, Assembly-CSharp
+      - m_Target: {fileID: 2895854447714578336}
+        m_TargetAssemblyTypeName: MenuCanvas, Assembly-CSharp
         m_MethodName: SetMusicLvl
         m_Mode: 0
         m_Arguments:
@@ -1595,8 +1582,8 @@ MonoBehaviour:
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 9165379781359535244}
-        m_TargetAssemblyTypeName: MixLevels, Assembly-CSharp
+      - m_Target: {fileID: 2895854447714578336}
+        m_TargetAssemblyTypeName: MenuCanvas, Assembly-CSharp
         m_MethodName: SetSfxLvl
         m_Mode: 0
         m_Arguments:

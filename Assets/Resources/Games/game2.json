@@ -55,6 +55,13 @@
 		},{
 			"Name":"Environment",
 			"Prefab":"Environment"
+		},{
+			"Name":"NavMesh Surface",
+			"Prefab":"NavMesh Surface"
+		},{
+			"Name":"HellephantSpawner",
+			"Prefab":"HellephantSpawner"
 		}
+
 	]
 }

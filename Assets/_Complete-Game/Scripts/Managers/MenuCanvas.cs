@@ -6,12 +6,14 @@ using UnityEngine.Audio;
 using UnityEditor;
 #endif
 
-public class PauseManager : MonoBehaviour {
+public class MenuCanvas : MonoBehaviour {
 	
 	public AudioMixerSnapshot paused;
 	public AudioMixerSnapshot unpaused;
-	
-	Canvas canvas;
+
+    public AudioMixer masterMixer;
+
+    Canvas canvas;
 	
 	void Start()
 	{
@@ -56,4 +58,14 @@ public class PauseManager : MonoBehaviour {
 		Application.Quit();
 		#endif
 	}
+
+    public void SetSfxLvl(float sfxLvl)
+    {
+        masterMixer.SetFloat("sfxVol", sfxLvl);
+    }
+
+    public void SetMusicLvl(float musicLvl)
+    {
+        masterMixer.SetFloat("musicVol", musicLvl);
+    }
 }

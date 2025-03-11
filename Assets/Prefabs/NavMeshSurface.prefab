@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4331716824001043449}
   - component: {fileID: 2432276625328423458}
   m_Layer: 0
-  m_Name: NavMesh Surface
+  m_Name: NavMeshSurface
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
