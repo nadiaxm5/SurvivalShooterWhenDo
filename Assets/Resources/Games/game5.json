@@ -9,7 +9,7 @@
 	"Cast": [{
 			"Name":"PlayerSinScrpits",
 			"Prefab":"PlayerSinScripts",
-			"Properties": ["move=0", "delta=1", "desp=7", "time=1.0", "oneTouch=1.0", "playerHealth=100.0", "xObj=0.0", "zObj=0"],
+			"Properties": ["move=0", "delta=0.05", "desp=7", "time=1.0", "oneTouch=1.0", "playerHealth=100.0", "xObj=0.0", "zObj=0"],
 			"Script": [{
 					"Do": ["this.move=0", "Camera.x=this.x", "Camera.z=this.z-this.desp", "this.xObj=this.x", "this.zObj=this.z"]
 				},

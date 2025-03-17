@@ -4,7 +4,7 @@ using System.Collections.Generic;
 public class PlayerSinScrpits : MonoBehaviour {
     public bool Active = true;
     public float move=0f;
-    public float delta=1f;
+    public float delta=0.05f;
     public float desp=7f;
     public float time=1.0f;
     public float oneTouch=1.0f;
@@ -41,7 +41,7 @@ public class PlayerSinScrpits : MonoBehaviour {
     }
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void Awake() {
-        propertyList = Utils.CreateProperties("move=0;delta=1;desp=7;time=1.0;oneTouch=1.0;playerHealth=100.0;xObj=0.0;zObj=0");
+        propertyList = Utils.CreateProperties("move=0;delta=0.05;desp=7;time=1.0;oneTouch=1.0;playerHealth=100.0;xObj=0.0;zObj=0");
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
