@@ -57,6 +57,19 @@
 					"Do": ["this.playerX=PlayerSinScripts.Properties.desp", "this.playerZ=PlayerSinScripts.Properties.delta", "NavigateTo(playerX,playerZ,this.speed)"]
 				}
 			]
+		},{
+			"Name":"HellephantSpawnerSinScripts",
+			"Prefab":"HellephantSpawnerSinScripts",
+			"Position":[0.0,0.0,32.0],
+			"Rotation":[0.0,-130.0,0.0],
+			"Properties": ["spawnTime=150", "currentTime=0"],
+			"Script": [{
+					"Do": ["this.currentTime=this.currentTime+1"]
+				},{
+					"When": ["this.currentTime==this.spawnTime"],
+					"Do": ["this.currentTime=0", "Spawn(HellephantSinScripts, HellephantSpawnerSinScripts)"]
+				}
+			]
 		}
 	]
 }
