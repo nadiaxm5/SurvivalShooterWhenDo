@@ -43,8 +43,21 @@
 			"Name":"NavMeshSurface",
 			"Prefab":"NavMeshSurface"
 		},{
-			"Name":"HellephantSpawner",
-			"Prefab":"HellephantSpawner"
+			"Name":"Hellephant",
+			"Prefab":"Hellephant",
+			"Position":[0.0,0.0,32.0],
+			"Rotation":[0.0,-130.0,0.0]
+		},{
+			"Name":"HellephantSpawnerSinScripts",
+			"Prefab":"HellephantSpawnerSinScripts",
+			"Properties": ["spawnTime=150", "currentTime=0"],
+			"Script": [{
+					"Do": ["this.currentTime=this.currentTime+1"]
+				},{
+					"When": ["this.currentTime==this.spawnTime"],
+					"Do": ["this.currentTime=0", "Spawn(Hellephant, Hellephant)"]
+				}
+			]
 		}
 	]
 }

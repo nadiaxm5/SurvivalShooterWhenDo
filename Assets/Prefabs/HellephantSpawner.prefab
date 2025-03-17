@@ -44,6 +44,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b087761dd433c5c4ab6abe48d29e7eba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  hellephant: {fileID: 153412, guid: 548c56f4bcf4db24b8aa057e9846a005, type: 3}
-  spawnTime: 3
-  spawnPoint: {fileID: 0}
+  player: {fileID: 0}
+  playerHealth: {fileID: 0}
+  hellephant: {fileID: 153412, guid: aac0a92cb78823c4f87d81886b696aab, type: 3}

@@ -67,11 +67,13 @@ namespace CompleteProject
         {
             timer += Time.deltaTime;
 
+            //En JSON no ataca, por colision resta desde player
             if (timer >= timeBetweenAttacks && playerInRange && currentHealth > 0)
             {
                 Attack();
             }
 
+            //En JSON creo que lo ignoro
             if (playerHealth.currentHealth <= 0)
             {
                 anim.SetTrigger("PlayerDead");
