@@ -4,11 +4,14 @@ using System;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
-public static class Scripts {
-    public static void Create(List<ActorJson> actorList) {
+public static class Scripts
+{
+    public static void Create(List<ActorJson> actorList)
+    {
         Directory.Delete("Assets/Resources/Scripts/", true);
         Directory.CreateDirectory("Assets/Resources/Scripts/");
-        foreach (ActorJson actor in actorList) {
+        foreach (ActorJson actor in actorList)
+        {
             // if (actor.Script.Any()) {
             List<string> tags = new List<string>();
             List<string> mouseEvents = new List<string>();
@@ -24,20 +27,25 @@ public static class Scripts {
             outfile.WriteLine("public class " + actor.Name + " : MonoBehaviour {");
             // Add New Properties
             outfile.WriteLine("    public bool Active = " + actor.Active.ToString().ToLower() + ";");
-            foreach (string p in actor.Properties) {
+            foreach (string p in actor.Properties)
+            {
                 properties.Add(p);
                 outfile.WriteLine("    public float " + p + "f;");
             }
             // Add Update 
             outfile.WriteLine("    void FixedUpdate(){");
-            foreach (SentenceJson s in actor.Script) {
-                if (s.When.Any()) {
+            foreach (SentenceJson s in actor.Script)
+            {
+                if (s.When.Any())
+                {
                     outfile.Write("        if(");
-                    foreach (string c in s.When) {
+                    foreach (string c in s.When)
+                    {
                         string newC = c;
                         if (c.Contains("Collision")) tags.Add(StringToElement(c));
                         else if (c.Contains("Mouse")) mouseEvents.Add(StringToElement(c));
-                        else if (!c.Contains("Keyboard")) { // if not a Keyboard condition is a Compare condition
+                        else if (!c.Contains("Keyboard"))
+                        { // if not a Keyboard condition is a Compare condition
                             scope.Add(c);
                             newC = "Compare(" + c + ")";
                         }
@@ -47,9 +55,11 @@ public static class Scripts {
                     outfile.WriteLine("){");
                 }
                 else outfile.WriteLine("        {");
-                foreach (string a in s.Do) {
+                foreach (string a in s.Do)
+                {
                     string newA = a;
-                    if (a.Contains("=")) {
+                    if (a.Contains("="))
+                    {
                         var elements = a.Split(new string[] { "=" }, StringSplitOptions.None);
                         newA = "Edit(" + elements[0] + "," + elements[1] + ")";
                         scope.Add(newA);
@@ -64,11 +74,12 @@ public static class Scripts {
             // Add Awake
             string joinProperties = string.Join(";", properties);
             string joinSpawns = string.Join(",", spawns);
-            if (joinProperties.Length != 0 || joinSpawns.Length!=0) {
-                 outfile.WriteLine("    public Dictionary<string, float> propertyList = new Dictionary<string, float>();");
+            if (joinProperties.Length != 0 || joinSpawns.Length != 0)
+            {
+                outfile.WriteLine("    public Dictionary<string, float> propertyList = new Dictionary<string, float>();");
                 if (joinSpawns.Length != 0) outfile.WriteLine("    public Dictionary<string, GameObject> objectList = new Dictionary<string, GameObject>();");
                 outfile.WriteLine("    void Awake() {");
-                 outfile.WriteLine("        propertyList = Utils.CreateProperties(\"" + joinProperties + "\");");
+                outfile.WriteLine("        propertyList = Utils.CreateProperties(\"" + joinProperties + "\");");
                 if (joinSpawns.Length != 0) outfile.WriteLine("        objectList = Utils.CreateObjectList(\"" + joinSpawns + "\");");
                 outfile.WriteLine("    }");
             }
@@ -77,32 +88,38 @@ public static class Scripts {
             if (joinScope.Length != 0) outfile.WriteLine("    public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();");
             outfile.WriteLine("    void Start() {");
             if (joinScope.Length != 0) outfile.WriteLine("        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),\"" + joinScope + "\");");
-            outfile.WriteLine("        if (Active) gameObject.SetActive(true);"); 
+            outfile.WriteLine("        if (Active) gameObject.SetActive(true);");
             outfile.WriteLine("        else gameObject.SetActive(false);");
             outfile.WriteLine("    }");
             // Add OnTriggerEnter and OnTriggerExit
-            if (tags.Any()) {
+            if (tags.Any())
+            {
                 tags = tags.Distinct().ToList();
                 outfile.Write("    public Dictionary<string,bool> Tags = new Dictionary<string,bool>{");
-                foreach (string t in tags) {
+                foreach (string t in tags)
+                {
                     outfile.Write("{\"" + t + "\", false }");
                     if (tags.Last() != t) outfile.Write(",");
                 }
                 outfile.WriteLine("};");
                 outfile.WriteLine("    void OnTriggerEnter (Collider other) {");
-                foreach (string t in tags) {
+                foreach (string t in tags)
+                {
                     outfile.WriteLine("        if (other.CompareTag(\"" + t + "\")) Tags[\"" + t + "\"]=true;");
                 }
                 outfile.WriteLine("    }");
                 outfile.WriteLine("    void OnTriggerExit (Collider other) {");
-                foreach (string t in tags) {
+                foreach (string t in tags)
+                {
                     outfile.WriteLine("        if (other.CompareTag(\"" + t + "\")) Tags[\"" + t + "\"]=false;");
                 }
                 outfile.WriteLine("    }");
             }
             // Add onMouseEvents
-            if (mouseEvents.Any()) {
-                foreach (string e in mouseEvents) {
+            if (mouseEvents.Any())
+            {
+                foreach (string e in mouseEvents)
+                {
                     outfile.WriteLine("    public bool Mouse" + e + " = false;");
                     outfile.WriteLine("    void OnMouse" + e + "(){");
                     outfile.WriteLine("        Mouse" + e + "=true;");
@@ -114,7 +131,8 @@ public static class Scripts {
         }
         AssetDatabase.Refresh();
     }
-    private static string StringToCommand(string element) {// traslate a game.json comand into a valid unity command
+    private static string StringToCommand(string element)
+    {// traslate a game.json comand into a valid unity command
         int init = element.IndexOf("(");
         int end = element.LastIndexOf(")");
         string name = element.Substring(0, init);
@@ -123,7 +141,8 @@ public static class Scripts {
         string[] parameters = rest.Split(new string[] { "," }, StringSplitOptions.None);
         command += "(";
         int counter = 0;
-        foreach (string s in parameters) {
+        foreach (string s in parameters)
+        {
             counter++;
             command += "\"" + s + "\"";
             if (parameters.Length != counter) command += ",";
@@ -139,7 +158,8 @@ public static class Scripts {
         else if (name == "QuitGame" || name == "LoadScene") command = name + "()";
         return (command);
     }
-    private static string StringToElement(string element) {
+    private static string StringToElement(string element)
+    {
         int init = element.IndexOf("(");
         int end = element.LastIndexOf(")");
         string tag = element.Substring(init + 1, end - init - 1);
