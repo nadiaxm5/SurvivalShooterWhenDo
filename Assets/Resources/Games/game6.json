@@ -10,10 +10,10 @@
         {
             "Name": "PlayerSinScrpits",
             "Prefab": "PlayerSinScripts",
-            "Properties": ["move=0", "delta=0.05", "desp=7", "time=1.0", "oneTouch=1.0", "playerHealth=100.0", "xObj=1", "zObj=2"],
+            "Properties": ["move=0", "delta=0.05", "desp=7", "time=1.0", "oneTouch=1.0", "playerHealth=100.0"],
             "Script": [
                 {
-                    "Do": ["this.move=0", "Camera.x=this.x", "Camera.z=this.z-this.desp", "this.xObj=this.x", "this.zObj=this.z"]
+                    "Do": ["this.move=0", "Camera.x=this.x", "Camera.z=this.z-this.desp"]
                 },
                 {
                     "When": ["Keyboard(RightArrow,Press)"],
@@ -58,10 +58,10 @@
             "Prefab": "HellephantSinScripts",
             "Position": [0.0, 0.0, 32.0],
             "Rotation": [0.0, -130.0, 0.0],
-            "Properties": ["delta=0.02", "speed=5.0", "currentHealth=100.0", "playerX=PlayerSinScrpits.xObj", "playerZ=PlayerSinScrpits.zObj"],
+            "Properties": ["delta=0.02", "speed=5.0", "currentHealth=100.0"],
             "Script": [
                 {
-                    "Do": ["NavigateTo(playerX,playerZ,this.speed)"]
+                    "Do": ["NavigateTo(PlayerSinScripts.x,PlayerSinScripts.z,this.speed)"]
                 }
             ]
         },
