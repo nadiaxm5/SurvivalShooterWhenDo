@@ -42,4 +42,17 @@ public static class Condition {
         worldPosition = Vector3.zero;
         return false;
     }
+
+    public static bool MousePropio(string type)
+    {
+        switch (type)
+        {
+            case "Click":
+                return Input.GetMouseButtonDown(0);
+            default:
+                Debug.LogWarning($"Tipo de evento de ratón desconocido: {type}");
+                break;
+        }
+        return false;
+    }
 }
