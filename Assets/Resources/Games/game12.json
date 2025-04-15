@@ -63,7 +63,7 @@
             "Prefab": "Hellephant",
             "Position": [0.0, 0.0, 32.0],
             "Rotation": [0.0, -130.0, 0.0],
-            "Properties": ["delta=0.02", "speed=4.0", "hellephantHealth=100.0", "playerDead=0"],
+            "Properties": ["speed=4", "hellephantHealth=100"],
             "Script": [
                 {
                     "Do": ["Animation(0)", "NavigateTo(Player.x,Player.z,this.speed)"]

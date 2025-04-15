@@ -18,6 +18,7 @@ public static class Action {
     }
     public static void Spawn(GameObject objToSpawn, GameObject me) {
         GameObject newObj = Object.Instantiate(objToSpawn);
+        newObj.name = objToSpawn.name; // Set the name of the spawned object to the name of the prefab
         newObj.SetActive(true); // Active the spawned object y the Active variable below
         var scriptType = System.Type.GetType(objToSpawn.name);
         if (scriptType != null) {
@@ -65,6 +66,13 @@ public static class Action {
         Parser parser = new Parser();
         foreach (KeyValuePair<string, GameObject> s in scopeList) 
             parser.ExpressionContext[s.Key].Set(Utils.GetProperty(s));
+
+        Debug.Log("ScopeList contents:");
+        foreach (var entry in scopeList)
+        {
+            Debug.Log($"Key: {entry.Key}, Value: {entry.Value}");
+        }
+
         float x = (float)parser.ParseNumber(xExp).GetNumber();
         float z = (float)parser.ParseNumber(zExp).GetNumber();
         float speed = (float)parser.ParseNumber(speedExp).GetNumber();

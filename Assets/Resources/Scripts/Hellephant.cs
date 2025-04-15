@@ -3,10 +3,8 @@ using System.Collections.Generic;
 
 public class Hellephant : MonoBehaviour {
     public bool Active = true;
-    public float delta=0.02f;
-    public float speed=4.0f;
-    public float hellephantHealth=100.0f;
-    public float playerDead=0f;
+    public float speed=4f;
+    public float hellephantHealth=100f;
     void FixedUpdate(){
         {
                 Action.Animation("0",gameObject);
@@ -18,7 +16,7 @@ public class Hellephant : MonoBehaviour {
     }
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void Awake() {
-        propertyList = Utils.CreateProperties("delta=0.02;speed=4.0;hellephantHealth=100.0;playerDead=0");
+        propertyList = Utils.CreateProperties("speed=4;hellephantHealth=100");
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {

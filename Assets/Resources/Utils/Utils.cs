@@ -28,7 +28,7 @@ public static class Utils
                     {// search on script properties
                         var script = obj.GetComponent(obj.name);
                         value = (float)script.GetType().GetField(elements[1]).GetValue(script);
-                        //Debug.Log("Estoy en GetProperty - Default: " + s + "." + elements[1] + " value: " + value);
+                        //Debug.Log($"Buscando propiedad {elements[1]} en {obj.name}");
                         break;
                     }
             }
