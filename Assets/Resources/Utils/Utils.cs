@@ -13,7 +13,9 @@ public static class Utils
         { // if the object exist, it is not deleted
             switch (elements[1])
             {
-                case "x": value = obj.transform.position.x; break;
+                case "x": value = obj.transform.position.x;
+                    //Debug.Log("Estoy en GetProperty - Case x: " + s + "." + elements[1] + " value: " + value);
+                    break;
                 case "y": value = obj.transform.position.y; break;
                 case "z": value = obj.transform.position.z; break;
                 case "rx": value = obj.transform.eulerAngles.x; break;
@@ -26,7 +28,7 @@ public static class Utils
                     {// search on script properties
                         var script = obj.GetComponent(obj.name);
                         value = (float)script.GetType().GetField(elements[1]).GetValue(script);
-                        //Debug.Log("Estoy en GetProperty: " + s + "." + elements[1] + " value: " + value);
+                        //Debug.Log("Estoy en GetProperty - Default: " + s + "." + elements[1] + " value: " + value);
                         break;
                     }
             }

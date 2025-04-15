@@ -50,15 +50,11 @@ public class Player : MonoBehaviour {
         }
         if(Condition.Compare("this.playerHealth<0",scopeList)){
                 Action.Animation("2",gameObject);
-                Action.Active(objectList["Dead"]);
-                Action.Active(objectList["GameOverCanvas"]);
         }
     }
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
-    public Dictionary<string, GameObject> objectList = new Dictionary<string, GameObject>();
     void Awake() {
         propertyList = Utils.CreateProperties("move=0;delta=0.05;desp=7;time=1.0;oneTouch=1.0;playerHealth=100.0;funciono=0");
-        objectList = Utils.CreateObjectList("Dead,GameOverCanvas");
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {

@@ -2,7 +2,7 @@
 
 namespace CompleteProject
 {
-    public class HellephantSpawner : MonoBehaviour
+    public class HellephantSpawnerScript : MonoBehaviour
     {
         public GameObject player;               // Reference to the player's position.
         public PlayerScript playerHealth;       // Reference to the player's heatlh.
