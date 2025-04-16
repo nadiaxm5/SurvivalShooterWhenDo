@@ -398,7 +398,6 @@ GameObject:
   - component: {fileID: 6375044561235590058}
   - component: {fileID: 7435952979232757148}
   - component: {fileID: 5251893004286487681}
-  - component: {fileID: 9222473683287680357}
   - component: {fileID: 1819315132661028923}
   m_Layer: 0
   m_Name: GunBarrelEnd
@@ -5503,22 +5502,6 @@ LineRenderer:
   m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 0
---- !u!114 &9222473683287680357
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4792651666946068084}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c83720df9acb89488dbf2c0dbd3ad78, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  damagePerShot: 20
-  timeBetweenBullets: 0.12
-  range: 100
-  faceLight: {fileID: 7495010074074169079}
 --- !u!108 &1819315132661028923
 Light:
   m_ObjectHideFlags: 0

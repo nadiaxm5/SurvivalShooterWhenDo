@@ -24,12 +24,7 @@ public static class Condition {
         }
         return false;
     }
-    public static bool Mouse(string type, GameObject obj) {
-        var script = obj.GetComponent(typeof(MonoBehaviour));
-        bool value = (bool)script.GetType().GetField("Mouse" + type).GetValue(script);
-        script.GetType().GetField("Mouse" + type).SetValue(script, false);
-        return value;
-    }
+
     public static bool MousePosition(out Vector3 worldPosition)
     {
         Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
@@ -43,15 +38,14 @@ public static class Condition {
         return false;
     }
 
-    public static bool MousePropio(string type)
+    public static bool Mouse(string type)
     {
         switch (type)
         {
-            case "Click":
-                return Input.GetMouseButtonDown(0);
-            default:
-                Debug.LogWarning($"Tipo de evento de ratón desconocido: {type}");
-                break;
+            case "Press": return Input.GetMouseButton(0);
+            case "Down": return Input.GetMouseButtonDown(0);
+            case "Up": return Input.GetMouseButtonUp(0);
+            default: break;
         }
         return false;
     }
