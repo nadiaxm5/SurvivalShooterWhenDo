@@ -17,7 +17,7 @@ public class BulletSpawner : MonoBehaviour {
                 Action.Edit("this.z","this.z+this.despZ",scopeList);
                 Action.Edit("this.ry","Player.ry",scopeList);
         }
-        if(Condition.Mouse("Press")){
+        if(Condition.Mouse("Down")){
                 Action.Spawn(objectList["Bullet"],gameObject);
         }
     }
@@ -33,8 +33,8 @@ public class BulletSpawner : MonoBehaviour {
         if (Active) gameObject.SetActive(true);
         else gameObject.SetActive(false);
     }
-    public bool MousePress = false;
-    void OnMousePress(){
-        MousePress=true;
+    public bool MouseDown = false;
+    void OnMouseDown(){
+        MouseDown=true;
     }
 }

@@ -14,6 +14,9 @@ public static class Action {
         Utils.SetProperty(property,value,obj);
     }
     public static void Delete(GameObject obj) {
+        var script = obj.GetComponent(typeof(MonoBehaviour));
+        Dictionary<string, bool> Tags = (Dictionary<string, bool>)script.GetType().GetField("Tags").GetValue(script);
+        Tags = null;
         Object.Destroy(obj);
     }
     public static void Spawn(GameObject objToSpawn, GameObject me) {
@@ -66,12 +69,6 @@ public static class Action {
         Parser parser = new Parser();
         foreach (KeyValuePair<string, GameObject> s in scopeList) 
             parser.ExpressionContext[s.Key].Set(Utils.GetProperty(s));
-
-        Debug.Log("ScopeList contents:");
-        foreach (var entry in scopeList)
-        {
-            Debug.Log($"Key: {entry.Key}, Value: {entry.Value}");
-        }
 
         float x = (float)parser.ParseNumber(xExp).GetNumber();
         float z = (float)parser.ParseNumber(zExp).GetNumber();

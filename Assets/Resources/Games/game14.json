@@ -71,6 +71,10 @@
                 {
                     "When":["Player.playerHealth<0"],
                     "Do":["Animation(1)"]
+                },
+                {
+                    "When": ["Collision(Bullet)"],
+                    "Do": ["this.hellephantHealth=this.hellephantHealth-50"]
                 }
             ]
         },
@@ -93,7 +97,13 @@
         {
             "Name": "Bullet",
             "Prefab": "Bullet",
-            "Scale": [0.15, 0.15, 0.15]
+            "Scale": [0.15, 0.15, 0.15],
+            "Script": [
+                {
+                    "When": ["Collision(Hellephant)"],
+                    "Do": ["Delete(this)"]
+                }
+            ]
         },
         {
             "Name": "BulletSpawner",
@@ -106,7 +116,7 @@
                     "Do": ["this.shoot=0", "this.x=Player.x+this.desp", "this.y=Player.y", "this.y=this.y+this.despY", "this.z=Player.z", "this.z=this.z+this.despZ", "this.ry=Player.ry"]
                 },
                 {
-                    "When": ["Mouse(Press)"],
+                    "When": ["Mouse(Down)"],
                     "Do": ["Spawn(Bullet, BulletSpawner)"]
                 }
             ]

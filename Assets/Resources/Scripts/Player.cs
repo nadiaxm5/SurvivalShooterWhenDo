@@ -41,6 +41,7 @@ public class Player : MonoBehaviour {
         if(Condition.Collision("Hellephant",gameObject)){
                 Action.Edit("this.playerHealth","this.playerHealth-0.1",scopeList);
                 Action.Edit("this.move","1",scopeList);
+            Tags["Hellephant"] = false;
         }
         if(Condition.Compare("this.move==0",scopeList)){
                 Action.Animation("0",gameObject);

@@ -149,7 +149,8 @@ public static class Scripts
         }
         if (name == "Compare" || name == "Edit") command += ",scopeList)";
         else if (name == "Move" || name == "MoveTo" || name == "NavigateTo") command += ",gameObject,scopeList)";
-        else if (name == "Collision" || name == "Mouse" || name == "Animation" || name == "PlaySound" || name == "StopSound") command += ",gameObject)";
+        else if (name == "Collision" || name == "Animation" || name == "PlaySound" || name == "StopSound") command += ",gameObject)";
+        else if (name == "Mouse") command += ")"; //Quitado de arriba para que no pida gameobject
         else if (name == "Keyboard") command += ")";
         else if (name == "Spawn") command = "Spawn(objectList[\"" + parameters[0] + "\"],gameObject)";
         else if (name == "Active") command = "Active(objectList[\"" + parameters[0] + "\"])";
