@@ -15,7 +15,9 @@ public class Hellephant : MonoBehaviour {
         }
         if(Condition.Collision("Bullet",gameObject)){
                 Action.Edit("this.hellephantHealth","this.hellephantHealth-50",scopeList);
-            Tags["Bullet"] = false;
+        }
+        if(Condition.Collision("Player",gameObject)){
+                Action.Edit("this.funciono","1",scopeList);
         }
     }
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
@@ -24,19 +26,17 @@ public class Hellephant : MonoBehaviour {
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
-        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"NavigateTo(Player.x,Player.z,this.speed);Player.playerHealth<0;Edit(this.hellephantHealth,this.hellephantHealth-50)");
+        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"NavigateTo(Player.x,Player.z,this.speed);Player.playerHealth<0;Edit(this.hellephantHealth,this.hellephantHealth-50);Edit(this.funciono,1)");
         if (Active) gameObject.SetActive(true);
         else gameObject.SetActive(false);
     }
-    public Dictionary<string,bool> Tags = new Dictionary<string,bool>{{"Bullet", false }};
+    public Dictionary<string,bool> Tags = new Dictionary<string,bool>{{"Bullet", false },{"Player", false }};
     void OnTriggerEnter (Collider other) {
         if (other.CompareTag("Bullet")) Tags["Bullet"]=true;
-    }
-    private void OnCollisionExit(Collision collision)
-    {
-
+        if (other.CompareTag("Player")) Tags["Player"]=true;
     }
     void OnTriggerExit (Collider other) {
         if (other.CompareTag("Bullet")) Tags["Bullet"]=false;
+        if (other.CompareTag("Player")) Tags["Player"]=false;
     }
 }

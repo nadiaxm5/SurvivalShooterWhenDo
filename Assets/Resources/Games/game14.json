@@ -75,6 +75,10 @@
                 {
                     "When": ["Collision(Bullet)"],
                     "Do": ["this.hellephantHealth=this.hellephantHealth-50"]
+                },
+                {
+                    "When": ["Collision(Player)"],
+                    "Do": ["this.funciono=1"]
                 }
             ]
         },
