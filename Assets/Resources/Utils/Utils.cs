@@ -120,4 +120,39 @@ public static class Utils
         }
         return (properties);
     }
+
+    //Nuevo
+    public static void RemoveFromCollisions(GameObject me)
+    {
+        var script = me.GetComponent(me.name);
+        if (script == null) return;
+
+        var tagField = script.GetType().GetField("TagCollisions");
+        if (tagField == null) return;
+
+        var tagDict = tagField.GetValue(script) as Dictionary<string, HashSet<GameObject>>;
+        if (tagDict == null) return;
+
+        foreach (var tag in tagDict.Keys.ToList())
+        {
+            foreach (var other in tagDict[tag])
+            {
+                if (other == null) continue;
+
+                var otherScript = other.GetComponent(other.name);
+                if (otherScript == null) continue;
+
+                var otherTagField = otherScript.GetType().GetField("TagCollisions");
+                if (otherTagField == null) continue;
+
+                var otherTagDict = otherTagField.GetValue(otherScript) as Dictionary<string, HashSet<GameObject>>;
+                if (otherTagDict == null) continue;
+
+                foreach (var t in otherTagDict.Keys.ToList())
+                {
+                    otherTagDict[t].Remove(me);
+                }
+            }
+        }
+    }
 }

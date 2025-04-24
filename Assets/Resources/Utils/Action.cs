@@ -93,23 +93,31 @@ public static class Action {
         foreach (AudioSource audio in audios)
             if(audio.clip.name==audioClip) audio.Stop();
     }
-    public static void RotateTowardsMouse(string objectName, Dictionary<string, GameObject> scopeList)
+
+    //Nuevo
+    public static void Remove(GameObject me)
     {
-        if (scopeList.ContainsKey(objectName))
-        {
-            GameObject obj = scopeList[objectName];
-            Vector3 mouseWorldPosition;
-            if (Condition.MousePosition(out mouseWorldPosition))
-            {
-                Vector3 direction = (mouseWorldPosition - obj.transform.position).normalized;
-                direction.y = 0; // Ignorar la rotación en el eje Y si no es necesario
-                Quaternion lookRotation = Quaternion.LookRotation(direction);
-                obj.transform.rotation = Quaternion.Slerp(obj.transform.rotation, lookRotation, Time.deltaTime * 10f);
-            }
-        }
-        else
-        {
-            Debug.LogError($"Object '{objectName}' not found in scopeList.");
-        }
+        Utils.RemoveFromCollisions(me);
+        UnityEngine.Object.Destroy(me);
     }
+
+    //public static void RotateTowardsMouse(string objectName, Dictionary<string, GameObject> scopeList)
+    //{
+    //    if (scopeList.ContainsKey(objectName))
+    //    {
+    //        GameObject obj = scopeList[objectName];
+    //        Vector3 mouseWorldPosition;
+    //        if (Condition.MousePosition(out mouseWorldPosition))
+    //        {
+    //            Vector3 direction = (mouseWorldPosition - obj.transform.position).normalized;
+    //            direction.y = 0; // Ignorar la rotación en el eje Y si no es necesario
+    //            Quaternion lookRotation = Quaternion.LookRotation(direction);
+    //            obj.transform.rotation = Quaternion.Slerp(obj.transform.rotation, lookRotation, Time.deltaTime * 10f);
+    //        }
+    //    }
+    //    else
+    //    {
+    //        Debug.LogError($"Object '{objectName}' not found in scopeList.");
+    //    }
+    //}
 }

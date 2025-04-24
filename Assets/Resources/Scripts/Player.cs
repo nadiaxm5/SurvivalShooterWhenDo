@@ -55,6 +55,7 @@ public class Player : MonoBehaviour {
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void Awake() {
         propertyList = Utils.CreateProperties("move=0;delta=0.05;desp=7;time=1.0;oneTouch=1.0;playerHealth=100.0;funciono=0");
+        AwakeCollisions();
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
@@ -62,11 +63,15 @@ public class Player : MonoBehaviour {
         if (Active) gameObject.SetActive(true);
         else gameObject.SetActive(false);
     }
-    public Dictionary<string,bool> Tags = new Dictionary<string,bool>{{"Hellephant", false }};
-    void OnTriggerEnter (Collider other) {
-        if (other.CompareTag("Hellephant")) Tags["Hellephant"]=true;
+    public Dictionary<string, HashSet<GameObject>> TagCollisions = new Dictionary<string, HashSet<GameObject>>();
+    void AwakeCollisions() {
+        TagCollisions["Hellephant"] = new HashSet<GameObject>();
     }
-    void OnTriggerExit (Collider other) {
-        if (other.CompareTag("Hellephant")) Tags["Hellephant"]=false;
+    void OnTriggerEnter(Collider other) {
+        if (other.CompareTag("Hellephant")) TagCollisions["Hellephant"].Add(other.gameObject);
     }
+    void OnTriggerExit(Collider other) {
+        if (other.CompareTag("Hellephant")) TagCollisions["Hellephant"].Remove(other.gameObject);
+    }
+        
 }

@@ -16,27 +16,27 @@ public class Hellephant : MonoBehaviour {
         if(Condition.Collision("Bullet",gameObject)){
                 Action.Edit("this.hellephantHealth","this.hellephantHealth-50",scopeList);
         }
-        if(Condition.Collision("Player",gameObject)){
-                Action.Edit("this.funciono","1",scopeList);
-        }
     }
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void Awake() {
         propertyList = Utils.CreateProperties("speed=4;hellephantHealth=100");
+        AwakeCollisions();
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
-        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"NavigateTo(Player.x,Player.z,this.speed);Player.playerHealth<0;Edit(this.hellephantHealth,this.hellephantHealth-50);Edit(this.funciono,1)");
+        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"NavigateTo(Player.x,Player.z,this.speed);Player.playerHealth<0;Edit(this.hellephantHealth,this.hellephantHealth-50)");
         if (Active) gameObject.SetActive(true);
         else gameObject.SetActive(false);
     }
-    public Dictionary<string,bool> Tags = new Dictionary<string,bool>{{"Bullet", false },{"Player", false }};
-    void OnTriggerEnter (Collider other) {
-        if (other.CompareTag("Bullet")) Tags["Bullet"]=true;
-        if (other.CompareTag("Player")) Tags["Player"]=true;
+    public Dictionary<string, HashSet<GameObject>> TagCollisions = new Dictionary<string, HashSet<GameObject>>();
+    void AwakeCollisions() {
+        TagCollisions["Bullet"] = new HashSet<GameObject>();
     }
-    void OnTriggerExit (Collider other) {
-        if (other.CompareTag("Bullet")) Tags["Bullet"]=false;
-        if (other.CompareTag("Player")) Tags["Player"]=false;
+    void OnTriggerEnter(Collider other) {
+        if (other.CompareTag("Bullet")) TagCollisions["Bullet"].Add(other.gameObject);
     }
+    void OnTriggerExit(Collider other) {
+        if (other.CompareTag("Bullet")) TagCollisions["Bullet"].Remove(other.gameObject);
+    }
+
 }

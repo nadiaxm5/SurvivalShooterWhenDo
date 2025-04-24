@@ -4,6 +4,7 @@ using System;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
+using Unity.VisualScripting.YamlDotNet.Core.Tokens;
 public static class Scripts
 {
     public static void Create(List<ActorJson> actorList)
@@ -13,7 +14,7 @@ public static class Scripts
         foreach (ActorJson actor in actorList)
         {
             // if (actor.Script.Any()) {
-            List<string> tags = new List<string>();
+            List<string> tags = new List<string>(); //Nuevo tags
             List<string> mouseEvents = new List<string>();
             List<string> scope = new List<string>();
             List<string> spawns = new List<string>();
@@ -42,7 +43,7 @@ public static class Scripts
                     foreach (string c in s.When)
                     {
                         string newC = c;
-                        if (c.Contains("Collision")) tags.Add(StringToElement(c));
+                        if (c.Contains("Collision")) tags.Add(StringToElement(c)); //Nuevo tags
                         else if (c.Contains("Mouse")) mouseEvents.Add(StringToElement(c));
                         else if (!c.Contains("Keyboard"))
                         { // if not a Keyboard condition is a Compare condition
@@ -92,28 +93,47 @@ public static class Scripts
             outfile.WriteLine("        else gameObject.SetActive(false);");
             outfile.WriteLine("    }");
             // Add OnTriggerEnter and OnTriggerExit
-            if (tags.Any())
+            if (tags.Any()) //Nuevo tags
             {
                 tags = tags.Distinct().ToList();
-                outfile.Write("    public Dictionary<string,bool> Tags = new Dictionary<string,bool>{");
+
+                outfile.WriteLine("    public Dictionary<string, HashSet<GameObject>> TagCollisions = new Dictionary<string, HashSet<GameObject>>();");
+
+                // Initialize the dictionary
+                outfile.WriteLine("    void AwakeCollisions() {");
                 foreach (string t in tags)
                 {
-                    outfile.Write("{\"" + t + "\", false }");
-                    if (tags.Last() != t) outfile.Write(",");
-                }
-                outfile.WriteLine("};");
-                outfile.WriteLine("    void OnTriggerEnter (Collider other) {");
-                foreach (string t in tags)
-                {
-                    outfile.WriteLine("        if (other.CompareTag(\"" + t + "\")) Tags[\"" + t + "\"]=true;");
+                    outfile.WriteLine("        TagCollisions[\"" + t + "\"] = new HashSet<GameObject>();");
                 }
                 outfile.WriteLine("    }");
-                outfile.WriteLine("    void OnTriggerExit (Collider other) {");
+
+                // Add OnTriggerEnter
+                outfile.WriteLine("    void OnTriggerEnter(Collider other) {");
                 foreach (string t in tags)
                 {
-                    outfile.WriteLine("        if (other.CompareTag(\"" + t + "\")) Tags[\"" + t + "\"]=false;");
+                    outfile.WriteLine("        if (other.CompareTag(\"" + t + "\")) TagCollisions[\"" + t + "\"].Add(other.gameObject);");
                 }
                 outfile.WriteLine("    }");
+
+                // Add OnTriggerExit
+                outfile.WriteLine("    void OnTriggerExit(Collider other) {");
+                foreach (string t in tags)
+                {
+                    outfile.WriteLine("        if (other.CompareTag(\"" + t + "\")) TagCollisions[\"" + t + "\"].Remove(other.gameObject);");
+                }
+                outfile.WriteLine("    }");
+
+                // Asegurarse de llamar AwakeCollisions desde Awake si existe
+                if (!string.IsNullOrEmpty(joinProperties) || !string.IsNullOrEmpty(joinSpawns))
+                {
+                    outfile.WriteLine("        AwakeCollisions();");
+                }
+                else
+                {
+                    outfile.WriteLine("    void Awake() {");
+                    outfile.WriteLine("        AwakeCollisions();");
+                    outfile.WriteLine("    }");
+                }
             }
             // Add onMouseEvents
             if (mouseEvents.Any())
@@ -156,6 +176,7 @@ public static class Scripts
         else if (name == "Active") command = "Active(objectList[\"" + parameters[0] + "\"])";
         else if (name == "Inactive") command = "Inactive(objectList[\"" + parameters[0] + "\"])";
         else if (name == "Delete") command = "Delete(gameObject)";
+        else if (name == "Remove") command = "Remove(gameObject)"; //Nuevo
         else if (name == "QuitGame" || name == "LoadScene") command = name + "()";
         return (command);
     }
