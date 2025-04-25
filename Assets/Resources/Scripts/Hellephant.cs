@@ -5,6 +5,7 @@ public class Hellephant : MonoBehaviour {
     public bool Active = true;
     public float speed=4f;
     public float hellephantHealth=100f;
+    public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void FixedUpdate(){
         {
                 Action.Animation("0",gameObject);
@@ -16,11 +17,6 @@ public class Hellephant : MonoBehaviour {
         if(Condition.Collision("Bullet",gameObject)){
                 Action.Edit("this.hellephantHealth","this.hellephantHealth-50",scopeList);
         }
-    }
-    public Dictionary<string, float> propertyList = new Dictionary<string, float>();
-    void Awake() {
-        propertyList = Utils.CreateProperties("speed=4;hellephantHealth=100");
-        AwakeCollisions();
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
@@ -38,5 +34,8 @@ public class Hellephant : MonoBehaviour {
     void OnTriggerExit(Collider other) {
         if (other.CompareTag("Bullet")) TagCollisions["Bullet"].Remove(other.gameObject);
     }
-
+    void Awake() {
+        propertyList = Utils.CreateProperties("speed=4;hellephantHealth=100");
+        AwakeCollisions();
+    }
 }
