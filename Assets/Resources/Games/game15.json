@@ -97,8 +97,11 @@
         {
             "Name": "Bullet",
             "Prefab": "Bullet",
-            "Scale": [0.15, 0.15, 0.15],
+            "Properties": ["speed=2"],
             "Script": [
+                {
+                    "Do": ["Move(this.ry, this.speed)"]
+                },
                 {
                     "When": ["Collision(Hellephant)"],
                     "Do": ["Remove(this)"]
@@ -109,15 +112,27 @@
             "Name": "BulletSpawner",
             "Prefab": "BulletSpawner",
             "Position": [-13.0, 0.0, 18.0],
-            "Rotation": [0.56, 0.0, 0.0],
-            "Properties": ["desp=0.28", "despY=0.3", "despZ=0.7", "shoot=0"],
+            "Properties": ["desp=0.28", "despAltura=0.3", "despCuerpo=0.7"],
             "Script": [
-                {
-                    "Do": ["this.shoot=0", "this.x=Player.x+this.desp", "this.y=Player.y", "this.y=this.y+this.despY", "this.z=Player.z", "this.z=this.z+this.despZ", "this.ry=Player.ry"]
-                },
                 {
                     "When": ["Mouse(Down)"],
                     "Do": ["Spawn(Bullet, BulletSpawner)"]
+                },
+                {
+                    "When": ["Player.ry==90"],
+                    "Do": ["this.x=Player.x+this.despCuerpo", "this.y=Player.y+this.despAltura", "this.z=Player.z-this.desp", "this.ry=Player.ry"]
+                },
+                {
+                    "When": ["Player.ry==270"],
+                    "Do": ["this.x=Player.x-this.despCuerpo", "this.y=Player.y+this.despAltura", "this.z=Player.z+this.desp", "this.ry=Player.ry"]
+                },
+                {
+                    "When": ["Player.ry==0"],
+                    "Do": ["this.x=Player.x+this.desp", "this.y=Player.y+this.despAltura", "this.z=Player.z+this.despCuerpo", "this.ry=Player.ry"]
+                },
+                {
+                    "When": ["Player.ry==180"],
+                    "Do": ["this.x=Player.x-this.desp", "this.y=Player.y+this.despAltura", "this.z=Player.z-this.despCuerpo", "this.ry=Player.ry"]
                 }
             ]
         }

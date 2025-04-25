@@ -3,12 +3,19 @@ using System.Collections.Generic;
 
 public class Bullet : MonoBehaviour {
     public bool Active = true;
+    public float speed=2f;
+    public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void FixedUpdate(){
+        {
+                Action.Move("this.ry"," this.speed",gameObject,scopeList);
+        }
         if(Condition.Collision("Hellephant",gameObject)){
                 Action.Remove(gameObject);
         }
     }
+    public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
+        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Move(this.ry, this.speed)");
         if (Active) gameObject.SetActive(true);
         else gameObject.SetActive(false);
     }
@@ -23,6 +30,7 @@ public class Bullet : MonoBehaviour {
         if (other.CompareTag("Hellephant")) TagCollisions["Hellephant"].Remove(other.gameObject);
     }
     void Awake() {
+        propertyList = Utils.CreateProperties("speed=2");
         AwakeCollisions();
     }
 }
