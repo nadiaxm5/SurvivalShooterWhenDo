@@ -11,9 +11,14 @@ public static class Condition {
     }
     public static bool Collision(string tag, GameObject obj) {
         var script = obj.GetComponent(typeof(MonoBehaviour));
-        Dictionary<string, bool> Tags = (Dictionary<string, bool>)script.GetType().GetField("Tags").GetValue(script);
-        return (Tags[tag]);
-    }
+		var tagCollisionsField = script.GetType().GetField("TagCollisions");
+		if (tagCollisionsField == null) return false;
+
+		var tagCollisions = tagCollisionsField.GetValue(script) as Dictionary<string, HashSet<GameObject>>;
+		if (tagCollisions == null || !tagCollisions.ContainsKey(tag)) return false;
+
+		return tagCollisions[tag].Count > 0;
+	}
     public static bool Keyboard(string key, string keyMode) {
         KeyCode k = (KeyCode)Enum.Parse(typeof(KeyCode), key);
         switch (keyMode) {
