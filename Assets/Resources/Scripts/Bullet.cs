@@ -10,7 +10,7 @@ public class Bullet : MonoBehaviour {
                 Action.Move("this.ry"," this.speed",gameObject,scopeList);
         }
         if(Condition.Collision("Hellephant",gameObject)){
-                Action.Remove(gameObject);
+                Action.Delete(gameObject);
         }
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
@@ -20,9 +20,6 @@ public class Bullet : MonoBehaviour {
         else gameObject.SetActive(false);
     }
     public Dictionary<string, HashSet<GameObject>> TagCollisions = new Dictionary<string, HashSet<GameObject>>();
-    void AwakeCollisions() {
-        TagCollisions["Hellephant"] = new HashSet<GameObject>();
-    }
     void OnTriggerEnter(Collider other) {
         if (other.CompareTag("Hellephant")) TagCollisions["Hellephant"].Add(other.gameObject);
     }
@@ -31,6 +28,6 @@ public class Bullet : MonoBehaviour {
     }
     void Awake() {
         propertyList = Utils.CreateProperties("speed=10");
-        AwakeCollisions();
+        TagCollisions["Hellephant"] = new HashSet<GameObject>();
     }
 }

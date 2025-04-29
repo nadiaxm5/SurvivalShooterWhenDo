@@ -21,22 +21,19 @@ public class Hellephant : MonoBehaviour {
         if(Condition.Compare("this.hellephantHealth<=0",scopeList)){
                 Action.Animation("2",gameObject);
                 Action.Edit("this.speed","0",scopeList);
-                Action.Edit("this.y","this.y-1",scopeList);
+                Action.Edit("this.y","this.y-5",scopeList);
         }
         if(Condition.Compare("this.y<-10",scopeList)){
-                Action.Remove(gameObject);
+                Action.Delete(gameObject);
         }
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
-        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"NavigateTo(Player.x,Player.z,this.speed);Player.playerHealth<0;Edit(this.hellephantHealth,this.hellephantHealth-50);this.hellephantHealth<=0;Edit(this.speed,0);Edit(this.y,this.y-1);this.y<-10");
+        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"NavigateTo(Player.x,Player.z,this.speed);Player.playerHealth<0;Edit(this.hellephantHealth,this.hellephantHealth-50);this.hellephantHealth<=0;Edit(this.speed,0);Edit(this.y,this.y-5);this.y<-10");
         if (Active) gameObject.SetActive(true);
         else gameObject.SetActive(false);
     }
     public Dictionary<string, HashSet<GameObject>> TagCollisions = new Dictionary<string, HashSet<GameObject>>();
-    void AwakeCollisions() {
-        TagCollisions["Bullet"] = new HashSet<GameObject>();
-    }
     void OnTriggerEnter(Collider other) {
         if (other.CompareTag("Bullet")) TagCollisions["Bullet"].Add(other.gameObject);
     }
@@ -45,6 +42,6 @@ public class Hellephant : MonoBehaviour {
     }
     void Awake() {
         propertyList = Utils.CreateProperties("speed=1;hellephantHealth=100;delta=0.05");
-        AwakeCollisions();
+        TagCollisions["Bullet"] = new HashSet<GameObject>();
     }
 }

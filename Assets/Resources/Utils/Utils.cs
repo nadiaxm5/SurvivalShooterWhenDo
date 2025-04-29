@@ -24,6 +24,7 @@ public static class Utils
                 case "sx": value = obj.transform.localScale.x; break;
                 case "sy": value = obj.transform.localScale.y; break;
                 case "sz": value = obj.transform.localScale.z; break;
+                case "Active": value = obj.activeSelf ? 1f : 0f; break;
                 default:
                     {// search on script properties
                         var script = obj.GetComponent(obj.name);
@@ -51,6 +52,9 @@ public static class Utils
                 case "sx": obj.transform.localScale = new Vector3(value, obj.transform.localScale.y, obj.transform.localScale.z); break;
                 case "sy": obj.transform.localScale = new Vector3(obj.transform.localScale.x, value, obj.transform.localScale.z); break;
                 case "sz": obj.transform.localScale = new Vector3(obj.transform.localScale.x, obj.transform.localScale.y, value); break;
+                case "Active":
+                    obj.SetActive(value != 0); // cualquier valor distinto de 0 se considera true
+                    break;
                 default:
                     {// search on script properties
                         var script = obj.GetComponent(obj.name);

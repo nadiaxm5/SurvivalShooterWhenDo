@@ -13,12 +13,6 @@ public static class Action {
         GameObject obj = scopeList[property];
         Utils.SetProperty(property,value,obj);
     }
-    public static void Delete(GameObject obj) {
-        var script = obj.GetComponent(typeof(MonoBehaviour));
-        Dictionary<string, bool> Tags = (Dictionary<string, bool>)script.GetType().GetField("Tags").GetValue(script);
-        Tags = null;
-        Object.Destroy(obj);
-    }
     public static void Spawn(GameObject objToSpawn, GameObject me) {
         GameObject newObj = Object.Instantiate(objToSpawn);
         newObj.name = objToSpawn.name; // Set the name of the spawned object to the name of the prefab
@@ -96,7 +90,7 @@ public static class Action {
     }
 
     //Nuevo
-    public static void Remove(GameObject me)
+    public static void Delete(GameObject me)
     {
         Utils.RemoveFromCollisions(me);
         UnityEngine.Object.Destroy(me);

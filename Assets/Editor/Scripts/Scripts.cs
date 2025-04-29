@@ -116,10 +116,8 @@ public static class Scripts
 			{
 				tags = tags.Distinct().ToList();
 				outfile.WriteLine("    public Dictionary<string, HashSet<GameObject>> TagCollisions = new Dictionary<string, HashSet<GameObject>>();");
-				outfile.WriteLine("    void AwakeCollisions() {");
 				foreach (string t in tags)
-					outfile.WriteLine("        TagCollisions[\"" + t + "\"] = new HashSet<GameObject>();");
-				outfile.WriteLine("    }");
+                    awakeLines.Add("        TagCollisions[\"" + t + "\"] = new HashSet<GameObject>();");
 				outfile.WriteLine("    void OnTriggerEnter(Collider other) {");
 				foreach (string t in tags)
 					outfile.WriteLine("        if (other.CompareTag(\"" + t + "\")) TagCollisions[\"" + t + "\"].Add(other.gameObject);");
@@ -128,9 +126,9 @@ public static class Scripts
 				foreach (string t in tags)
 					outfile.WriteLine("        if (other.CompareTag(\"" + t + "\")) TagCollisions[\"" + t + "\"].Remove(other.gameObject);");
 				outfile.WriteLine("    }");
-				awakeLines.Add("        AwakeCollisions();");
 			}
 
+			// Escribir Awake
 			if (awakeLines.Any())
 			{
 				outfile.WriteLine("    void Awake() {");
@@ -181,8 +179,7 @@ public static class Scripts
 		else if (name == "Spawn") command = "Spawn(objectList[\"" + parameters[0] + "\"],gameObject)";
 		else if (name == "Active") command = "Active(objectList[\"" + parameters[0] + "\"])";
 		else if (name == "Inactive") command = "Inactive(objectList[\"" + parameters[0] + "\"])";
-		else if (name == "Delete") command = "Delete(gameObject)";
-		else if (name == "Remove") command = "Remove(gameObject)"; //Nuevo
+		else if (name == "Delete") command = "Delete(gameObject)"; //Nuevo
 		else if (name == "QuitGame" || name == "LoadScene") command = name + "()";
 		return (command);
 	}

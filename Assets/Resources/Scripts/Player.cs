@@ -11,6 +11,7 @@ public class Player : MonoBehaviour {
     public float playerHealth=100.0f;
     public float funciono=0f;
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
+    public Dictionary<string, GameObject> objectList = new Dictionary<string, GameObject>();
     void FixedUpdate(){
         {
                 Action.Edit("this.move","0",scopeList);
@@ -51,18 +52,16 @@ public class Player : MonoBehaviour {
         }
         if(Condition.Compare("this.playerHealth<0",scopeList)){
                 Action.Animation("2",gameObject);
+                Action.Edit("TestActive.Active","0",scopeList);
         }
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
-        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Edit(this.move,0);Edit(Camera.x,this.x);Edit(Camera.z,this.z-this.desp);Edit(this.funciono,0);Edit(this.x,this.x+this.delta);Edit(this.ry,90);Edit(this.move,1);Edit(this.x,this.x-this.delta);Edit(this.ry,-90);Edit(this.z,this.z+this.delta);Edit(this.ry,0);Edit(this.z,this.z-this.delta);Edit(this.ry,180);Edit(this.playerHealth,this.playerHealth-0.1);this.move==0;this.move==1;this.playerHealth<0");
+        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Edit(this.move,0);Edit(Camera.x,this.x);Edit(Camera.z,this.z-this.desp);Edit(this.funciono,0);Edit(this.x,this.x+this.delta);Edit(this.ry,90);Edit(this.move,1);Edit(this.x,this.x-this.delta);Edit(this.ry,-90);Edit(this.z,this.z+this.delta);Edit(this.ry,0);Edit(this.z,this.z-this.delta);Edit(this.ry,180);Edit(this.playerHealth,this.playerHealth-0.1);this.move==0;this.move==1;this.playerHealth<0;Edit(TestActive.Active,0)");
         if (Active) gameObject.SetActive(true);
         else gameObject.SetActive(false);
     }
     public Dictionary<string, HashSet<GameObject>> TagCollisions = new Dictionary<string, HashSet<GameObject>>();
-    void AwakeCollisions() {
-        TagCollisions["Hellephant"] = new HashSet<GameObject>();
-    }
     void OnTriggerEnter(Collider other) {
         if (other.CompareTag("Hellephant")) TagCollisions["Hellephant"].Add(other.gameObject);
     }
@@ -71,6 +70,6 @@ public class Player : MonoBehaviour {
     }
     void Awake() {
         propertyList = Utils.CreateProperties("move=0;delta=0.05;desp=7;time=1.0;oneTouch=1.0;playerHealth=100.0;funciono=0");
-        AwakeCollisions();
+        TagCollisions["Hellephant"] = new HashSet<GameObject>();
     }
 }
