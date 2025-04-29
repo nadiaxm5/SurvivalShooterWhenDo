@@ -9965,7 +9965,7 @@ GameObject:
   - component: {fileID: 19546556}
   - component: {fileID: 13536644}
   - component: {fileID: 13644992}
-  m_Layer: 9
+  m_Layer: 0
   m_Name: Hellephant
   m_TagString: Hellephant
   m_Icon: {fileID: 0}

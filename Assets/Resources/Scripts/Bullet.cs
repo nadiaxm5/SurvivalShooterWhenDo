@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 public class Bullet : MonoBehaviour {
     public bool Active = true;
-    public float speed=2f;
+    public float speed=10f;
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void FixedUpdate(){
         {
@@ -30,7 +30,7 @@ public class Bullet : MonoBehaviour {
         if (other.CompareTag("Hellephant")) TagCollisions["Hellephant"].Remove(other.gameObject);
     }
     void Awake() {
-        propertyList = Utils.CreateProperties("speed=2");
+        propertyList = Utils.CreateProperties("speed=10");
         AwakeCollisions();
     }
 }

@@ -35,7 +35,8 @@ public static class Action {
         }
         newObj.transform.position = new Vector3(me.transform.position.x, me.transform.position.y, me.transform.position.z);
         newObj.transform.eulerAngles = new Vector3(me.transform.eulerAngles.x, me.transform.eulerAngles.y, me.transform.eulerAngles.z);
-        newObj.transform.localScale = new Vector3(me.transform.localScale.x, me.transform.localScale.y, me.transform.localScale.z);
+        //Modificado que copie la escala del objeto a spawnear, no la del spawner
+        newObj.transform.localScale = new Vector3(objToSpawn.transform.localScale.x, objToSpawn.transform.localScale.y, objToSpawn.transform.localScale.z); 
     }
     public static void Active(GameObject obj) {
         obj.SetActive(true);
@@ -52,8 +53,8 @@ public static class Action {
             parser.ExpressionContext[s.Key].Set(Utils.GetProperty(s));
         float angle = (float)parser.ParseNumber(angleExp).GetNumber() * Mathf.Deg2Rad;
         float speed = (float)parser.ParseNumber(speedExp).GetNumber();
-        Utils.SetProperty("this.x", obj.transform.position.x + speed * Mathf.Cos(angle) * Time.deltaTime, obj);
-        Utils.SetProperty("this.z", obj.transform.position.z + speed * Mathf.Sin(angle) * Time.deltaTime, obj);
+        Utils.SetProperty("this.x", obj.transform.position.x + speed * Mathf.Sin(angle) * Time.deltaTime, obj); //Intercambiado Sin x Cos z
+        Utils.SetProperty("this.z", obj.transform.position.z + speed * Mathf.Cos(angle) * Time.deltaTime, obj);
     }
     public static void MoveTo(string xExp, string zExp, string speedExp, GameObject obj, Dictionary<string, GameObject> scopeList) {
         Parser parser = new Parser();
