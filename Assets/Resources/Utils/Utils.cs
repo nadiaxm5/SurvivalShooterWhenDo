@@ -41,6 +41,7 @@ public static class Utils
         string[] elements = property.Split(new string[] { "." }, StringSplitOptions.None);
         if (obj != null)
         {
+            var script = obj.GetComponent(obj.name);
             switch (elements[1])
             {
                 case "x": obj.transform.position = new Vector3(value, obj.transform.position.y, obj.transform.position.z); break;
@@ -54,10 +55,12 @@ public static class Utils
                 case "sz": obj.transform.localScale = new Vector3(obj.transform.localScale.x, obj.transform.localScale.y, value); break;
                 case "Active":
                     obj.SetActive(value != 0); // cualquier valor distinto de 0 se considera true
+                    if (script != null && script.GetType().GetField("Active") != null)
+                        script.GetType().GetField("Active").SetValue(script, value != 0);
                     break;
+
                 default:
                     {// search on script properties
-                        var script = obj.GetComponent(obj.name);
                         script.GetType().GetField(elements[1]).SetValue(script, value); break;
                     }
             }
