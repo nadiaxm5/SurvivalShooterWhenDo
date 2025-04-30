@@ -16,6 +16,11 @@
             "Prefab": "Environment"
         },
         {
+            "Name":"TestActive",
+            "Prefab":"TestActive",
+            "Active": false
+        },
+        {
             "Name": "Player",
             "Prefab": "Player",
             "Position": [-13.0, 0.0, 18.0],
@@ -54,7 +59,7 @@
                 },
                 {
                     "When":["this.playerHealth<0"],
-                    "Do":["Animation(2)", "TestActive.Active=0"]
+                    "Do":["Animation(2)", "TestActive.Active=1"]
                 }
             ]
         },
@@ -145,9 +150,6 @@
                     "Do": ["this.x=Player.x-this.desp", "this.y=Player.y+this.despAltura", "this.z=Player.z-this.despCuerpo", "this.ry=Player.ry"]
                 }
             ]
-        },{
-            "Name":"TestActive",
-            "Prefab":"TestActive"
         }
     ]
 }

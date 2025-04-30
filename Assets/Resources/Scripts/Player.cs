@@ -52,12 +52,12 @@ public class Player : MonoBehaviour {
         }
         if(Condition.Compare("this.playerHealth<0",scopeList)){
                 Action.Animation("2",gameObject);
-                Action.Edit("TestActive.Active","0",scopeList);
+                Action.Edit("TestActive.Active","1",scopeList);
         }
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
-        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Edit(this.move,0);Edit(Camera.x,this.x);Edit(Camera.z,this.z-this.desp);Edit(this.funciono,0);Edit(this.x,this.x+this.delta);Edit(this.ry,90);Edit(this.move,1);Edit(this.x,this.x-this.delta);Edit(this.ry,-90);Edit(this.z,this.z+this.delta);Edit(this.ry,0);Edit(this.z,this.z-this.delta);Edit(this.ry,180);Edit(this.playerHealth,this.playerHealth-0.1);this.move==0;this.move==1;this.playerHealth<0;Edit(TestActive.Active,0)");
+        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Edit(this.move,0);Edit(Camera.x,this.x);Edit(Camera.z,this.z-this.desp);Edit(this.funciono,0);Edit(this.x,this.x+this.delta);Edit(this.ry,90);Edit(this.move,1);Edit(this.x,this.x-this.delta);Edit(this.ry,-90);Edit(this.z,this.z+this.delta);Edit(this.ry,0);Edit(this.z,this.z-this.delta);Edit(this.ry,180);Edit(this.playerHealth,this.playerHealth-0.1);this.move==0;this.move==1;this.playerHealth<0;Edit(TestActive.Active,1)");
         if (Active) gameObject.SetActive(true);
         else gameObject.SetActive(false);
     }

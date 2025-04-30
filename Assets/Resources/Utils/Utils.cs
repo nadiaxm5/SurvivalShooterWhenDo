@@ -66,36 +66,61 @@ public static class Utils
     public static Dictionary<string, GameObject> CreateScope(int objID, string scope)
     {
         Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
-        GameObject[] allObjects = UnityEngine.Object.FindObjectsOfType<GameObject>();
         List<string> transformProperties = new List<string> { "x", "y", "z", "rx", "ry", "rz", "sx", "sy", "sz" };
-        foreach (GameObject obj in allObjects)
+
+        // Buscar todos los objetos raíz de la escena
+        GameObject[] rootObjects = UnityEngine.SceneManagement.SceneManager.GetActiveScene().GetRootGameObjects();
+
+        foreach (GameObject root in rootObjects)
         {
-            if (obj.transform.parent == null)
-            { // we are only interested in gameobjects without parent
+            // Recursivamente añadir todos los hijos, incluso si están inactivos
+            foreach (Transform t in root.GetComponentsInChildren<Transform>(true))
+            {
+                GameObject obj = t.gameObject;
                 var script = obj.GetComponent(obj.name);
-                List<string> properties = transformProperties;
+                List<string> properties = new List<string>(transformProperties);
+
                 if (script != null && script.GetType().GetField("propertyList") != null)
                 {
-                    Dictionary<string, float> propertyList = (Dictionary<string, float>)script.GetType().GetField("propertyList").GetValue(script);
+                    var propertyList = (Dictionary<string, float>)script.GetType().GetField("propertyList").GetValue(script);
                     properties.AddRange(propertyList.Keys);
                 }
-                properties.Distinct().ToList();
-                foreach (string p in properties)
-                { // Add object properties
-                    if (scope.Contains(obj.name + "." + p) && !scopeList.ContainsKey(obj.name + "." + p)) scopeList.Add(obj.name + "." + p, obj);
+
+                // Añadir Active si existe como campo
+                if (script != null && script.GetType().GetField("Active") != null)
+                {
+                    properties.Add("Active");
                 }
+
+                properties = properties.Distinct().ToList();
+
+                foreach (string p in properties)
+                {
+                    string fullName = obj.name + "." + p;
+                    if (scope.Contains(fullName) && !scopeList.ContainsKey(fullName))
+                    {
+                        scopeList.Add(fullName, obj);
+                    }
+                }
+
                 if (obj.GetInstanceID() == objID)
-                { // Add scope properties
+                {
                     foreach (string p in properties)
                     {
-                        if (scope.Contains("this." + p) && !scopeList.ContainsKey("this." + p)) scopeList.Add("this." + p, obj);
+                        string thisProp = "this." + p;
+                        if (scope.Contains(thisProp) && !scopeList.ContainsKey(thisProp))
+                        {
+                            scopeList.Add(thisProp, obj);
+                        }
                     }
                 }
             }
         }
 
-        return (scopeList);
+        return scopeList;
     }
+
+
     public static Dictionary<string, GameObject> CreateObjectList(string s)
     {
         Dictionary<string, GameObject> objectList = new Dictionary<string, GameObject>();
