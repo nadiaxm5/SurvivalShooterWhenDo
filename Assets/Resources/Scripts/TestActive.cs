@@ -2,7 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 
 public class TestActive : MonoBehaviour {
-    public bool Active = false;
+    public bool Active = true;
     void FixedUpdate(){
     }
     void Start() {

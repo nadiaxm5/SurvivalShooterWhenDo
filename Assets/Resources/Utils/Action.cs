@@ -32,12 +32,6 @@ public static class Action {
         //Modificado que copie la escala del objeto a spawnear, no la del spawner
         newObj.transform.localScale = new Vector3(objToSpawn.transform.localScale.x, objToSpawn.transform.localScale.y, objToSpawn.transform.localScale.z); 
     }
-    public static void Active(GameObject obj) {
-        obj.SetActive(true);
-    }
-    public static void Inactive(GameObject obj) {
-        obj.SetActive(false);
-    }
     public static void Animation(string state, GameObject obj) {
         obj.GetComponent<Animator>().SetInteger("State", int.Parse(state));
     }

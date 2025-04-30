@@ -43,7 +43,7 @@ public static class Scripts
 			// Diccionarios
 			if (joinProperties.Length > 0)
 				outfile.WriteLine("    public Dictionary<string, float> propertyList = new Dictionary<string, float>();");
-			if (actor.Script.Any(s => s.Do.Any(a => a.Contains("Spawn") || a.Contains("Active") || a.Contains("Inactive"))))
+			if (actor.Script.Any(s => s.Do.Any(a => a.Contains("Spawn"))))
 				outfile.WriteLine("    public Dictionary<string, GameObject> objectList = new Dictionary<string, GameObject>();");
 
 			// FixedUpdate
@@ -79,7 +79,7 @@ public static class Scripts
 						newA = "Edit(" + elements[0] + "," + elements[1] + ")";
 						scope.Add(newA);
 					}
-					else if (a.Contains("Spawn") || a.Contains("Active") || a.Contains("Inactive")) spawns.Add(StringToElement(newA));
+					else if (a.Contains("Spawn")) spawns.Add(StringToElement(newA));
 					else if (a.Contains("Move") || a.Contains("NavigateTo")) scope.Add(a);
 
 					outfile.WriteLine("                Action." + StringToCommand(newA) + ";");
@@ -177,8 +177,6 @@ public static class Scripts
 		else if (name == "Collision" || name == "Animation" || name == "PlaySound" || name == "StopSound") command += ",gameObject)";
 		else if (name == "Keyboard" || name == "Mouse") command += ")"; //Mouse quitado de arriba para que no pida gameobject
 		else if (name == "Spawn") command = "Spawn(objectList[\"" + parameters[0] + "\"],gameObject)";
-		else if (name == "Active") command = "Active(objectList[\"" + parameters[0] + "\"])";
-		else if (name == "Inactive") command = "Inactive(objectList[\"" + parameters[0] + "\"])";
 		else if (name == "Delete") command = "Delete(gameObject)"; //Nuevo
 		else if (name == "QuitGame" || name == "LoadScene") command = name + "()";
 		return (command);

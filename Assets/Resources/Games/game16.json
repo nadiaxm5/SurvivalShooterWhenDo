@@ -17,8 +17,7 @@
         },
         {
             "Name":"TestActive",
-            "Prefab":"TestActive",
-            "Active": false
+            "Prefab":"TestActive"
         },
         {
             "Name": "Player",
@@ -59,7 +58,7 @@
                 },
                 {
                     "When":["this.playerHealth<0"],
-                    "Do":["Animation(2)", "TestActive.Active=1"]
+                    "Do":["Animation(2)", "TestActive.Active=0"]
                 }
             ]
         },
