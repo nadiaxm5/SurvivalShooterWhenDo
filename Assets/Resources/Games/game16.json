@@ -114,7 +114,7 @@
             "Properties": ["speed=10"],
             "Script": [
                 {
-                    "Do": ["Move(this.ry, this.speed)"]
+                    "Do": ["Move(this.ry,this.speed)"]
                 },
                 {
                     "When": ["Collision(Hellephant)"],

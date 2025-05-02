@@ -7,7 +7,7 @@ public class Bullet : MonoBehaviour {
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void FixedUpdate(){
         {
-                Action.Move("this.ry"," this.speed",gameObject,scopeList);
+                Action.Move("this.ry","this.speed",gameObject,scopeList);
         }
         if(Condition.Collision("Hellephant",gameObject)){
                 Action.Delete(gameObject);
@@ -15,7 +15,7 @@ public class Bullet : MonoBehaviour {
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
-        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Move(this.ry, this.speed)");
+        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Move(this.ry,this.speed)");
         if (Active) gameObject.SetActive(true);
         else gameObject.SetActive(false);
     }
