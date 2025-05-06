@@ -5,7 +5,6 @@ public class ShotLight : MonoBehaviour {
     public bool Active = false;
     public float counter=0f;
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
-    public Dictionary<string, GameObject> objectList = new Dictionary<string, GameObject>();
     void FixedUpdate(){
         {
                 Action.Edit("this.x","BulletSpawner.x",scopeList);

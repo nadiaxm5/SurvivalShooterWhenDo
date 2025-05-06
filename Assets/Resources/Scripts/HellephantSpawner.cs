@@ -6,14 +6,13 @@ public class HellephantSpawner : MonoBehaviour {
     public float spawnTime=150.0f;
     public float currentTime=0.0f;
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
-    public Dictionary<string, GameObject> objectList = new Dictionary<string, GameObject>();
     void FixedUpdate(){
         {
                 Action.Edit("this.currentTime","this.currentTime+1",scopeList);
         }
         if(Condition.Compare("this.currentTime==this.spawnTime",scopeList)){
                 Action.Edit("this.currentTime","0",scopeList);
-                Action.Spawn(objectList["Hellephant"],gameObject);
+                Action.Spawn("Hellephant", gameObject);
         }
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
@@ -24,6 +23,5 @@ public class HellephantSpawner : MonoBehaviour {
     }
     void Awake() {
         propertyList = Utils.CreateProperties("spawnTime=150.0;currentTime=0.0");
-        objectList = Utils.CreateObjectList("Hellephant, HellephantSpawner");
     }
 }

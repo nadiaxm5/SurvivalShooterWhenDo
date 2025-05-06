@@ -63,7 +63,7 @@
             "Prefab": "Hellephant",
             "Position": [0.0, 0.0, 32.0],
             "Rotation": [0.0, -130.0, 0.0],
-            "Properties": ["speed=1", "hellephantHealth=100", "delta=0.05"],
+            "Properties": ["speed=1", "hellephantHealth=100", "counter=10", "dead=0"],
             "Script": [
                 {
                     "Do": ["Animation(0)", "NavigateTo(Player.x,Player.z,this.speed)"]
@@ -78,10 +78,14 @@
                 },
                 {
                     "When": ["this.hellephantHealth<=0"],
-                    "Do": ["Animation(2)", "this.speed=0", "this.y=this.y-5"]
+                    "Do": ["Animation(2)", "this.speed=0", "this.dead=1"]
                 },
                 {
-                    "When": ["this.y<-10"],
+                    "When": ["this.counter>0"],
+                    "Do": ["this.y=this.y-1", "this.counter=this.counter-1"]
+                },
+                {
+                    "When": ["this.counter<0"],
                     "Do": ["Delete(this)"]
                 }
             ]
@@ -166,6 +170,21 @@
                 {
                     "When":["this.counter<5"],
                     "Do":["this.counter=this.counter+1"]
+                }
+            ]
+        },
+        {
+            "Name":"MoveYTest",
+            "Prefab":"MoveYTest",
+            "Properties":["counter=10"],
+            "Script": [
+                {
+                    "When": ["this.counter>0"],
+                    "Do": ["this.y=this.y-1", "this.counter=this.counter-1"]
+                },
+                {
+                    "When": ["this.counter<0"],
+                    "Do": ["Delete(this)"]
                 }
             ]
         }

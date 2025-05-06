@@ -7,10 +7,9 @@ public class BulletSpawner : MonoBehaviour {
     public float despAltura=0.3f;
     public float despCuerpo=0.7f;
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
-    public Dictionary<string, GameObject> objectList = new Dictionary<string, GameObject>();
     void FixedUpdate(){
         if(Condition.Mouse("Down")){
-                Action.Spawn(objectList["Bullet"],gameObject);
+                Action.Spawn("Bullet", gameObject);
                 Action.Edit("ShotLight.Active","1",scopeList);
         }
         if(Condition.Compare("Player.ry==90",scopeList)){
@@ -46,7 +45,6 @@ public class BulletSpawner : MonoBehaviour {
     }
     void Awake() {
         propertyList = Utils.CreateProperties("desp=0.28;despAltura=0.3;despCuerpo=0.7");
-        objectList = Utils.CreateObjectList("Bullet, BulletSpawner");
     }
     public bool MouseDown = false;
     void OnMouseDown(){

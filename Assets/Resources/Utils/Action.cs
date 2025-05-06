@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.AI;
 using System.Collections.Generic;
 using UnityEngine.SceneManagement;
+
 public static class Action {
     public static void Edit(string property, string valueExp, Dictionary<string, GameObject> scopeList) {
         Parser parser = new Parser();
@@ -13,25 +14,50 @@ public static class Action {
         GameObject obj = scopeList[property];
         Utils.SetProperty(property,value,obj);
     }
-    public static void Spawn(GameObject objToSpawn, GameObject me) {
-        GameObject newObj = Object.Instantiate(objToSpawn);
-        newObj.name = objToSpawn.name; // Set the name of the spawned object to the name of the prefab
-        newObj.SetActive(true); // Active the spawned object y the Active variable below
-        var scriptType = System.Type.GetType(objToSpawn.name);
-        if (scriptType != null) {
-            var script = newObj.GetComponent(scriptType);
-            if (script.GetType().GetField("propertyList") != null) {
-                Dictionary<string, float> propertyList = (Dictionary<string, float>)script.GetType().GetField("propertyList").GetValue(script);
-                foreach (KeyValuePair<string, float> property in propertyList)
-                    script.GetType().GetField(property.Key).SetValue(script, property.Value);
-            }
-            if (script.GetType().GetField("Active")!=null) script.GetType().GetField("Active").SetValue(script, true); // Active variable set to true
+
+    public static void Spawn(string prefabName, GameObject me)
+    {
+        GameObject prefab = Resources.Load<GameObject>("Prefabs/" + prefabName);
+        if (prefab == null)
+        {
+            Debug.LogError($"[Spawn] No se encontró el prefab 'Prefabs/{prefabName}' en Resources.");
+            return;
         }
-        newObj.transform.position = new Vector3(me.transform.position.x, me.transform.position.y, me.transform.position.z);
-        newObj.transform.eulerAngles = new Vector3(me.transform.eulerAngles.x, me.transform.eulerAngles.y, me.transform.eulerAngles.z);
-        //Modificado que copie la escala del objeto a spawnear, no la del spawner
-        newObj.transform.localScale = new Vector3(objToSpawn.transform.localScale.x, objToSpawn.transform.localScale.y, objToSpawn.transform.localScale.z); 
+
+        GameObject newObj = Object.Instantiate(prefab);
+        newObj.name = prefab.name;
+        newObj.SetActive(true);
+
+        var scriptType = System.Type.GetType(prefab.name);
+        if (scriptType != null)
+        {
+            var script = newObj.GetComponent(scriptType);
+            if (script != null)
+            {
+                var propListField = scriptType.GetField("propertyList");
+                if (propListField != null)
+                {
+                    Dictionary<string, float> propertyList = (Dictionary<string, float>)propListField.GetValue(script);
+                    foreach (var property in propertyList)
+                    {
+                        var field = scriptType.GetField(property.Key);
+                        if (field != null)
+                            field.SetValue(script, property.Value);
+                    }
+                }
+
+                var activeField = scriptType.GetField("Active");
+                if (activeField != null)
+                    activeField.SetValue(script, true);
+            }
+        }
+
+        newObj.transform.position = me.transform.position;
+        newObj.transform.eulerAngles = me.transform.eulerAngles;
+        newObj.transform.localScale = prefab.transform.localScale;
     }
+
+
     public static void Animation(string state, GameObject obj) {
         obj.GetComponent<Animator>().SetInteger("State", int.Parse(state));
     }

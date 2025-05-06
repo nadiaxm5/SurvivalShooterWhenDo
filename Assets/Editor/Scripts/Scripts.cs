@@ -43,8 +43,6 @@ public static class Scripts
             // Diccionarios
             if (joinProperties.Length > 0)
                 outfile.WriteLine("    public Dictionary<string, float> propertyList = new Dictionary<string, float>();");
-            if (actor.Script.Any(s => s.Do.Any(a => a.Contains("Spawn"))))
-                outfile.WriteLine("    public Dictionary<string, GameObject> objectList = new Dictionary<string, GameObject>();");
 
             // FixedUpdate
             outfile.WriteLine("    void FixedUpdate(){");
@@ -95,7 +93,6 @@ public static class Scripts
             if (spawns.Count > 0)
             {
                 string joinSpawnsNow = string.Join(",", spawns);
-                awakeLines.Add("        objectList = Utils.CreateObjectList(\"" + joinSpawnsNow + "\");");
             }
 
             // Start
@@ -176,7 +173,7 @@ public static class Scripts
         else if (name == "Move" || name == "MoveTo" || name == "NavigateTo") command += ",gameObject,scopeList)";
         else if (name == "Collision" || name == "Animation" || name == "PlaySound" || name == "StopSound") command += ",gameObject)";
         else if (name == "Keyboard" || name == "Mouse") command += ")"; //Mouse quitado de arriba para que no pida gameobject
-        else if (name == "Spawn") command = "Spawn(objectList[\"" + parameters[0] + "\"],gameObject)";
+        else if (name == "Spawn") command = "Spawn(\"" + parameters[0] + "\", gameObject)";
         else if (name == "Delete") command = "Delete(gameObject)"; //Nuevo
         else if (name == "QuitGame" || name == "LoadScene") command = name + "()";
         return (command);

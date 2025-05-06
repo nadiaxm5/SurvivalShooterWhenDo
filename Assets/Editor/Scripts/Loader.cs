@@ -60,7 +60,7 @@ public static class Loader {
     }
     private static void LoadPrefabs(List<ActorJson> actorList) {
         foreach (ActorJson actor in actorList) {
-            Object prefab = AssetDatabase.LoadAssetAtPath("Assets/Prefabs/" + actor.Prefab + ".prefab", typeof(GameObject));
+            Object prefab = AssetDatabase.LoadAssetAtPath("Assets/Resources/Prefabs/" + actor.Prefab + ".prefab", typeof(GameObject));
             GameObject obj = (GameObject)PrefabUtility.InstantiatePrefab((GameObject)prefab);
             obj.name = actor.Name;
             if (actor.Tag != null) obj.tag = actor.Tag;
