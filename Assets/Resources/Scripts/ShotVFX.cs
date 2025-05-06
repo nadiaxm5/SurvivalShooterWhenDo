@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public class ShotLight : MonoBehaviour {
+public class ShotVFX : MonoBehaviour {
     public bool Active = false;
     public float counter=0f;
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();

@@ -19,10 +19,10 @@
             "Name": "Player",
             "Prefab": "Player",
             "Position": [-13.0, 0.0, 18.0],
-            "Properties": ["move=0", "speed=3", "desp=7", "time=1.0", "oneTouch=1.0", "playerHealth=100.0", "funciono=0"],
+            "Properties": ["move=0", "speed=3", "desp=7", "time=1.0", "oneTouch=1.0", "lastHealth=100.0", "playerHealth=100.0"],
             "Script": [
                 {
-                    "Do": ["this.move=0", "Animation(0)", "Camera.x=this.x", "Camera.z=this.z-this.desp", "this.funciono=0"]
+                    "Do": ["this.move=0", "Animation(0)", "Camera.x=this.x", "Camera.z=this.z-this.desp"]
                 },
                 {
                     "When": ["Keyboard(RightArrow,Press)"],
@@ -55,6 +55,14 @@
                 {
                     "When":["this.playerHealth<0"],
                     "Do":["Animation(2)"]
+                },
+                {
+                    "When":["this.playerHealth==this.lastHealth"],
+                    "Do":["DamageCanvas.Active=0"]
+                },
+                {
+                    "When":["this.playerHealth<this.lastHealth"],
+                    "Do":["DamageCanvas.Active=1", "this.lastHealth=this.playerHealth"]
                 }
             ]
         },
@@ -136,7 +144,7 @@
             "Script": [
                 {
                     "When": ["Mouse()"],
-                    "Do": ["Spawn(Bullet, BulletSpawner)", "ShotLight.Active=1"]
+                    "Do": ["Spawn(Bullet, BulletSpawner)", "ShotVFX.Active=1"]
                 },
                 {
                     "When": ["Player.ry==90"],
@@ -157,8 +165,8 @@
             ]
         },
         {
-            "Name":"ShotLight",
-            "Prefab":"ShotLight",
+            "Name":"ShotVFX",
+            "Prefab":"ShotVFX",
             "Active": false,
             "Properties":["counter=0"],
             "Script": [
@@ -174,6 +182,11 @@
                     "Do":["this.counter=this.counter+1"]
                 }
             ]
+        },
+        {
+            "Name":"DamageCanvas",
+            "Prefab":"DamageCanvas",
+            "Active": false
         }
     ]
 }

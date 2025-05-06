@@ -8,8 +8,8 @@ public class Player : MonoBehaviour {
     public float desp=7f;
     public float time=1.0f;
     public float oneTouch=1.0f;
+    public float lastHealth=100.0f;
     public float playerHealth=100.0f;
-    public float funciono=0f;
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void FixedUpdate(){
         {
@@ -17,7 +17,6 @@ public class Player : MonoBehaviour {
                 Action.Animation("0",gameObject);
                 Action.Edit("Camera.x","this.x",scopeList);
                 Action.Edit("Camera.z","this.z-this.desp",scopeList);
-                Action.Edit("this.funciono","0",scopeList);
         }
         if(Condition.Keyboard("RightArrow","Press")){
                 Action.Edit("this.ry","90",scopeList);
@@ -52,10 +51,17 @@ public class Player : MonoBehaviour {
         if(Condition.Compare("this.playerHealth<0",scopeList)){
                 Action.Animation("2",gameObject);
         }
+        if(Condition.Compare("this.playerHealth==this.lastHealth",scopeList)){
+                Action.Edit("DamageCanvas.Active","0",scopeList);
+        }
+        if(Condition.Compare("this.playerHealth<this.lastHealth",scopeList)){
+                Action.Edit("DamageCanvas.Active","1",scopeList);
+                Action.Edit("this.lastHealth","this.playerHealth",scopeList);
+        }
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
-        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Edit(this.move,0);Edit(Camera.x,this.x);Edit(Camera.z,this.z-this.desp);Edit(this.funciono,0);Edit(this.ry,90);Move(this.ry,this.speed);Edit(this.move,1);Edit(this.ry,-90);Edit(this.ry,0);Edit(this.ry,180);Edit(this.playerHealth,this.playerHealth-0.1);this.move==0;this.move==1;this.playerHealth<0");
+        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Edit(this.move,0);Edit(Camera.x,this.x);Edit(Camera.z,this.z-this.desp);Edit(this.ry,90);Move(this.ry,this.speed);Edit(this.move,1);Edit(this.ry,-90);Edit(this.ry,0);Edit(this.ry,180);Edit(this.playerHealth,this.playerHealth-0.1);this.move==0;this.move==1;this.playerHealth<0;this.playerHealth==this.lastHealth;Edit(DamageCanvas.Active,0);this.playerHealth<this.lastHealth;Edit(DamageCanvas.Active,1);Edit(this.lastHealth,this.playerHealth)");
         if (Active) gameObject.SetActive(true);
         else gameObject.SetActive(false);
     }
@@ -67,7 +73,7 @@ public class Player : MonoBehaviour {
         if (other.CompareTag("Hellephant")) TagCollisions["Hellephant"].Remove(other.gameObject);
     }
     void Awake() {
-        propertyList = Utils.CreateProperties("move=0;speed=3;desp=7;time=1.0;oneTouch=1.0;playerHealth=100.0;funciono=0");
+        propertyList = Utils.CreateProperties("move=0;speed=3;desp=7;time=1.0;oneTouch=1.0;lastHealth=100.0;playerHealth=100.0");
         TagCollisions["Hellephant"] = new HashSet<GameObject>();
     }
 }
