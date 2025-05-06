@@ -43,15 +43,13 @@ public static class Condition {
         return false;
     }
 
-    public static bool Mouse(string type)
+    private static bool previousMousePressed = false;
+
+    public static bool Mouse()
     {
-        switch (type)
-        {
-            case "Press": return Input.GetMouseButton(0);
-            case "Down": return Input.GetMouseButtonDown(0);
-            case "Up": return Input.GetMouseButtonUp(0);
-            default: break;
-        }
-        return false;
+        bool currentPressed = Input.GetMouseButton(0);
+        bool firstFrame = !previousMousePressed && currentPressed;
+        previousMousePressed = currentPressed;
+        return firstFrame;
     }
 }

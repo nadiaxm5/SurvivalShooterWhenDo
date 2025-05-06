@@ -69,7 +69,7 @@ public static class Utils
     public static Dictionary<string, GameObject> CreateScope(int objID, string scope)
     {
         Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
-        List<string> transformProperties = new List<string> { "x", "y", "z", "rx", "ry", "rz", "sx", "sy", "sz" };
+        List<string> baseProperties = new List<string> { "x", "y", "z", "rx", "ry", "rz", "sx", "sy", "sz", "Active" };
 
         // Buscar todos los objetos raíz de la escena
         GameObject[] rootObjects = UnityEngine.SceneManagement.SceneManager.GetActiveScene().GetRootGameObjects();
@@ -81,18 +81,12 @@ public static class Utils
             {
                 GameObject obj = t.gameObject;
                 var script = obj.GetComponent(obj.name);
-                List<string> properties = new List<string>(transformProperties);
+                List<string> properties = new List<string>(baseProperties);
 
                 if (script != null && script.GetType().GetField("propertyList") != null)
                 {
                     var propertyList = (Dictionary<string, float>)script.GetType().GetField("propertyList").GetValue(script);
                     properties.AddRange(propertyList.Keys);
-                }
-
-                // Añadir Active si existe como campo
-                if (script != null && script.GetType().GetField("Active") != null)
-                {
-                    properties.Add("Active");
                 }
 
                 properties = properties.Distinct().ToList();

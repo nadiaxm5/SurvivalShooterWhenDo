@@ -18,45 +18,53 @@ public static class Action {
     public static void Spawn(string prefabName, GameObject me)
     {
         GameObject prefab = Resources.Load<GameObject>("Prefabs/" + prefabName);
-        if (prefab == null)
-        {
-            Debug.LogError($"[Spawn] No se encontró el prefab 'Prefabs/{prefabName}' en Resources.");
-            return;
-        }
-
         GameObject newObj = Object.Instantiate(prefab);
         newObj.name = prefab.name;
         newObj.SetActive(true);
 
-        var scriptType = System.Type.GetType(prefab.name);
-        if (scriptType != null)
-        {
-            var script = newObj.GetComponent(scriptType);
-            if (script != null)
-            {
-                var propListField = scriptType.GetField("propertyList");
-                if (propListField != null)
-                {
-                    Dictionary<string, float> propertyList = (Dictionary<string, float>)propListField.GetValue(script);
-                    foreach (var property in propertyList)
-                    {
-                        var field = scriptType.GetField(property.Key);
-                        if (field != null)
-                            field.SetValue(script, property.Value);
-                    }
-                }
+        //Obtener el tipo del script generado (por nombre de clase)
+        System.Type scriptType = System.Type.GetType(prefabName);
 
-                var activeField = scriptType.GetField("Active");
-                if (activeField != null)
-                    activeField.SetValue(script, true);
+        //Si falla, buscar en todos los tipos cargados (fallback)
+        if (scriptType == null)
+        {
+            foreach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies())
+            {
+                scriptType = assembly.GetType(prefabName);
+                if (scriptType != null) break;
             }
         }
 
+        //Si encontramos el tipo, añadirlo como componente
+        if (scriptType != null && scriptType.IsSubclassOf(typeof(MonoBehaviour)))
+        {
+            var script = newObj.AddComponent(scriptType);
+
+            // Activar y aplicar propiedades
+            var activeField = scriptType.GetField("Active");
+            if (activeField != null) activeField.SetValue(script, true);
+
+            var propListField = scriptType.GetField("propertyList");
+            if (propListField != null)
+            {
+                Dictionary<string, float> propertyList = (Dictionary<string, float>)propListField.GetValue(script);
+                if (propertyList != null)
+                {
+                    foreach (var pair in propertyList)
+                    {
+                        var field = scriptType.GetField(pair.Key);
+                        if (field != null)
+                            field.SetValue(script, pair.Value);
+                    }
+                }
+            }
+        }
+
+        // Posicionamiento
         newObj.transform.position = me.transform.position;
         newObj.transform.eulerAngles = me.transform.eulerAngles;
         newObj.transform.localScale = prefab.transform.localScale;
     }
-
 
     public static void Animation(string state, GameObject obj) {
         obj.GetComponent<Animator>().SetInteger("State", int.Parse(state));

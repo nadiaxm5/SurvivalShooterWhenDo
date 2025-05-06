@@ -8,7 +8,7 @@ public class BulletSpawner : MonoBehaviour {
     public float despCuerpo=0.7f;
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void FixedUpdate(){
-        if(Condition.Mouse("Down")){
+        if(Condition.Mouse()){
                 Action.Spawn("Bullet", gameObject);
                 Action.Edit("ShotLight.Active","1",scopeList);
         }
@@ -46,8 +46,8 @@ public class BulletSpawner : MonoBehaviour {
     void Awake() {
         propertyList = Utils.CreateProperties("desp=0.28;despAltura=0.3;despCuerpo=0.7");
     }
-    public bool MouseDown = false;
-    void OnMouseDown(){
-        MouseDown=true;
+    public bool Mouse = false;
+    void OnMouse(){
+        Mouse=true;
     }
 }

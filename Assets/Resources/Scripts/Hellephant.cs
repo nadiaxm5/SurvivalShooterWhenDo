@@ -2,10 +2,10 @@ using UnityEngine;
 using System.Collections.Generic;
 
 public class Hellephant : MonoBehaviour {
-    public bool Active = true;
+    public bool Active = false;
     public float speed=1f;
     public float hellephantHealth=100f;
-    public float counter=100f;
+    public float counter=50f;
     public float dead=0f;
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void FixedUpdate(){
@@ -47,7 +47,7 @@ public class Hellephant : MonoBehaviour {
         if (other.CompareTag("Bullet")) TagCollisions["Bullet"].Remove(other.gameObject);
     }
     void Awake() {
-        propertyList = Utils.CreateProperties("speed=1;hellephantHealth=100;counter=100;dead=0");
+        propertyList = Utils.CreateProperties("speed=1;hellephantHealth=100;counter=50;dead=0");
         TagCollisions["Bullet"] = new HashSet<GameObject>();
     }
 }

@@ -2,7 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 
 public class Bullet : MonoBehaviour {
-    public bool Active = true;
+    public bool Active = false;
     public float speed=10f;
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void FixedUpdate(){
