@@ -6,9 +6,9 @@ TagManager:
   tags:
   - Canvas
   - Bullet
+  - ZomBear
   - Hellephant
   - Obstacle
-  - ZomBear
   layers:
   - Default
   - TransparentFX
