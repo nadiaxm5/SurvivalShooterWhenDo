@@ -70,7 +70,7 @@
             "Name": "Hellephant",
             "Prefab": "Hellephant",
             "Active": false,
-            "Properties": ["speed=1", "health=100", "counter=50", "dead=0"],
+            "Properties": ["speed=1", "health=300", "counter=50", "dead=0"],
             "Script": [
                 {
                     "Do": ["Animation(0)", "NavigateTo(Player.x,Player.z,this.speed)"]
@@ -81,7 +81,7 @@
                 },
                 {
                     "When": ["Collision(Bullet)"],
-                    "Do": ["this.health=this.health-50"]
+                    "Do": ["this.health=this.health-10"]
                 },
                 {
                     "When": ["this.health<=0"],
