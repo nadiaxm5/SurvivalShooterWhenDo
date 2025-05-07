@@ -8,6 +8,7 @@ TagManager:
   - Bullet
   - Hellephant
   - Obstacle
+  - ZomBear
   layers:
   - Default
   - TransparentFX
