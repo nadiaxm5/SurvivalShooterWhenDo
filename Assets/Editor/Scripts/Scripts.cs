@@ -5,6 +5,7 @@ using System.IO;
 using UnityEditor;
 using UnityEngine;
 using Unity.VisualScripting.YamlDotNet.Core.Tokens;
+
 public static class Scripts
 {
     public static void Create(List<ActorJson> actorList)
@@ -172,10 +173,10 @@ public static class Scripts
         if (name == "Compare" || name == "Edit") command += ",scopeList)";
         else if (name == "Move" || name == "MoveTo" || name == "NavigateTo") command += ",gameObject,scopeList)";
         else if (name == "Collision" || name == "Animation" || name == "PlaySound" || name == "StopSound") command += ",gameObject)";
-        else if (name == "Keyboard") command += ")"; 
+        else if (name == "Keyboard" || name == "Mouse") command += ")"; //Mouse quitado de arriba para que no pida gameobject
         else if (name == "Spawn") command = "Spawn(\"" + parameters[0] + "\", gameObject)";
         else if (name == "Delete") command = "Delete(gameObject)"; //Nuevo
-        else if (name == "QuitGame" || name == "LoadScene" || name == "Mouse") command = name + "()"; //Mouse quitado de arriba para que no pida gameobject ni string
+        else if (name == "QuitGame" || name == "LoadScene") command = name + "()";
         return (command);
     }
 

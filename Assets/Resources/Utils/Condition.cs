@@ -2,26 +2,34 @@
 using UnityEngine;
 using System;
 using System.Collections.Generic;
-public static class Condition {
-    public static bool Compare(string a, Dictionary<string, GameObject> scopeList) {
+
+public static class Condition
+{
+    public static bool Compare(string a, Dictionary<string, GameObject> scopeList)
+    {
         Parser parser = new Parser();
         foreach (KeyValuePair<string, GameObject> s in scopeList)
             parser.ExpressionContext[s.Key].Set(Utils.GetProperty(s));
         return (parser.Parse(a).GetResult());
     }
-    public static bool Collision(string tag, GameObject obj) {
+
+    public static bool Collision(string tag, GameObject obj)
+    {
         var script = obj.GetComponent(typeof(MonoBehaviour));
-		var tagCollisionsField = script.GetType().GetField("TagCollisions");
-		if (tagCollisionsField == null) return false;
+        var tagCollisionsField = script.GetType().GetField("TagCollisions");
+        if (tagCollisionsField == null) return false;
 
-		var tagCollisions = tagCollisionsField.GetValue(script) as Dictionary<string, HashSet<GameObject>>;
-		if (tagCollisions == null || !tagCollisions.ContainsKey(tag)) return false;
+        var tagCollisions = tagCollisionsField.GetValue(script) as Dictionary<string, HashSet<GameObject>>;
+        if (tagCollisions == null || !tagCollisions.ContainsKey(tag)) return false;
 
-		return tagCollisions[tag].Count > 0;
-	}
-    public static bool Keyboard(string key, string keyMode) {
+        return tagCollisions[tag].Count > 0;
+    }
+
+    public static bool Keyboard(string key, string keyMode)
+    {
         KeyCode k = (KeyCode)Enum.Parse(typeof(KeyCode), key);
-        switch (keyMode) {
+        switch (keyMode)
+        {
             case "Press": return Input.GetKey(k);
             case "Down": return Input.GetKeyDown(k);
             case "Up": return Input.GetKeyUp(k);
@@ -43,13 +51,24 @@ public static class Condition {
         return false;
     }
 
-    private static bool previousMousePressed = false;
+    private static bool toggle = false;
 
-    public static bool Mouse()
+    public static bool Mouse(string type)
     {
-        bool currentPressed = Input.GetMouseButton(0);
-        bool firstFrame = !previousMousePressed && currentPressed;
-        previousMousePressed = currentPressed;
-        return firstFrame;
+        switch (type)
+        {
+            case "Press":
+                {
+                    if (Input.GetMouseButton(0))
+                    {
+                        toggle = !toggle;
+                        return toggle;
+                    }
+                    toggle = false; // Reset cuando se suelta
+                    return false;
+                }
+            case "Up": return Input.GetMouseButton(0) == false;
+            default: return false;
+        }
     }
 }

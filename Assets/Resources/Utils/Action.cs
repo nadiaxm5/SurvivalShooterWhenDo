@@ -4,15 +4,18 @@ using UnityEngine.AI;
 using System.Collections.Generic;
 using UnityEngine.SceneManagement;
 
-public static class Action {
-    public static void Edit(string property, string valueExp, Dictionary<string, GameObject> scopeList) {
+public static class Action
+{
+    public static void Edit(string property, string valueExp, Dictionary<string, GameObject> scopeList)
+    {
         Parser parser = new Parser();
-        foreach (KeyValuePair<string, GameObject> s in scopeList) {
+        foreach (KeyValuePair<string, GameObject> s in scopeList)
+        {
             parser.ExpressionContext[s.Key].Set(Utils.GetProperty(s));
         }
         float value = (float)parser.ParseNumber(valueExp).GetNumber();
         GameObject obj = scopeList[property];
-        Utils.SetProperty(property,value,obj);
+        Utils.SetProperty(property, value, obj);
     }
 
     public static void Spawn(string prefabName, GameObject me)
@@ -64,12 +67,33 @@ public static class Action {
         newObj.transform.position = me.transform.position;
         newObj.transform.eulerAngles = me.transform.eulerAngles;
         newObj.transform.localScale = prefab.transform.localScale;
+
+        // Lógica especial si tiene LineRenderer (para el rayo visual)
+        LineRenderer lr = newObj.GetComponent<LineRenderer>();
+        if (lr != null)
+        {
+            Vector3 start = newObj.transform.position;
+            float angle = newObj.transform.eulerAngles.y * Mathf.Deg2Rad;
+            Vector3 dir = new Vector3(Mathf.Sin(angle), 0, Mathf.Cos(angle));
+
+            Vector3 end = start + dir * 100f;
+            if (Physics.Raycast(start, dir, out RaycastHit hit, 100f))
+            {
+                end = hit.point;
+            }
+
+            lr.SetPosition(0, start);
+            lr.SetPosition(1, end);
+        }
     }
 
-    public static void Animation(string state, GameObject obj) {
+    public static void Animation(string state, GameObject obj)
+    {
         obj.GetComponent<Animator>().SetInteger("State", int.Parse(state));
     }
-    public static void Move(string angleExp, string speedExp, GameObject obj, Dictionary<string, GameObject> scopeList) {
+
+    public static void Move(string angleExp, string speedExp, GameObject obj, Dictionary<string, GameObject> scopeList)
+    {
         Parser parser = new Parser();
         foreach (KeyValuePair<string, GameObject> s in scopeList)
             parser.ExpressionContext[s.Key].Set(Utils.GetProperty(s));
@@ -78,9 +102,11 @@ public static class Action {
         Utils.SetProperty("this.x", obj.transform.position.x + speed * Mathf.Sin(angle) * Time.deltaTime, obj); //Intercambiado Sin x Cos z
         Utils.SetProperty("this.z", obj.transform.position.z + speed * Mathf.Cos(angle) * Time.deltaTime, obj);
     }
-    public static void MoveTo(string xExp, string zExp, string speedExp, GameObject obj, Dictionary<string, GameObject> scopeList) {
+
+    public static void MoveTo(string xExp, string zExp, string speedExp, GameObject obj, Dictionary<string, GameObject> scopeList)
+    {
         Parser parser = new Parser();
-        foreach (KeyValuePair<string, GameObject> s in scopeList) 
+        foreach (KeyValuePair<string, GameObject> s in scopeList)
             parser.ExpressionContext[s.Key].Set(Utils.GetProperty(s));
         float x = (float)parser.ParseNumber(xExp).GetNumber();
         float z = (float)parser.ParseNumber(zExp).GetNumber();
@@ -88,9 +114,11 @@ public static class Action {
         Utils.SetProperty("this.x", obj.transform.position.x + speed * (x - obj.transform.position.x) * Time.deltaTime, obj);
         Utils.SetProperty("this.z", obj.transform.position.z + speed * (z - obj.transform.position.z) * Time.deltaTime, obj);
     }
-    public static void NavigateTo(string xExp, string zExp, string speedExp, GameObject obj, Dictionary<string, GameObject> scopeList) {
+
+    public static void NavigateTo(string xExp, string zExp, string speedExp, GameObject obj, Dictionary<string, GameObject> scopeList)
+    {
         Parser parser = new Parser();
-        foreach (KeyValuePair<string, GameObject> s in scopeList) 
+        foreach (KeyValuePair<string, GameObject> s in scopeList)
             parser.ExpressionContext[s.Key].Set(Utils.GetProperty(s));
 
         float x = (float)parser.ParseNumber(xExp).GetNumber();
@@ -100,21 +128,29 @@ public static class Action {
         agent.speed = speed;
         agent.SetDestination(new Vector3(x, obj.transform.position.y, z));
     }
-    public static void LoadScene() {
+
+    public static void LoadScene()
+    {
         SceneManager.LoadScene(0);
     }
-    public static void QuitGame() {
+
+    public static void QuitGame()
+    {
         Application.Quit();
     }
-    public static void PlaySound(string audioClip, GameObject obj) {
+
+    public static void PlaySound(string audioClip, GameObject obj)
+    {
         AudioSource[] audios = obj.GetComponents<AudioSource>();
-        foreach (AudioSource audio in audios) 
-            if(audio.clip.name==audioClip && !audio.isPlaying) audio.Play();
-    }
-    public static void StopSound(string audioClip, GameObject obj) {
-        AudioSource[] audios= obj.GetComponents<AudioSource>();
         foreach (AudioSource audio in audios)
-            if(audio.clip.name==audioClip) audio.Stop();
+            if (audio.clip.name == audioClip && !audio.isPlaying) audio.Play();
+    }
+
+    public static void StopSound(string audioClip, GameObject obj)
+    {
+        AudioSource[] audios = obj.GetComponents<AudioSource>();
+        foreach (AudioSource audio in audios)
+            if (audio.clip.name == audioClip) audio.Stop();
     }
 
     //Nuevo
