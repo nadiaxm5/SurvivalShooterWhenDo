@@ -42,15 +42,15 @@
                 },
                 {
                     "When": ["Collision(Hellephant)"],
-                    "Do": ["this.health=this.health-0.1"]
+                    "Do": ["this.health=this.health-0.3"]
                 },
                 {
                     "When": ["Collision(ZomBear)"],
-                    "Do": ["this.health=this.health-0.1"]
+                    "Do": ["this.health=this.health-0.15"]
                 },
                 {
                     "When": ["Collision(ZomBunny)"],
-                    "Do": ["this.health=this.health-0.1"]
+                    "Do": ["this.health=this.health-0.15"]
                 },
                 {
                     "When":["this.health<0"],
@@ -70,7 +70,7 @@
             "Name": "Hellephant",
             "Prefab": "Hellephant",
             "Active": false,
-            "Properties": ["speed=1", "health=300", "counter=50", "dead=0"],
+            "Properties": ["speed=2", "health=300", "counter=50", "dead=0"],
             "Script": [
                 {
                     "Do": ["Animation(0)", "NavigateTo(Player.x,Player.z,this.speed)"]
@@ -89,7 +89,7 @@
                 },
                 {
                     "When": ["this.dead==1"],
-                    "Do": ["this.y=this.y-0.01", "this.counter=this.counter-1"]
+                    "Do": ["this.counter=this.counter-1"]
                 },
                 {
                     "When": ["this.counter<0"],
@@ -101,7 +101,7 @@
             "Name": "ZomBear",
             "Prefab": "ZomBear",
             "Active": false,
-            "Properties": ["speed=1", "health=100", "counter=50", "dead=0"],
+            "Properties": ["speed=3", "health=100", "counter=50", "dead=0"],
             "Script": [
                 {
                     "Do": ["Animation(0)", "NavigateTo(Player.x,Player.z,this.speed)"]
@@ -112,7 +112,7 @@
                 },
                 {
                     "When": ["Collision(Bullet)"],
-                    "Do": ["this.health=this.health-50"]
+                    "Do": ["this.health=this.health-10"]
                 },
                 {
                     "When": ["this.health<=0"],
@@ -120,7 +120,7 @@
                 },
                 {
                     "When": ["this.dead==1"],
-                    "Do": ["this.y=this.y-0.01", "this.counter=this.counter-1"]
+                    "Do": ["this.counter=this.counter-1"]
                 },
                 {
                     "When": ["this.counter<0"],
@@ -132,7 +132,7 @@
             "Name": "ZomBunny",
             "Prefab": "ZomBunny",
             "Active": false,
-            "Properties": ["speed=1", "health=100", "counter=50", "dead=0"],
+            "Properties": ["speed=3", "health=100", "counter=50", "dead=0"],
             "Script": [
                 {
                     "Do": ["Animation(0)", "NavigateTo(Player.x,Player.z,this.speed)"]
@@ -143,7 +143,7 @@
                 },
                 {
                     "When": ["Collision(Bullet)"],
-                    "Do": ["this.health=this.health-50"]
+                    "Do": ["this.health=this.health-10"]
                 },
                 {
                     "When": ["this.health<=0"],
@@ -151,7 +151,7 @@
                 },
                 {
                     "When": ["this.dead==1"],
-                    "Do": ["this.y=this.y-0.01", "this.counter=this.counter-1"]
+                    "Do": ["this.counter=this.counter-1"]
                 },
                 {
                     "When": ["this.counter<0"],
@@ -164,7 +164,7 @@
             "Prefab": "HellephantSpawner",
             "Position": [0.0, 0.0, 32.0],
             "Rotation": [0.0, -130.0, 0.0],
-            "Properties": ["spawnTime=150.0", "currentTime=0.0"],
+            "Properties": ["spawnTime=300.0", "currentTime=0.0"],
             "Script": [
                 {
                     "Do": ["this.currentTime=this.currentTime+1"]
@@ -262,15 +262,7 @@
             "Properties":["counter=0"],
             "Script": [
                 {
-                    "Do": ["this.x=BulletSpawner.x", "this.y=BulletSpawner.y", "this.z=BulletSpawner.z"]
-                },
-                {
-                    "When":["this.counter>=5"],
-                    "Do":["this.Active=0", "this.counter=0"]
-                },
-                {
-                    "When":["this.counter<5"],
-                    "Do":["this.counter=this.counter+1"]
+                    "Do": ["this.x=BulletSpawner.x", "this.y=BulletSpawner.y", "this.z=BulletSpawner.z", "Delete(this)"]
                 }
             ]
         },
