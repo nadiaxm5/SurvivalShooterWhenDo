@@ -19,7 +19,7 @@
             "Name": "Player",
             "Prefab": "Player",
             "Position": [0.0, 0.0, 0.0],
-            "Properties": ["move=0", "speed=5", "desp=7", "time=1.0", "oneTouch=1.0", "lastHealth=100.0", "health=100.0"],
+            "Properties": ["move=0", "speed=5", "desp=7", "time=1.0", "oneTouch=1.0", "lastHealth=100.0", "health=100.0", "score=0"],
             "Script": [
                 {
                     "Do": ["this.move=0", "Animation(0)", "Camera.x=this.x", "Camera.z=this.z-this.desp"]
@@ -42,15 +42,15 @@
                 },
                 {
                     "When": ["Collision(Hellephant)"],
-                    "Do": ["this.health=this.health-0.3"]
+                    "Do": ["this.health=this.health-0.002"]
                 },
                 {
                     "When": ["Collision(ZomBear)"],
-                    "Do": ["this.health=this.health-0.15"]
+                    "Do": ["this.health=this.health-0.001"]
                 },
                 {
                     "When": ["Collision(ZomBunny)"],
-                    "Do": ["this.health=this.health-0.15"]
+                    "Do": ["this.health=this.health-0.001"]
                 },
                 {
                     "When":["this.health<0"],
@@ -70,7 +70,7 @@
             "Name": "Hellephant",
             "Prefab": "Hellephant",
             "Active": false,
-            "Properties": ["speed=2", "health=300", "counter=50", "dead=0"],
+            "Properties": ["speed=2", "health=300", "counter=30", "dead=0"],
             "Script": [
                 {
                     "Do": ["Animation(0)", "NavigateTo(Player.x,Player.z,this.speed)"]
@@ -93,7 +93,7 @@
                 },
                 {
                     "When": ["this.counter<0"],
-                    "Do": ["this.dead=0", "Delete(this)"]
+                    "Do": ["this.dead=0", "Player.score=Player.score+50", "Delete(this)"]
                 }
             ]
         },
@@ -101,7 +101,7 @@
             "Name": "ZomBear",
             "Prefab": "ZomBear",
             "Active": false,
-            "Properties": ["speed=3", "health=100", "counter=50", "dead=0"],
+            "Properties": ["speed=3", "health=100", "counter=30", "dead=0"],
             "Script": [
                 {
                     "Do": ["Animation(0)", "NavigateTo(Player.x,Player.z,this.speed)"]
@@ -124,7 +124,7 @@
                 },
                 {
                     "When": ["this.counter<0"],
-                    "Do": ["this.dead=0", "Delete(this)"]
+                    "Do": ["this.dead=0", "Player.score=Player.score+10", "Delete(this)"]
                 }
             ]
         },
@@ -132,7 +132,7 @@
             "Name": "ZomBunny",
             "Prefab": "ZomBunny",
             "Active": false,
-            "Properties": ["speed=3", "health=100", "counter=50", "dead=0"],
+            "Properties": ["speed=3", "health=100", "counter=30", "dead=0"],
             "Script": [
                 {
                     "Do": ["Animation(0)", "NavigateTo(Player.x,Player.z,this.speed)"]
@@ -155,7 +155,7 @@
                 },
                 {
                     "When": ["this.counter<0"],
-                    "Do": ["this.dead=0", "Delete(this)"]
+                    "Do": ["this.dead=0", "Player.score=Player.score+10", "Delete(this)"]
                 }
             ]
         },
@@ -267,17 +267,26 @@
             ]
         },
         {
-            "Name":"DamageCanvas",
-            "Prefab":"DamageCanvas",
-            "Active": false
-        },
-        {
             "Name":"Laser",
             "Prefab":"Laser",
             "Active": false,
             "Script": [
                 {
                     "Do": ["Delete(this)"]
+                }
+            ]
+        },
+        {
+            "Name":"DamageCanvas",
+            "Prefab":"DamageCanvas",
+            "Active": false
+        },
+        {
+            "Name":"HUDCanvas",
+            "Prefab":"HUDCanvas",
+            "Script": [
+                {
+                    "Do": ["this.value=Player.health", "this.text=Player.score"]
                 }
             ]
         }

@@ -10,6 +10,7 @@ public class Player : MonoBehaviour {
     public float oneTouch=1.0f;
     public float lastHealth=100.0f;
     public float health=100.0f;
+    public float score=0f;
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void FixedUpdate(){
         {
@@ -39,13 +40,13 @@ public class Player : MonoBehaviour {
                 Action.Animation("1",gameObject);
         }
         if(Condition.Collision("Hellephant",gameObject)){
-                Action.Edit("this.health","this.health-0.3",scopeList);
+                Action.Edit("this.health","this.health-0.002",scopeList);
         }
         if(Condition.Collision("ZomBear",gameObject)){
-                Action.Edit("this.health","this.health-0.15",scopeList);
+                Action.Edit("this.health","this.health-0.001",scopeList);
         }
         if(Condition.Collision("ZomBunny",gameObject)){
-                Action.Edit("this.health","this.health-0.15",scopeList);
+                Action.Edit("this.health","this.health-0.001",scopeList);
         }
         if(Condition.Compare("this.health<0",scopeList)){
                 Action.Animation("2",gameObject);
@@ -61,7 +62,7 @@ public class Player : MonoBehaviour {
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
-        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Edit(this.move,0);Edit(Camera.x,this.x);Edit(Camera.z,this.z-this.desp);Edit(this.ry,90);Move(this.ry,this.speed);Edit(this.ry,-90);Edit(this.ry,0);Edit(this.ry,180);Edit(this.health,this.health-0.3);Edit(this.health,this.health-0.15);this.health<0;Edit(this.speed,0);this.health==this.lastHealth;Edit(DamageCanvas.Active,0);this.health<this.lastHealth;Edit(DamageCanvas.Active,1);Edit(this.lastHealth,this.health)");
+        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Edit(this.move,0);Edit(Camera.x,this.x);Edit(Camera.z,this.z-this.desp);Edit(this.ry,90);Move(this.ry,this.speed);Edit(this.ry,-90);Edit(this.ry,0);Edit(this.ry,180);Edit(this.health,this.health-0.002);Edit(this.health,this.health-0.001);this.health<0;Edit(this.speed,0);this.health==this.lastHealth;Edit(DamageCanvas.Active,0);this.health<this.lastHealth;Edit(DamageCanvas.Active,1);Edit(this.lastHealth,this.health)");
         if (Active) gameObject.SetActive(true);
         else gameObject.SetActive(false);
     }
@@ -77,7 +78,7 @@ public class Player : MonoBehaviour {
         if (other.CompareTag("ZomBunny")) TagCollisions["ZomBunny"].Remove(other.gameObject);
     }
     void Awake() {
-        propertyList = Utils.CreateProperties("move=0;speed=5;desp=7;time=1.0;oneTouch=1.0;lastHealth=100.0;health=100.0");
+        propertyList = Utils.CreateProperties("move=0;speed=5;desp=7;time=1.0;oneTouch=1.0;lastHealth=100.0;health=100.0;score=0");
         TagCollisions["Hellephant"] = new HashSet<GameObject>();
         TagCollisions["ZomBear"] = new HashSet<GameObject>();
         TagCollisions["ZomBunny"] = new HashSet<GameObject>();

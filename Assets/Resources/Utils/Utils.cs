@@ -2,6 +2,7 @@
 using System;
 using UnityEngine;
 using System.Linq;
+
 public static class Utils
 {
     public static float GetProperty(KeyValuePair<string, GameObject> s)
@@ -13,9 +14,11 @@ public static class Utils
         { // if the object exist, it is not deleted
             switch (elements[1])
             {
-                case "x": value = obj.transform.position.x;
+                case "x":
+                    value = obj.transform.position.x;
                     //Debug.Log("Estoy en GetProperty - Case x: " + s + "." + elements[1] + " value: " + value);
                     break;
+
                 case "y": value = obj.transform.position.y; break;
                 case "z": value = obj.transform.position.z; break;
                 case "rx": value = obj.transform.eulerAngles.x; break;
@@ -25,17 +28,27 @@ public static class Utils
                 case "sy": value = obj.transform.localScale.y; break;
                 case "sz": value = obj.transform.localScale.z; break;
                 case "Active": value = obj.activeSelf ? 1f : 0f; break;
+                case "value":
+                    var slider = obj.GetComponent<UnityEngine.UI.Slider>();
+                    if (slider != null) value = slider.value;
+                    break;
+
+                case "text":
+                    var text = obj.GetComponent<UnityEngine.UI.Text>();
+                    if (text != null && float.TryParse(text.text, out float parsed)) value = parsed;
+                    break;
+
                 default:
                     {// search on script properties
                         var script = obj.GetComponent(obj.name);
                         value = (float)script.GetType().GetField(elements[1]).GetValue(script);
-                        //Debug.Log($"Buscando propiedad {elements[1]} en {obj.name}");
                         break;
                     }
             }
         }
         return (value);
     }
+
     public static void SetProperty(string property, float value, GameObject obj)
     {
         string[] elements = property.Split(new string[] { "." }, StringSplitOptions.None);
@@ -59,6 +72,16 @@ public static class Utils
                         script.GetType().GetField("Active").SetValue(script, value != 0);
                     break;
 
+                case "value":
+                    var slider = obj.GetComponent<UnityEngine.UI.Slider>();
+                    if (slider != null) slider.value = value;
+                    break;
+
+                case "text":
+                    var text = obj.GetComponent<UnityEngine.UI.Text>();
+                    if (text != null) text.text = value.ToString();
+                    break;
+
                 default:
                     {// search on script properties
                         script.GetType().GetField(elements[1]).SetValue(script, value); break;
@@ -66,6 +89,7 @@ public static class Utils
             }
         }
     }
+
     public static Dictionary<string, GameObject> CreateScope(int objID, string scope)
     {
         Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
@@ -88,6 +112,12 @@ public static class Utils
                     var propertyList = (Dictionary<string, float>)script.GetType().GetField("propertyList").GetValue(script);
                     properties.AddRange(propertyList.Keys);
                 }
+
+                if (obj.GetComponent<UnityEngine.UI.Slider>() != null)
+                    properties.Add("value");
+
+                if (obj.GetComponent<UnityEngine.UI.Text>() != null)
+                    properties.Add("text");
 
                 properties = properties.Distinct().ToList();
 
@@ -117,20 +147,8 @@ public static class Utils
         return scopeList;
     }
 
+    //Eliminado CreateObjectList xq ya no se usa
 
-    public static Dictionary<string, GameObject> CreateObjectList(string s)
-    {
-        Dictionary<string, GameObject> objectList = new Dictionary<string, GameObject>();
-        GameObject[] allObjects = UnityEngine.Object.FindObjectsOfType<GameObject>();
-        foreach (GameObject obj in allObjects)
-        {
-            if (s.Contains(obj.name) && !objectList.ContainsKey(obj.name))
-            {
-                objectList.Add(obj.name, obj);
-            }
-        }
-        return (objectList);
-    }
     public static Dictionary<string, float> CreateProperties(string s)
     {
         Dictionary<string, float> properties = new Dictionary<string, float>();

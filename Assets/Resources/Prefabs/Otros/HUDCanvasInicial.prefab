@@ -90,7 +90,7 @@ GameObject:
   - component: {fileID: 8250452974603498560}
   - component: {fileID: 2033348607561292822}
   m_Layer: 5
-  m_Name: HUDCanvas 1
+  m_Name: HUDCanvasInicial
   m_TagString: Canvas
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
