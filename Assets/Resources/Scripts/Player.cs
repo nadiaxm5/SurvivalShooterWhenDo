@@ -51,6 +51,7 @@ public class Player : MonoBehaviour {
         if(Condition.Compare("this.health<0",scopeList)){
                 Action.Animation("2",gameObject);
                 Action.Edit("this.speed","0",scopeList);
+                Action.Delete(gameObject);
         }
         if(Condition.Compare("this.health==this.lastHealth",scopeList)){
                 Action.Edit("DamageCanvas.Active","0",scopeList);
@@ -76,9 +77,9 @@ public class Player : MonoBehaviour {
         if (other.CompareTag("Player")) TagCollisions["Player"].Add(other.gameObject);
         if (other.CompareTag("GameController")) TagCollisions["GameController"].Add(other.gameObject);
         if (other.CompareTag("Bullet")) TagCollisions["Bullet"].Add(other.gameObject);
+        if (other.CompareTag("Hellephant")) TagCollisions["Hellephant"].Add(other.gameObject);
         if (other.CompareTag("ZomBunny")) TagCollisions["ZomBunny"].Add(other.gameObject);
         if (other.CompareTag("ZomBear")) TagCollisions["ZomBear"].Add(other.gameObject);
-        if (other.CompareTag("Hellephant")) TagCollisions["Hellephant"].Add(other.gameObject);
         if (other.CompareTag("Obstacle")) TagCollisions["Obstacle"].Add(other.gameObject);
     }
     void OnTriggerExit(Collider other) {
@@ -90,9 +91,9 @@ public class Player : MonoBehaviour {
         if (other.CompareTag("Player")) TagCollisions["Player"].Remove(other.gameObject);
         if (other.CompareTag("GameController")) TagCollisions["GameController"].Remove(other.gameObject);
         if (other.CompareTag("Bullet")) TagCollisions["Bullet"].Remove(other.gameObject);
+        if (other.CompareTag("Hellephant")) TagCollisions["Hellephant"].Remove(other.gameObject);
         if (other.CompareTag("ZomBunny")) TagCollisions["ZomBunny"].Remove(other.gameObject);
         if (other.CompareTag("ZomBear")) TagCollisions["ZomBear"].Remove(other.gameObject);
-        if (other.CompareTag("Hellephant")) TagCollisions["Hellephant"].Remove(other.gameObject);
         if (other.CompareTag("Obstacle")) TagCollisions["Obstacle"].Remove(other.gameObject);
     }
     void Awake() {
@@ -105,9 +106,9 @@ public class Player : MonoBehaviour {
         TagCollisions["Player"] = new HashSet<GameObject>();
         TagCollisions["GameController"] = new HashSet<GameObject>();
         TagCollisions["Bullet"] = new HashSet<GameObject>();
+        TagCollisions["Hellephant"] = new HashSet<GameObject>();
         TagCollisions["ZomBunny"] = new HashSet<GameObject>();
         TagCollisions["ZomBear"] = new HashSet<GameObject>();
-        TagCollisions["Hellephant"] = new HashSet<GameObject>();
         TagCollisions["Obstacle"] = new HashSet<GameObject>();
     }
 }

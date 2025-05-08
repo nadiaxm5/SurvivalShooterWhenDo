@@ -54,7 +54,7 @@
                 },
                 {
                     "When":["this.health<0"],
-                    "Do":["Animation(2)", "this.speed=0"]
+                    "Do":["Animation(2)", "this.speed=0", "Delete(BulletSpawner)"]
                 },
                 {
                     "When":["this.health==this.lastHealth"],
@@ -116,15 +116,7 @@
                 },
                 {
                     "When": ["this.health<=0"],
-                    "Do": ["Animation(2)", "this.speed=0", "this.dead=1"]
-                },
-                {
-                    "When": ["this.dead==1"],
-                    "Do": ["this.counter=this.counter-1"]
-                },
-                {
-                    "When": ["this.counter<0"],
-                    "Do": ["this.dead=0", "Player.score=Player.score+10", "Delete(this)"]
+                    "Do": ["Player.score=Player.score+10", "Spawn(ZomBearDead, this)", "Delete(this)"]
                 }
             ]
         },
@@ -171,7 +163,7 @@
                 },
                 {
                     "When": ["this.currentTime==this.spawnTime"],
-                    "Do": ["this.currentTime=0", "Spawn(Hellephant, HellephantSpawner)"]
+                    "Do": ["this.currentTime=0", "Spawn(Hellephant, this)"]
                 }
             ]
         },
@@ -187,7 +179,7 @@
                 },
                 {
                     "When": ["this.currentTime==this.spawnTime"],
-                    "Do": ["this.currentTime=0", "Spawn(ZomBear, ZomBearSpawner)"]
+                    "Do": ["this.currentTime=0", "Spawn(ZomBear, this)"]
                 }
             ]
         },
@@ -203,7 +195,52 @@
                 },
                 {
                     "When": ["this.currentTime==this.spawnTime"],
-                    "Do": ["this.currentTime=0", "Spawn(ZomBunny, ZomBunnySpawner)"]
+                    "Do": ["this.currentTime=0", "Spawn(ZomBunny, this)"]
+                }
+            ]
+        },
+        {
+            "Name":"ZomBearDead",
+            "Prefab":"ZomBearDead",
+            "Active": false,
+            "Properties":["counter=30"],
+            "Script": [
+                {
+                    "Do": ["Animation(2)", "this.counter=this.counter-1"]
+                },
+                {
+                    "When": ["this.counter<0"],
+                    "Do": ["Delete(this)"]
+                }
+            ]
+        },
+        {
+            "Name":"ZomBunnyDead",
+            "Prefab":"ZomBunnyDead",
+            "Active": false,
+            "Properties":["counter=30"],
+            "Script": [
+                {
+                    "Do": ["Animation(2)", "this.counter=this.counter-1"]
+                },
+                {
+                    "When": ["this.counter<0"],
+                    "Do": ["Delete(this)"]
+                }
+            ]
+        },
+        {
+            "Name":"HellephantDead",
+            "Prefab":"HellephantDead",
+            "Active": false,
+            "Properties":["counter=30"],
+            "Script": [
+                {
+                    "Do": ["Animation(2)", "this.counter=this.counter-1"]
+                },
+                {
+                    "When": ["this.counter<0"],
+                    "Do": ["Delete(this)"]
                 }
             ]
         },
@@ -243,7 +280,7 @@
             "Script": [
                 {
                     "When": ["Mouse(Press)"],
-                    "Do": ["Spawn(Bullet, BulletSpawner)", "ShotVFX.Active=1", "Spawn(Laser, BulletSpawner)"]
+                    "Do": ["Spawn(Bullet, this)", "ShotVFX.Active=1", "Spawn(Laser, this)"]
                 },
                 {
                     "When": ["Player.ry==90"],

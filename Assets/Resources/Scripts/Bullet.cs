@@ -38,9 +38,9 @@ public class Bullet : MonoBehaviour {
         if (other.CompareTag("Player")) TagCollisions["Player"].Add(other.gameObject);
         if (other.CompareTag("GameController")) TagCollisions["GameController"].Add(other.gameObject);
         if (other.CompareTag("Bullet")) TagCollisions["Bullet"].Add(other.gameObject);
+        if (other.CompareTag("Hellephant")) TagCollisions["Hellephant"].Add(other.gameObject);
         if (other.CompareTag("ZomBunny")) TagCollisions["ZomBunny"].Add(other.gameObject);
         if (other.CompareTag("ZomBear")) TagCollisions["ZomBear"].Add(other.gameObject);
-        if (other.CompareTag("Hellephant")) TagCollisions["Hellephant"].Add(other.gameObject);
         if (other.CompareTag("Obstacle")) TagCollisions["Obstacle"].Add(other.gameObject);
     }
     void OnTriggerExit(Collider other) {
@@ -52,9 +52,9 @@ public class Bullet : MonoBehaviour {
         if (other.CompareTag("Player")) TagCollisions["Player"].Remove(other.gameObject);
         if (other.CompareTag("GameController")) TagCollisions["GameController"].Remove(other.gameObject);
         if (other.CompareTag("Bullet")) TagCollisions["Bullet"].Remove(other.gameObject);
+        if (other.CompareTag("Hellephant")) TagCollisions["Hellephant"].Remove(other.gameObject);
         if (other.CompareTag("ZomBunny")) TagCollisions["ZomBunny"].Remove(other.gameObject);
         if (other.CompareTag("ZomBear")) TagCollisions["ZomBear"].Remove(other.gameObject);
-        if (other.CompareTag("Hellephant")) TagCollisions["Hellephant"].Remove(other.gameObject);
         if (other.CompareTag("Obstacle")) TagCollisions["Obstacle"].Remove(other.gameObject);
     }
     void Awake() {
@@ -67,9 +67,9 @@ public class Bullet : MonoBehaviour {
         TagCollisions["Player"] = new HashSet<GameObject>();
         TagCollisions["GameController"] = new HashSet<GameObject>();
         TagCollisions["Bullet"] = new HashSet<GameObject>();
+        TagCollisions["Hellephant"] = new HashSet<GameObject>();
         TagCollisions["ZomBunny"] = new HashSet<GameObject>();
         TagCollisions["ZomBear"] = new HashSet<GameObject>();
-        TagCollisions["Hellephant"] = new HashSet<GameObject>();
         TagCollisions["Obstacle"] = new HashSet<GameObject>();
     }
 }
