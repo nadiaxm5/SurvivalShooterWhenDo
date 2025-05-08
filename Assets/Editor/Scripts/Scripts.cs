@@ -5,6 +5,7 @@ using System.IO;
 using UnityEditor;
 using UnityEngine;
 using Unity.VisualScripting.YamlDotNet.Core.Tokens;
+using UnityEditorInternal;
 
 public static class Scripts
 {
@@ -14,13 +15,14 @@ public static class Scripts
         Directory.CreateDirectory("Assets/Resources/Scripts/");
         foreach (ActorJson actor in actorList)
         {
-            List<string> tags = new List<string>();
+            List<string> tags = new List<string>(InternalEditorUtility.tags); //Modificado
             List<string> mouseEvents = new List<string>();
             List<string> scope = new List<string>();
             List<string> spawns = new List<string>();
             List<string> properties = new List<string>();
             string scriptsPath = "Assets/Resources/Scripts/" + actor.Name + ".cs";
             StreamWriter outfile = new StreamWriter(scriptsPath);
+            bool hasCollision = false; //Nuevo
 
             // Header
             outfile.WriteLine("using UnityEngine;");
@@ -55,7 +57,7 @@ public static class Scripts
                     foreach (string c in s.When)
                     {
                         string newC = c;
-                        if (c.Contains("Collision")) tags.Add(StringToElement(c));
+                        if (c.Contains("Collision")) hasCollision = true; //Editado
                         else if (c.Contains("Mouse")) mouseEvents.Add(StringToElement(c));
                         else if (!c.Contains("Keyboard"))
                         { // if not a Keyboard condition is a Compare condition
@@ -110,7 +112,7 @@ public static class Scripts
             outfile.WriteLine("    }");
 
             // Collisions
-            if (tags.Any())
+            if (hasCollision) //Editado
             {
                 tags = tags.Distinct().ToList();
                 outfile.WriteLine("    public Dictionary<string, HashSet<GameObject>> TagCollisions = new Dictionary<string, HashSet<GameObject>>();");

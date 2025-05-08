@@ -42,15 +42,15 @@
                 },
                 {
                     "When": ["Collision(Hellephant)"],
-                    "Do": ["this.health=this.health-0.002"]
+                    "Do": ["this.health=this.health-0.0002"]
                 },
                 {
                     "When": ["Collision(ZomBear)"],
-                    "Do": ["this.health=this.health-0.001"]
+                    "Do": ["this.health=this.health-0.0001"]
                 },
                 {
                     "When": ["Collision(ZomBunny)"],
-                    "Do": ["this.health=this.health-0.001"]
+                    "Do": ["this.health=this.health-0.0001"]
                 },
                 {
                     "When":["this.health<0"],
@@ -219,6 +219,14 @@
                 },
                 {
                     "When": ["Collision(Hellephant)"],
+                    "Do": ["Delete(this)"]
+                },
+                {
+                    "When": ["Collision(ZomBear)"],
+                    "Do": ["Delete(this)"]
+                },
+                {
+                    "When": ["Collision(ZomBunny)"],
                     "Do": ["Delete(this)"]
                 },
                 {
