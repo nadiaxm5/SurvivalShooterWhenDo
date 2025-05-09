@@ -159,7 +159,10 @@ public static class Utils
             {
                 var elements = a.Split(new string[] { "=" }, StringSplitOptions.None);
                 if (!properties.ContainsKey(elements[0]))
-                    properties.Add(elements[0], float.Parse(elements[1]));
+                {
+                    float value = float.Parse(elements[1], System.Globalization.CultureInfo.InvariantCulture); //Modificado para spawn
+                    properties.Add(elements[0], value);
+                }
             }
         }
         return (properties);

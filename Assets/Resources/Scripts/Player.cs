@@ -40,13 +40,13 @@ public class Player : MonoBehaviour {
                 Action.Animation("1",gameObject);
         }
         if(Condition.Collision("Hellephant",gameObject)){
-                Action.Edit("this.health","this.health-0.0002",scopeList);
+                Action.Edit("this.health","this.health-Hellephant.damage",scopeList);
         }
         if(Condition.Collision("ZomBear",gameObject)){
-                Action.Edit("this.health","this.health-0.0001",scopeList);
+                Action.Edit("this.health","this.health-ZomBear.damage",scopeList);
         }
         if(Condition.Collision("ZomBunny",gameObject)){
-                Action.Edit("this.health","this.health-0.0001",scopeList);
+                Action.Edit("this.health","this.health-ZomBunny.damage",scopeList);
         }
         if(Condition.Compare("this.health<0",scopeList)){
                 Action.Animation("2",gameObject);
@@ -63,7 +63,7 @@ public class Player : MonoBehaviour {
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
-        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Edit(this.move,0);Edit(Camera.x,this.x);Edit(Camera.z,this.z-this.desp);Edit(this.ry,90);Move(this.ry,this.speed);Edit(this.ry,-90);Edit(this.ry,0);Edit(this.ry,180);Edit(this.health,this.health-0.0002);Edit(this.health,this.health-0.0001);this.health<0;Edit(this.speed,0);this.health==this.lastHealth;Edit(DamageCanvas.Active,0);this.health<this.lastHealth;Edit(DamageCanvas.Active,1);Edit(this.lastHealth,this.health)");
+        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Edit(this.move,0);Edit(Camera.x,this.x);Edit(Camera.z,this.z-this.desp);Edit(this.ry,90);Move(this.ry,this.speed);Edit(this.ry,-90);Edit(this.ry,0);Edit(this.ry,180);Edit(this.health,this.health-Hellephant.damage);Edit(this.health,this.health-ZomBear.damage);Edit(this.health,this.health-ZomBunny.damage);this.health<0;Edit(this.speed,0);this.health==this.lastHealth;Edit(DamageCanvas.Active,0);this.health<this.lastHealth;Edit(DamageCanvas.Active,1);Edit(this.lastHealth,this.health)");
         if (Active) gameObject.SetActive(true);
         else gameObject.SetActive(false);
     }
