@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 public class HellephantSpawner : MonoBehaviour {
     public bool Active = true;
-    public float spawnTime=1000.0f;
+    public float spawnTime=300.0f;
     public float currentTime=0.0f;
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void FixedUpdate(){
@@ -22,6 +22,6 @@ public class HellephantSpawner : MonoBehaviour {
         else gameObject.SetActive(false);
     }
     void Awake() {
-        propertyList = Utils.CreateProperties("spawnTime=1000.0;currentTime=0.0");
+        propertyList = Utils.CreateProperties("spawnTime=300.0;currentTime=0.0");
     }
 }

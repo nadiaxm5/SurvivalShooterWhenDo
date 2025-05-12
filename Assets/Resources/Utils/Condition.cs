@@ -22,7 +22,7 @@ public static class Condition
         var tagCollisions = tagCollisionsField.GetValue(script) as Dictionary<string, HashSet<GameObject>>;
         if (tagCollisions == null || !tagCollisions.ContainsKey(tag)) return false;
 
-        Debug.Log("Obj: " + obj.name + " - Tag: " + tag + " - Count: " + tagCollisions[tag].Count);
+        tagCollisions[tag].RemoveWhere(obj => obj == null);
 
         return tagCollisions[tag].Count > 0;
     }

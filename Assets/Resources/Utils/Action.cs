@@ -157,7 +157,7 @@ public static class Action
     public static void Delete(GameObject me)
     {
         Utils.RemoveFromCollisions(me);
-        UnityEngine.Object.Destroy(me);
+        Object.Destroy(me);
     }
 
     //public static void RotateTowardsMouse(string objectName, Dictionary<string, GameObject> scopeList)
