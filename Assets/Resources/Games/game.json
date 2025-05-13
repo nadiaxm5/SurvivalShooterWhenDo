@@ -16,7 +16,7 @@
             "Prefab": "Environment",
             "Script": [
                 {
-                    "Do": ["PlaySound(BackgroundMusic)"]
+                    "Do": ["PlaySound(BackgroundMusic)", "UpdateMousePosition()"]
                 }
             ]
         },
@@ -24,26 +24,26 @@
             "Name": "Player",
             "Prefab": "Player",
             "Position": [0.0, 0.0, 0.0],
-            "Properties": ["move=0", "speed=5", "desp=7", "time=1.0", "oneTouch=1.0", "lastHealth=100.0", "health=100.0", "score=0"],
+            "Properties": ["speed=5", "desp=7", "lastHealth=100.0", "health=100.0", "score=0"],
             "Script": [
                 {
-                    "Do": ["this.move=0", "Animation(0)", "Camera.x=this.x", "Camera.z=this.z-this.desp"]
+                    "Do": ["LookAt(MouseWorld)", "Animation(0)", "Camera.x=this.x", "Camera.z=this.z-this.desp"]
                 },
                 {
                     "When": ["Keyboard(RightArrow,Press)"],
-                    "Do": ["this.ry=90", "Move(this.ry,this.speed)", "Animation(1)"]
+                    "Do": ["Move(this.ry,this.speed)", "Animation(1)"]
                 },
                 {
                     "When": ["Keyboard(LeftArrow,Press)"],
-                    "Do": ["this.ry=-90", "Move(this.ry,this.speed)", "Animation(1)"]
+                    "Do": ["Move(this.ry,this.speed)", "Animation(1)"]
                 },
                 {
                     "When": ["Keyboard(UpArrow,Press)"],
-                    "Do": ["this.ry=0", "Move(this.ry,this.speed)", "Animation(1)"]
+                    "Do": ["Move(this.ry,this.speed)", "Animation(1)"]
                 },
                 {
                     "When": ["Keyboard(DownArrow,Press)"],
-                    "Do": ["this.ry=180", "Move(this.ry,this.speed)", "Animation(1)"]
+                    "Do": ["Move(this.ry,this.speed)", "Animation(1)"]
                 },
                 {
                     "When": ["Collision(Hellephant)"],
@@ -270,7 +270,7 @@
             "Properties": ["desp=0.28", "despAltura=0.3", "despCuerpo=0.7"],
             "Script": [
                 {
-                    "When": ["Mouse(Press)"],
+                    "When": ["Mouse()"],
                     "Do": ["Spawn(Bullet, this)", "ShotLight.Active=1", "Spawn(Laser, this)", "PlaySound(PlayerGunShot)"]
                 },
                 {

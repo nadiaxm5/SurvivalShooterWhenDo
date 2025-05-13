@@ -173,12 +173,12 @@ public static class Scripts
             if (parameters.Length != counter) command += ",";
         }
         if (name == "Compare" || name == "Edit") command += ",scopeList)";
-        else if (name == "Move" || name == "MoveTo" || name == "NavigateTo") command += ",gameObject,scopeList)";
+        else if (name == "Move" || name == "MoveTo" || name == "NavigateTo" || name == "LookAt") command += ",gameObject,scopeList)"; //LookAt nuevo
         else if (name == "Collision" || name == "Animation" || name == "PlaySound" || name == "StopSound") command += ",gameObject)";
-        else if (name == "Keyboard" || name == "Mouse") command += ")"; //Mouse quitado de arriba para que no pida gameobject
+        else if (name == "Keyboard") command += ")";
         else if (name == "Spawn") command = "Spawn(\"" + parameters[0] + "\", gameObject)";
         else if (name == "Delete") command = "Delete(gameObject)"; //Nuevo
-        else if (name == "QuitGame" || name == "LoadScene") command = name + "()";
+        else if (name == "QuitGame" || name == "LoadScene" || name == "Mouse" || name == "UpdateMousePosition") command = name + "()";
         return (command);
     }
 

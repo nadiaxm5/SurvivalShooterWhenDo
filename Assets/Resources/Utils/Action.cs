@@ -160,23 +160,69 @@ public static class Action
         Object.Destroy(me);
     }
 
-    //public static void RotateTowardsMouse(string objectName, Dictionary<string, GameObject> scopeList)
-    //{
-    //    if (scopeList.ContainsKey(objectName))
-    //    {
-    //        GameObject obj = scopeList[objectName];
-    //        Vector3 mouseWorldPosition;
-    //        if (Condition.MousePosition(out mouseWorldPosition))
-    //        {
-    //            Vector3 direction = (mouseWorldPosition - obj.transform.position).normalized;
-    //            direction.y = 0; // Ignorar la rotación en el eje Y si no es necesario
-    //            Quaternion lookRotation = Quaternion.LookRotation(direction);
-    //            obj.transform.rotation = Quaternion.Slerp(obj.transform.rotation, lookRotation, Time.deltaTime * 10f);
-    //        }
-    //    }
-    //    else
-    //    {
-    //        Debug.LogError($"Object '{objectName}' not found in scopeList.");
-    //    }
-    //}
+    public static void UpdateMousePosition()
+    {
+        GameObject mouseScreen = GameObject.Find("MouseScreen");
+        GameObject mouseWorld = GameObject.Find("MouseWorld");
+        if (mouseScreen == null || mouseWorld == null)
+        {
+            Debug.LogWarning("[UpdateMousePosition] MouseScreen o MouseWorld no encontrados.");
+            return;
+        }
+
+        // Actualiza MouseScreen
+        Vector3 screenPos = Input.mousePosition;
+        mouseScreen.transform.position = screenPos;
+
+        // Lanza un rayo desde la cámara al punto del mouse
+        Ray ray = Camera.main.ScreenPointToRay(screenPos);
+
+        // Define el plano donde se moverá el mouse en el mundo
+        Plane groundPlane = new Plane(Vector3.up, new Vector3(0, 0, 0)); // y=0, cambia si necesitas otro nivel
+
+        if (groundPlane.Raycast(ray, out float enter))
+        {
+            Vector3 worldPos = ray.GetPoint(enter);
+            mouseWorld.transform.position = worldPos;
+
+            Debug.Log($"[UpdateMousePosition] MouseScreen: {screenPos} → MouseWorld: {worldPos}");
+        }
+        else
+        {
+            Debug.LogWarning("[UpdateMousePosition] El rayo no colisionó con el plano.");
+        }
+    }
+
+    public static void LookAt(string targetName, GameObject obj, Dictionary<string, GameObject> scopeList)
+    {
+        GameObject target = GameObject.Find(targetName);
+        if (target == null)
+        {
+            Debug.LogWarning("LookAt: No se encontró el GameObject con nombre: " + targetName);
+            return;
+        }
+
+        Vector3 direction = target.transform.position - obj.transform.position;
+        direction.y = 0f; // solo rotación en el plano horizontal
+
+        if (direction == Vector3.zero)
+        {
+            Debug.Log("LookAt: El objeto ya está en la posición del objetivo.");
+            return;
+        }
+
+        Quaternion targetRotation = Quaternion.LookRotation(direction);
+
+        Rigidbody rb = obj.GetComponent<Rigidbody>();
+        if (rb != null)
+        {
+            rb.MoveRotation(targetRotation); // usar física si existe Rigidbody
+        }
+        else
+        {
+            obj.transform.rotation = targetRotation;
+        }
+
+        Debug.Log($"[LookAt] '{obj.name}' rotado hacia '{target.name}' en dirección: {direction}");
+    }
 }

@@ -40,37 +40,17 @@ public static class Condition
         return false;
     }
 
-    public static bool MousePosition(out Vector3 worldPosition)
-    {
-        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-        RaycastHit hit;
-        if (Physics.Raycast(ray, out hit))
-        {
-            worldPosition = hit.point;
-            return true;
-        }
-        worldPosition = Vector3.zero;
-        return false;
-    }
-
+    //Editado
     private static bool toggle = false;
 
-    public static bool Mouse(string type)
+    public static bool Mouse()
     {
-        switch (type)
+        if (Input.GetMouseButton(0))
         {
-            case "Press":
-                {
-                    if (Input.GetMouseButton(0))
-                    {
-                        toggle = !toggle;
-                        return toggle;
-                    }
-                    toggle = false; // Reset cuando se suelta
-                    return false;
-                }
-            case "Up": return Input.GetMouseButton(0) == false;
-            default: return false;
+            toggle = !toggle;
+            return toggle;
         }
+        toggle = false; // Reset cuando se suelta
+        return false;
     }
 }

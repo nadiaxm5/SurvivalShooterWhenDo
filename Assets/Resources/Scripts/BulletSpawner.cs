@@ -8,7 +8,7 @@ public class BulletSpawner : MonoBehaviour {
     public float despCuerpo=0.7f;
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void FixedUpdate(){
-        if(Condition.Mouse("Press")){
+        if(Condition.Mouse()){
                 Action.Spawn("Bullet", gameObject);
                 Action.Edit("ShotLight.Active","1",scopeList);
                 Action.Spawn("Laser", gameObject);
@@ -48,8 +48,8 @@ public class BulletSpawner : MonoBehaviour {
     void Awake() {
         propertyList = Utils.CreateProperties("desp=0.28;despAltura=0.3;despCuerpo=0.7");
     }
-    public bool MousePress = false;
-    void OnMousePress(){
-        MousePress=true;
+    public bool Mouse = false;
+    void OnMouse(){
+        Mouse=true;
     }
 }
