@@ -11,25 +11,26 @@ public class Player : MonoBehaviour {
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void FixedUpdate(){
         {
-                Action.LookAt("MouseWorld",gameObject,scopeList);
+                Action.LookAt("MouseWorld",gameObject);
+                Action.UpdateMousePosition();
                 Action.Animation("0",gameObject);
                 Action.Edit("Camera.x","this.x",scopeList);
                 Action.Edit("Camera.z","this.z-this.desp",scopeList);
         }
         if(Condition.Keyboard("RightArrow","Press")){
-                Action.Move("this.ry","this.speed",gameObject,scopeList);
+                Action.Move("90","this.speed",gameObject,scopeList);
                 Action.Animation("1",gameObject);
         }
         if(Condition.Keyboard("LeftArrow","Press")){
-                Action.Move("this.ry","this.speed",gameObject,scopeList);
+                Action.Move("-90","this.speed",gameObject,scopeList);
                 Action.Animation("1",gameObject);
         }
         if(Condition.Keyboard("UpArrow","Press")){
-                Action.Move("this.ry","this.speed",gameObject,scopeList);
+                Action.Move("0","this.speed",gameObject,scopeList);
                 Action.Animation("1",gameObject);
         }
         if(Condition.Keyboard("DownArrow","Press")){
-                Action.Move("this.ry","this.speed",gameObject,scopeList);
+                Action.Move("180","this.speed",gameObject,scopeList);
                 Action.Animation("1",gameObject);
         }
         if(Condition.Collision("Hellephant",gameObject)){
@@ -62,7 +63,7 @@ public class Player : MonoBehaviour {
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
-        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Edit(Camera.x,this.x);Edit(Camera.z,this.z-this.desp);Move(this.ry,this.speed);Edit(this.health,this.health-Hellephant.damage);Edit(this.health,this.health-ZomBear.damage);Edit(this.health,this.health-ZomBunny.damage);this.health<0;Edit(GameOver.Active,1);Edit(BulletSpawner.Active,0);Edit(this.speed,0);this.health==this.lastHealth;Edit(DamageCanvas.Active,0);this.health<this.lastHealth;Edit(DamageCanvas.Active,1);Edit(this.lastHealth,this.health)");
+        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Edit(Camera.x,this.x);Edit(Camera.z,this.z-this.desp);Move(90,this.speed);Move(-90,this.speed);Move(0,this.speed);Move(180,this.speed);Edit(this.health,this.health-Hellephant.damage);Edit(this.health,this.health-ZomBear.damage);Edit(this.health,this.health-ZomBunny.damage);this.health<0;Edit(GameOver.Active,1);Edit(BulletSpawner.Active,0);Edit(this.speed,0);this.health==this.lastHealth;Edit(DamageCanvas.Active,0);this.health<this.lastHealth;Edit(DamageCanvas.Active,1);Edit(this.lastHealth,this.health)");
         if (Active) gameObject.SetActive(true);
         else gameObject.SetActive(false);
     }

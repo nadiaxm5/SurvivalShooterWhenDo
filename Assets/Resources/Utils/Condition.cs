@@ -40,7 +40,7 @@ public static class Condition
         return false;
     }
 
-    //Editado
+    //Modificado
     private static bool toggle = false;
 
     public static bool Mouse()

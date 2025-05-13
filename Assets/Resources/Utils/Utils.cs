@@ -14,11 +14,7 @@ public static class Utils
         { // if the object exist, it is not deleted
             switch (elements[1])
             {
-                case "x":
-                    value = obj.transform.position.x;
-                    //Debug.Log("Estoy en GetProperty - Case x: " + s + "." + elements[1] + " value: " + value);
-                    break;
-
+                case "x": value = obj.transform.position.x; break;
                 case "y": value = obj.transform.position.y; break;
                 case "z": value = obj.transform.position.z; break;
                 case "rx": value = obj.transform.eulerAngles.x; break;

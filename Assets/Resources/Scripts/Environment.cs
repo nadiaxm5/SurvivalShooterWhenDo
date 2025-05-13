@@ -6,7 +6,6 @@ public class Environment : MonoBehaviour {
     void FixedUpdate(){
         {
                 Action.PlaySound("BackgroundMusic",gameObject);
-                Action.UpdateMousePosition();
         }
     }
     void Start() {

@@ -18,6 +18,7 @@ public static class Action
         Utils.SetProperty(property, value, obj);
     }
 
+    //Modificado
     public static void Spawn(string prefabName, GameObject me)
     {
         GameObject prefab = Resources.Load<GameObject>("Prefabs/" + prefabName);
@@ -162,67 +163,29 @@ public static class Action
 
     public static void UpdateMousePosition()
     {
-        GameObject mouseScreen = GameObject.Find("MouseScreen");
-        GameObject mouseWorld = GameObject.Find("MouseWorld");
-        if (mouseScreen == null || mouseWorld == null)
-        {
-            Debug.LogWarning("[UpdateMousePosition] MouseScreen o MouseWorld no encontrados.");
-            return;
-        }
+        var screen = GameObject.Find("MouseScreen");
+        var world = GameObject.Find("MouseWorld");
+        if (screen == null || world == null) return;
 
-        // Actualiza MouseScreen
-        Vector3 screenPos = Input.mousePosition;
-        mouseScreen.transform.position = screenPos;
-
-        // Lanza un rayo desde la cámara al punto del mouse
-        Ray ray = Camera.main.ScreenPointToRay(screenPos);
-
-        // Define el plano donde se moverá el mouse en el mundo
-        Plane groundPlane = new Plane(Vector3.up, new Vector3(0, 0, 0)); // y=0, cambia si necesitas otro nivel
-
-        if (groundPlane.Raycast(ray, out float enter))
-        {
-            Vector3 worldPos = ray.GetPoint(enter);
-            mouseWorld.transform.position = worldPos;
-
-            Debug.Log($"[UpdateMousePosition] MouseScreen: {screenPos} → MouseWorld: {worldPos}");
-        }
-        else
-        {
-            Debug.LogWarning("[UpdateMousePosition] El rayo no colisionó con el plano.");
-        }
+        screen.transform.position = Input.mousePosition;
+        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
+        if (new Plane(Vector3.up, Vector3.zero).Raycast(ray, out float enter))
+            world.transform.position = ray.GetPoint(enter);
     }
 
-    public static void LookAt(string targetName, GameObject obj, Dictionary<string, GameObject> scopeList)
+    public static void LookAt(string targetName, GameObject obj)
     {
-        GameObject target = GameObject.Find(targetName);
-        if (target == null)
-        {
-            Debug.LogWarning("LookAt: No se encontró el GameObject con nombre: " + targetName);
-            return;
-        }
+        var target = GameObject.Find(targetName);
+        if (target == null) return;
 
-        Vector3 direction = target.transform.position - obj.transform.position;
-        direction.y = 0f; // solo rotación en el plano horizontal
+        Vector3 dir = target.transform.position - obj.transform.position;
+        dir.y = 0f;
+        if (dir == Vector3.zero) return;
 
-        if (direction == Vector3.zero)
-        {
-            Debug.Log("LookAt: El objeto ya está en la posición del objetivo.");
-            return;
-        }
-
-        Quaternion targetRotation = Quaternion.LookRotation(direction);
-
-        Rigidbody rb = obj.GetComponent<Rigidbody>();
-        if (rb != null)
-        {
-            rb.MoveRotation(targetRotation); // usar física si existe Rigidbody
-        }
+        Quaternion rot = Quaternion.LookRotation(dir);
+        if (obj.TryGetComponent(out Rigidbody rb))
+            rb.MoveRotation(rot);
         else
-        {
-            obj.transform.rotation = targetRotation;
-        }
-
-        Debug.Log($"[LookAt] '{obj.name}' rotado hacia '{target.name}' en dirección: {direction}");
+            obj.transform.rotation = rot;
     }
 }

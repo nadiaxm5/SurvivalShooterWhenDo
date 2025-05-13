@@ -29,7 +29,7 @@ public static class Loader
         if (scene.SunColor != null) Sun.GetComponent<Light>().color = new Color32(scene.SunColor[0], scene.SunColor[1], scene.SunColor[2], 255);
         if (scene.SunAmbientColor != null) RenderSettings.ambientLight = new Color32(scene.SunAmbientColor[0], scene.SunAmbientColor[1], scene.SunAmbientColor[2], 255); ;
 
-        // Init mouse positions
+        // Init mouse positions (Nuevo)
         GameObject MouseScreen = new GameObject("MouseScreen");
         GameObject MouseWorld = new GameObject("MouseWorld");
 
