@@ -267,27 +267,14 @@
             "Name": "BulletSpawner",
             "Prefab": "BulletSpawner",
             "Position": [-13.0, 0.0, 18.0],
-            "Properties": ["desp=0.28", "despAltura=0.3", "despCuerpo=0.7"],
+            "Properties": ["desp=0.3"],
             "Script": [
+                {
+                    "Do": ["this.x=Player.x", "this.y=Player.y+this.desp", "this.z=Player.z", "this.ry=Player.ry"]
+                },
                 {
                     "When": ["Mouse()"],
                     "Do": ["Spawn(Bullet, this)", "ShotLight.Active=1", "Spawn(Laser, this)", "PlaySound(PlayerGunShot)"]
-                },
-                {
-                    "When": ["Player.ry==90"],
-                    "Do": ["this.x=Player.x+this.despCuerpo", "this.y=Player.y+this.despAltura", "this.z=Player.z-this.desp", "this.ry=Player.ry"]
-                },
-                {
-                    "When": ["Player.ry==270"],
-                    "Do": ["this.x=Player.x-this.despCuerpo", "this.y=Player.y+this.despAltura", "this.z=Player.z+this.desp", "this.ry=Player.ry"]
-                },
-                {
-                    "When": ["Player.ry==0"],
-                    "Do": ["this.x=Player.x+this.desp", "this.y=Player.y+this.despAltura", "this.z=Player.z+this.despCuerpo", "this.ry=Player.ry"]
-                },
-                {
-                    "When": ["Player.ry==180"],
-                    "Do": ["this.x=Player.x-this.desp", "this.y=Player.y+this.despAltura", "this.z=Player.z-this.despCuerpo", "this.ry=Player.ry"]
                 }
             ]
         },

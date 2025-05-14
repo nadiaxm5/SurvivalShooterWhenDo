@@ -176,16 +176,15 @@ public static class Action
     public static void LookAt(string targetName, GameObject obj)
     {
         var target = GameObject.Find(targetName);
-        if (target == null) return;
+        if (target == null || obj == null) return;
 
         Vector3 dir = target.transform.position - obj.transform.position;
         dir.y = 0f;
+
         if (dir == Vector3.zero) return;
 
-        Quaternion rot = Quaternion.LookRotation(dir);
-        if (obj.TryGetComponent(out Rigidbody rb))
-            rb.MoveRotation(rot);
-        else
-            obj.transform.rotation = rot;
+        obj.transform.rotation = Quaternion.LookRotation(dir);
+
+        Utils.SetProperty(obj.name + ".ry", obj.transform.eulerAngles.y, obj);
     }
 }
