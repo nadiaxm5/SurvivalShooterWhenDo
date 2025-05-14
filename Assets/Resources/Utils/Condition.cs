@@ -43,14 +43,22 @@ public static class Condition
     //Modificado
     private static bool toggle = false;
 
-    public static bool Mouse()
+    public static bool Mouse(string type)
     {
-        if (Input.GetMouseButton(0))
+        switch (type)
         {
-            toggle = !toggle;
-            return toggle;
+            case "Press": return Input.GetMouseButton(0);
+            case "Toggle":
+                {
+                    if (Input.GetMouseButton(0))
+                    {
+                        toggle = !toggle;
+                        return toggle;
+                    }
+                    toggle = false; // Reset cuando se suelta
+                    return false;
+                }
+            default: return false;
         }
-        toggle = false; // Reset cuando se suelta
-        return false;
     }
 }

@@ -170,30 +170,22 @@ public static class Utils
         var script = me.GetComponent(me.name);
         if (script == null) return;
 
-        var tagField = script.GetType().GetField("TagCollisions");
-        if (tagField == null) return;
-
-        var tagDict = tagField.GetValue(script) as Dictionary<string, HashSet<GameObject>>;
+        var tagDict = script.GetType().GetField("TagCollisions")?.GetValue(script) as Dictionary<string, HashSet<GameObject>>;
         if (tagDict == null) return;
 
-        foreach (var tag in tagDict.Keys.ToList())
+        foreach (var others in tagDict.Values.ToList())
         {
-            foreach (var other in tagDict[tag])
+            foreach (var other in others)
             {
                 if (other == null) continue;
 
                 var otherScript = other.GetComponent(other.name);
-                if (otherScript == null) continue;
-
-                var otherTagField = otherScript.GetType().GetField("TagCollisions");
-                if (otherTagField == null) continue;
-
-                var otherTagDict = otherTagField.GetValue(otherScript) as Dictionary<string, HashSet<GameObject>>;
+                var otherTagDict = otherScript?.GetType().GetField("TagCollisions")?.GetValue(otherScript) as Dictionary<string, HashSet<GameObject>>;
                 if (otherTagDict == null) continue;
 
-                foreach (var t in otherTagDict.Keys.ToList())
+                foreach (var set in otherTagDict.Values)
                 {
-                    otherTagDict[t].Remove(me);
+                    set.Remove(me);
                 }
             }
         }

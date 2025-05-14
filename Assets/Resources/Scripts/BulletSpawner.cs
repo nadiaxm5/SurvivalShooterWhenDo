@@ -12,7 +12,7 @@ public class BulletSpawner : MonoBehaviour {
                 Action.Edit("this.z","Player.z",scopeList);
                 Action.Edit("this.ry","Player.ry",scopeList);
         }
-        if(Condition.Mouse()){
+        if(Condition.Mouse("Toggle")){
                 Action.Spawn("Bullet", gameObject);
                 Action.Edit("ShotLight.Active","1",scopeList);
                 Action.Spawn("Laser", gameObject);
@@ -28,8 +28,8 @@ public class BulletSpawner : MonoBehaviour {
     void Awake() {
         propertyList = Utils.CreateProperties("desp=0.3");
     }
-    public bool Mouse = false;
-    void OnMouse(){
-        Mouse=true;
+    public bool MouseToggle = false;
+    void OnMouseToggle(){
+        MouseToggle=true;
     }
 }

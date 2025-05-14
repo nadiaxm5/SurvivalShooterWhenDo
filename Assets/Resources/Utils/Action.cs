@@ -25,28 +25,12 @@ public static class Action
         GameObject newObj = Object.Instantiate(prefab);
         newObj.name = prefab.name;
         newObj.SetActive(true);
-
-        //Obtener el tipo del script generado (por nombre de clase)
         System.Type scriptType = System.Type.GetType(prefabName);
 
-        //Si falla, buscar en todos los tipos cargados (fallback)
-        if (scriptType == null)
-        {
-            foreach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies())
-            {
-                scriptType = assembly.GetType(prefabName);
-                if (scriptType != null) break;
-            }
-        }
-
-        //Si encontramos el tipo, añadirlo como componente
         if (scriptType != null && scriptType.IsSubclassOf(typeof(MonoBehaviour)))
         {
             var script = newObj.AddComponent(scriptType);
-
-            // Activar y aplicar propiedades
-            var activeField = scriptType.GetField("Active");
-            if (activeField != null) activeField.SetValue(script, true);
+            scriptType.GetField("Active").SetValue(script, true);
 
             var propListField = scriptType.GetField("propertyList");
             if (propListField != null)
@@ -55,34 +39,24 @@ public static class Action
                 if (propertyList != null)
                 {
                     foreach (var pair in propertyList)
-                    {
-                        var field = scriptType.GetField(pair.Key);
-                        if (field != null)
-                            field.SetValue(script, pair.Value);
-                    }
+                        scriptType.GetField(pair.Key).SetValue(script, pair.Value);
                 }
             }
         }
 
-        // Posicionamiento
         newObj.transform.position = me.transform.position;
         newObj.transform.eulerAngles = me.transform.eulerAngles;
         newObj.transform.localScale = prefab.transform.localScale;
 
-        // Lógica especial si tiene LineRenderer (para el rayo visual)
+        // Lógica especial si tiene LineRenderer
         LineRenderer lr = newObj.GetComponent<LineRenderer>();
         if (lr != null)
         {
             Vector3 start = newObj.transform.position;
             float angle = newObj.transform.eulerAngles.y * Mathf.Deg2Rad;
             Vector3 dir = new Vector3(Mathf.Sin(angle), 0, Mathf.Cos(angle));
-
             Vector3 end = start + dir * 100f;
-            if (Physics.Raycast(start, dir, out RaycastHit hit, 100f))
-            {
-                end = hit.point;
-            }
-
+            if (Physics.Raycast(start, dir, out RaycastHit hit, 100f)) end = hit.point;
             lr.SetPosition(0, start);
             lr.SetPosition(1, end);
         }

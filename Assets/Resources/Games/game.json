@@ -273,7 +273,7 @@
                     "Do": ["this.x=Player.x", "this.y=Player.y+this.desp", "this.z=Player.z", "this.ry=Player.ry"]
                 },
                 {
-                    "When": ["Mouse()"],
+                    "When": ["Mouse(Toggle)"],
                     "Do": ["Spawn(Bullet, this)", "ShotLight.Active=1", "Spawn(Laser, this)", "PlaySound(PlayerGunShot)"]
                 }
             ]
