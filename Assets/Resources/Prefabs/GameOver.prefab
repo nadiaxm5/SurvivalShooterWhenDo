@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 8250452974603498560}
   m_Layer: 5
   m_Name: GameOver
-  m_TagString: Canvas
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
