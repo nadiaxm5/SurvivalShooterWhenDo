@@ -18,19 +18,24 @@ public static class Action
         Utils.SetProperty(property, value, obj);
     }
 
-    //Modificado
-    public static void Spawn(string prefabName, GameObject me)
+    public static void Spawn(string prefabName, GameObject me, float offsetX = 0f, float offsetY = 0f, float offsetZ = 0f, float extraAngle = 0f)
     {
         GameObject prefab = Resources.Load<GameObject>("Prefabs/" + prefabName);
+        if (prefab == null)
+        {
+            Debug.LogWarning($"Prefab '{prefabName}' no encontrado en Resources/Prefabs.");
+            return;
+        }
+
         GameObject newObj = Object.Instantiate(prefab);
         newObj.name = prefab.name;
         newObj.SetActive(true);
-        System.Type scriptType = System.Type.GetType(prefabName);
 
+        System.Type scriptType = System.Type.GetType(prefabName);
         if (scriptType != null && scriptType.IsSubclassOf(typeof(MonoBehaviour)))
         {
             var script = newObj.AddComponent(scriptType);
-            scriptType.GetField("Active").SetValue(script, true);
+            scriptType.GetField("Active")?.SetValue(script, true);
 
             var propListField = scriptType.GetField("propertyList");
             if (propListField != null)
@@ -39,24 +44,45 @@ public static class Action
                 if (propertyList != null)
                 {
                     foreach (var pair in propertyList)
-                        scriptType.GetField(pair.Key).SetValue(script, pair.Value);
+                    {
+                        var field = scriptType.GetField(pair.Key);
+                        if (field != null) field.SetValue(script, pair.Value);
+                    }
                 }
             }
         }
 
-        newObj.transform.position = me.transform.position;
-        newObj.transform.eulerAngles = me.transform.eulerAngles;
+        Vector3 spawnerPos = me.transform.position;
+        float spawnerAngle = me.transform.eulerAngles.z;
+        float radians = spawnerAngle * Mathf.Deg2Rad;
+
+        float cos = Mathf.Cos(radians);
+        float sin = Mathf.Sin(radians);
+
+        float spawnX = spawnerPos.x + offsetX * cos - offsetY * sin;
+        float spawnY = spawnerPos.y + offsetX * sin + offsetY * cos;
+        float spawnZ = spawnerPos.z + offsetZ;
+
+        Vector3 spawnPos = new Vector3(spawnX, spawnY, spawnZ);
+        float totalAngle = spawnerAngle + prefab.transform.eulerAngles.z + extraAngle;
+
+        newObj.transform.position = spawnPos;
+        newObj.transform.rotation = Quaternion.Euler(0, 0, totalAngle);
         newObj.transform.localScale = prefab.transform.localScale;
 
-        // Lógica especial si tiene LineRenderer
         LineRenderer lr = newObj.GetComponent<LineRenderer>();
         if (lr != null)
         {
-            Vector3 start = newObj.transform.position;
-            float angle = newObj.transform.eulerAngles.y * Mathf.Deg2Rad;
-            Vector3 dir = new Vector3(Mathf.Sin(angle), 0, Mathf.Cos(angle));
+            Vector3 start = spawnPos;
+            float angle = newObj.transform.eulerAngles.z * Mathf.Deg2Rad;
+            Vector3 dir = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f);
             Vector3 end = start + dir * 100f;
-            if (Physics.Raycast(start, dir, out RaycastHit hit, 100f)) end = hit.point;
+
+            if (Physics.Raycast(start, dir, out RaycastHit hit, 100f))
+            {
+                end = hit.point;
+            }
+
             lr.SetPosition(0, start);
             lr.SetPosition(1, end);
         }

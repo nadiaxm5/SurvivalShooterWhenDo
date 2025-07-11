@@ -12,7 +12,7 @@ public class HellephantSpawner : MonoBehaviour {
         }
         if(Condition.Compare("this.currentTime==this.spawnTime",scopeList)){
                 Action.Edit("this.currentTime","0",scopeList);
-                Action.Spawn("Hellephant", gameObject);
+                Action.Spawn("Hellephant", gameObject,  this);
         }
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();

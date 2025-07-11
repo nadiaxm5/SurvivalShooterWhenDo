@@ -12,7 +12,7 @@ public class ZomBearSpawner : MonoBehaviour {
         }
         if(Condition.Compare("this.currentTime==this.spawnTime",scopeList)){
                 Action.Edit("this.currentTime","0",scopeList);
-                Action.Spawn("ZomBear", gameObject);
+                Action.Spawn("ZomBear", gameObject,  this);
         }
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
