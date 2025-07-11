@@ -1,0 +1,146 @@
+{
+    "Name": "SURVIVAL_SHOOTER",
+    "CameraPosition": [0, 6, -7],
+    "CameraRotation": [30, 0.0, 0.0],
+    "SunPosition": [3.3899, 10.902, -5.8255],
+    "SunRotation": [22.704, 65.875, -175.012],
+    "SunColor": [195, 184, 255],
+    "SunAmbientColor": [170, 180, 200],
+    "Cast": [
+        {
+            "Name": "LightingReflection",
+            "Prefab": "LightingReflection"
+        },
+        {
+            "Name": "Environment",
+            "Prefab": "Environment"
+        },
+        {
+            "Name": "Player",
+            "Prefab": "Player",
+            "Position": [-13.0, 0.0, 18.0],
+            "Properties": ["move=0", "delta=0.05", "desp=7", "time=1.0", "oneTouch=1.0", "playerHealth=100.0", "funciono=0"],
+            "Script": [
+                {
+                    "Do": ["this.move=0", "Animation(0)", "Camera.x=this.x", "Camera.z=this.z-this.desp", "this.funciono=0"]
+                },
+                {
+                    "When": ["Keyboard(RightArrow,Press)"],
+                    "Do": ["this.x=this.x+this.delta", "this.ry=90", "this.move=1"]
+                },
+                {
+                    "When": ["Keyboard(LeftArrow,Press)"],
+                    "Do": ["this.x=this.x-this.delta", "this.ry=-90", "this.move=1"]
+                },
+                {
+                    "When": ["Keyboard(UpArrow,Press)"],
+                    "Do": ["this.z=this.z+this.delta", "this.ry=0", "this.move=1"]
+                },
+                {
+                    "When": ["Keyboard(DownArrow,Press)"],
+                    "Do": ["this.z=this.z-this.delta", "this.ry=180", "this.move=1"]
+                },
+                {
+                    "When": ["Collision(Hellephant)"],
+                    "Do": ["this.playerHealth=this.playerHealth-0.1", "this.move=1"]
+                },
+                {
+                    "When":["this.move==0"],
+                    "Do":["Animation(0)"]
+                },
+                {
+                    "When":["this.move==1"],
+                    "Do":["Animation(1)"]
+                },
+                {
+                    "When":["this.playerHealth<0"],
+                    "Do":["Animation(2)"]
+                }
+            ]
+        },
+        {
+            "Name": "Hellephant",
+            "Prefab": "Hellephant",
+            "Position": [0.0, 0.0, 32.0],
+            "Rotation": [0.0, -130.0, 0.0],
+            "Properties": ["speed=3", "hellephantHealth=100"],
+            "Script": [
+                {
+                    "Do": ["Animation(0)", "NavigateTo(Player.x,Player.z,this.speed)"]
+                },
+                {
+                    "When":["Player.playerHealth<0"],
+                    "Do":["Animation(1)"]
+                },
+                {
+                    "When": ["Collision(Bullet)"],
+                    "Do": ["this.hellephantHealth=this.hellephantHealth-50"]
+                },
+                {
+                    "When": ["this.hellephantHealth<=0"],
+                    "Do": ["Animation(2)", "this.speed=0"]
+                }
+            ]
+        },
+        {
+            "Name": "HellephantSpawner",
+            "Prefab": "HellephantSpawner",
+            "Position": [0.0, 0.0, 32.0],
+            "Rotation": [0.0, -130.0, 0.0],
+            "Properties": ["spawnTime=150.0", "currentTime=0.0"],
+            "Script": [
+                {
+                    "Do": ["this.currentTime=this.currentTime+1"]
+                },
+                {
+                    "When": ["this.currentTime==this.spawnTime"],
+                    "Do": ["this.currentTime=0", "Spawn(Hellephant, HellephantSpawner)"]
+                }
+            ]
+        },
+        {
+            "Name": "Bullet",
+            "Prefab": "Bullet",
+            "Position": [0, -10, 0],
+            "Scale": [0.05, 0.05, 0.05],
+            "Properties": ["speed=10"],
+            "Script": [
+                {
+                    "Do": ["Move(this.ry, this.speed)"]
+                },
+                {
+                    "When": ["Collision(Hellephant)"],
+                    "Do": ["Remove(this)"]
+                }
+            ]
+        },
+        {
+            "Name": "BulletSpawner",
+            "Prefab": "BulletSpawner",
+            "Position": [-13.0, 0.0, 18.0],
+            "Properties": ["desp=0.28", "despAltura=0.3", "despCuerpo=0.7"],
+            "Script": [
+                {
+                    "When": ["Mouse(Down)"],
+                    "Do": ["Spawn(Bullet, BulletSpawner)"]
+                },
+                {
+                    "When": ["Player.ry==90"],
+                    "Do": ["this.x=Player.x+this.despCuerpo", "this.y=Player.y+this.despAltura", "this.z=Player.z-this.desp", "this.ry=Player.ry"]
+                },
+                {
+                    "When": ["Player.ry==270"],
+                    "Do": ["this.x=Player.x-this.despCuerpo", "this.y=Player.y+this.despAltura", "this.z=Player.z+this.desp", "this.ry=Player.ry"]
+                },
+                {
+                    "When": ["Player.ry==0"],
+                    "Do": ["this.x=Player.x+this.desp", "this.y=Player.y+this.despAltura", "this.z=Player.z+this.despCuerpo", "this.ry=Player.ry"]
+                },
+                {
+                    "When": ["Player.ry==180"],
+                    "Do": ["this.x=Player.x-this.desp", "this.y=Player.y+this.despAltura", "this.z=Player.z-this.despCuerpo", "this.ry=Player.ry"]
+                }
+            ]
+        }
+    ]
+}

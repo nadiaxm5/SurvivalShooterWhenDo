@@ -1,0 +1,75 @@
+{
+	"Name": "SURVIVAL_SHOOTER",
+	"CameraPosition":[0,6,-7],
+	"CameraRotation":[30,0.0,0.0],
+	"SunPosition":[3.3899,10.902,-5.8255],
+	"SunRotation":[22.704,65.875,-175.012],
+	"SunColor":[195,184,255],
+	"SunAmbientColor":[170,180,200],
+	"Cast": [{
+			"Name":"PlayerSinScrpits",
+			"Prefab":"PlayerSinScripts",
+			"Properties": ["move=0", "delta=0.05", "desp=7", "time=1.0", "oneTouch=1.0", "playerHealth=100.0", "xObj=0.0", "zObj=0"],
+			"Script": [{
+					"Do": ["this.move=0", "Camera.x=this.x", "Camera.z=this.z-this.desp", "this.xObj=this.x", "this.zObj=this.z"]
+				},
+				{
+					"When": ["Keyboard(RightArrow,Press)"],
+					"Do": ["this.x=this.x+this.delta", "this.move=1"]
+				},
+				{
+					"When": ["Keyboard(LeftArrow,Press)"],
+					"Do": ["this.x=this.x-this.delta", "this.move=1"]
+				},
+				{
+					"When": ["Keyboard(UpArrow,Press)"],
+					"Do": ["this.z=this.z+this.delta", "this.move=1"]
+				},
+				{
+					"When": ["Keyboard(DownArrow,Press)"],
+					"Do": ["this.z=this.z-this.delta", "this.move=1"]
+				},
+				{
+					"When":["Collision(Hellephant)"],
+					"Do":["this.playerHealth=this.playerHealth-0.1"]
+				}
+			]
+		},{
+			"Name":"Floor",
+			"Prefab":"Floor"
+		},{
+			"Name":"Lights",
+			"Prefab":"Lights"
+		},{
+			"Name":"Environment",
+			"Prefab":"Environment"
+		},{
+			"Name":"NavMeshSurface",
+			"Prefab":"NavMeshSurface"
+		},{
+			"Name":"HellephantSinScripts",
+			"Prefab":"HellephantSinScripts",
+			"Position":[0.0,0.0,32.0],
+			"Rotation":[0.0,-130.0,0.0],
+			"Properties": ["delta=0.02", "speed=5.0", "currentHealth=100.0", "playerX=1.0", "playerZ=2.0"],
+			"Script": [
+				{
+					"Do": ["NavigateTo(playerX,playerZ,this.speed)"]
+				}
+			]
+		},{
+			"Name":"HellephantSpawnerSinScripts",
+			"Prefab":"HellephantSpawnerSinScripts",
+			"Position":[0.0,0.0,32.0],
+			"Rotation":[0.0,-130.0,0.0],
+			"Properties": ["spawnTime=150", "currentTime=0"],
+			"Script": [{
+					"Do": ["this.currentTime=this.currentTime+1"]
+				},{
+					"When": ["this.currentTime==this.spawnTime"],
+					"Do": ["this.currentTime=0", "Spawn(HellephantSinScripts, HellephantSpawnerSinScripts)"]
+				}
+			]
+		}
+	]
+}

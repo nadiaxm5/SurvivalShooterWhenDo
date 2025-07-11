@@ -1,0 +1,50 @@
+{
+	"Name": "SURVIVAL_SHOOTER",
+	"CameraPosition":[0,20,-20],
+	"CameraRotation":[45,0.0,0.0],
+	"SunPosition":[0.0,3.0,0.0],
+	"SunRotation":[30.0,20.0,0.0],
+	"SunColor":[225,240,250],
+	"SunAmbientColor":[170,180,200],
+	"Cast": [{
+			"Name":"Player",
+			"Prefab":"Player"
+		},{
+			"Name":"Floor",
+			"Prefab":"Floor"
+		},{
+			"Name":"MainCamera",
+			"Prefab":"MainCamera"
+		},{
+			"Name":"Lights",
+			"Prefab":"Lights"
+		},{
+			"Name":"Environment",
+			"Prefab":"Environment"
+		},{
+			"Name":"EnemyManager",
+			"Prefab":"EnemyManager"
+		},{
+			"Name":"ZomBunnySpawnPoint",
+			"Prefab":"ZomBunnySpawnPoint"
+		},{
+			"Name":"ZomBearSpawnPoint",
+			"Prefab":"ZomBearSpawnPoint"
+		},{
+			"Name":"HellephantSpawnPoint",
+			"Prefab":"HellephantSpawnPoint"
+		},{
+			"Name":"HUDCanvas",
+			"Prefab":"HUDCanvas"
+		},{
+			"Name":"EventSystem",
+			"Prefab":"EventSystem"
+		},{
+			"Name":"BackgroundMusic",
+			"Prefab":"BackgroundMusic"
+		},{
+			"Name":"MenuCanvas",
+			"Prefab":"MenuCanvas"
+		}
+	]
+}

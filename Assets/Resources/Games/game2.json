@@ -1,0 +1,67 @@
+{
+	"Name": "SURVIVAL_SHOOTER",
+	"CameraPosition":[0,20,-20],
+	"CameraRotation":[45,0.0,0.0],
+	"SunPosition":[0.0,3.0,0.0],
+	"SunRotation":[30.0,20.0,0.0],
+	"SunColor":[225,240,250],
+	"SunAmbientColor":[170,180,200],
+	"Cast": [{
+			"Name":"PlayerSinScrpits",
+			"Prefab":"PlayerSinScripts",
+			"Properties": ["move=0", "delta=0.02", "desp=5.6", "time=1.0", "oneTouch=1.0"],
+			"Script": [{
+					"Do": ["this.move=0", "Camera.x=this.x", "Camera.z=this.z-this.desp"]
+				},
+				{
+					"When": ["Keyboard(RightArrow,Press)"],
+					"Do": ["this.x=this.x+this.delta", "this.move=1"]
+				},
+				{
+					"When": ["Keyboard(LeftArrow,Press)"],
+					"Do": ["this.x=this.x-this.delta", "this.move=1"]
+				},
+				{
+					"When": ["Keyboard(UpArrow,Press)"],
+					"Do": ["this.z=this.z+this.delta", "this.move=1"]
+				},
+				{
+					"When": ["Keyboard(DownArrow,Press)"],
+					"Do": ["this.z=this.z-this.delta", "this.move=1"]
+				},
+				{
+					"When": ["Collision(Enemy)"],
+					"Do": ["Active(Caught)"]
+				},
+				{
+					"When": ["Collision(End)"],
+					"Do": ["Active(Won)"]
+				},
+				{
+					"When": ["this.move==0"],
+					"Do": ["StopSound(Footsteps)", "Animation(0)"]
+				},
+				{
+					"When": ["this.move==1"],
+					"Do": ["PlaySound(Footsteps)", "Animation(1)", "RotateTowardsMouse(PlayerSinScrpits)"]
+				}
+			]
+		},{
+			"Name":"Floor",
+			"Prefab":"Floor"
+		},{
+			"Name":"Lights",
+			"Prefab":"Lights"
+		},{
+			"Name":"Environment",
+			"Prefab":"Environment"
+		},{
+			"Name":"NavMesh Surface",
+			"Prefab":"NavMesh Surface"
+		},{
+			"Name":"HellephantSpawner",
+			"Prefab":"HellephantSpawner"
+		}
+
+	]
+}
