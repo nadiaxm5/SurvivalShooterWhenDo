@@ -91,7 +91,7 @@
                 },
                 {
                     "When": ["Collision(Bullet)"],
-                    "Do": ["this.health=this.health-Bullet.damage", "PlaySound(HellephantHurt)"]
+                    "Do": ["this.health=this.health-Bullet.damage", "PlaySound(HellephantHurt)", "PlayParticles(HitParticles)"]
                 },
                 {
                     "When": ["this.health<=0"],
@@ -115,7 +115,7 @@
                 },
                 {
                     "When": ["Collision(Bullet)"],
-                    "Do": ["this.health=this.health-Bullet.damage", "PlaySound(ZomBearHurt)"]
+                    "Do": ["this.health=this.health-Bullet.damage", "PlaySound(ZomBearHurt)", "PlayParticles(HitParticles)"]
                 },
                 {
                     "When": ["this.health<=0"],
@@ -139,7 +139,7 @@
                 },
                 {
                     "When": ["Collision(Bullet)"],
-                    "Do": ["this.health=this.health-Bullet.damage", "PlaySound(ZomBunnyHurt)"]
+                    "Do": ["this.health=this.health-Bullet.damage", "PlaySound(ZomBunnyHurt)", "PlayParticles(HitParticles)"]
                 },
                 {
                     "When": ["this.health<=0"],
@@ -202,7 +202,7 @@
             "Properties":["counter=30"],
             "Script": [
                 {
-                    "Do": ["Animation(2)", "this.counter=this.counter-1", "PlaySound(HellephantDeath)"]
+                    "Do": ["Animation(2)", "this.counter=this.counter-1", "PlaySound(HellephantDeath)", "PlayParticles(DeathParticles)"]
                 },
                 {
                     "When": ["this.counter<0"],
@@ -217,7 +217,7 @@
             "Properties":["counter=30"],
             "Script": [
                 {
-                    "Do": ["Animation(2)", "this.counter=this.counter-1", "PlaySound(ZomBearDeath)"]
+                    "Do": ["Animation(2)", "this.counter=this.counter-1", "PlaySound(ZomBearDeath)", "PlayParticles(DeathParticles)"]
                 },
                 {
                     "When": ["this.counter<0"],
@@ -232,7 +232,7 @@
             "Properties":["counter=30"],
             "Script": [
                 {
-                    "Do": ["Animation(2)", "this.counter=this.counter-1", "PlaySound(ZomBunnyDeath)"]
+                    "Do": ["Animation(2)", "this.counter=this.counter-1", "PlaySound(ZomBunnyDeath)", "PlayParticles(DeathParticles)"]
                 },
                 {
                     "When": ["this.counter<0"],
@@ -280,7 +280,7 @@
                 },
                 {
                     "When": ["Mouse(Toggle)"],
-                    "Do": ["Spawn(Bullet, this)", "ShotLight.Active=1", "Spawn(Laser, this)", "PlaySound(PlayerGunShot)"]
+                    "Do": ["Spawn(Bullet, this)", "ShotLight.Active=1", "Spawn(Laser, this)", "PlaySound(PlayerGunShot)", "PlayParticles(BulletSpawner)"]
                 }
             ]
         },

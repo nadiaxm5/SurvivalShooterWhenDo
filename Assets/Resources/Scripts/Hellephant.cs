@@ -19,6 +19,7 @@ public class Hellephant : MonoBehaviour {
         if(Condition.Collision("Bullet",gameObject)){
                 Action.Edit("this.health","this.health-Bullet.damage",scopeList);
                 Action.PlaySound("HellephantHurt",gameObject);
+                Action.PlayParticles("HitParticles",gameObject);
         }
         if(Condition.Compare("this.health<=0",scopeList)){
                 Action.Edit("Player.score","Player.score+50",scopeList);

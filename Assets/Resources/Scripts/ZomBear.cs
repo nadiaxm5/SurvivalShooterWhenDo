@@ -19,6 +19,7 @@ public class ZomBear : MonoBehaviour {
         if(Condition.Collision("Bullet",gameObject)){
                 Action.Edit("this.health","this.health-Bullet.damage",scopeList);
                 Action.PlaySound("ZomBearHurt",gameObject);
+                Action.PlayParticles("HitParticles",gameObject);
         }
         if(Condition.Compare("this.health<=0",scopeList)){
                 Action.Edit("Player.score","Player.score+10",scopeList);

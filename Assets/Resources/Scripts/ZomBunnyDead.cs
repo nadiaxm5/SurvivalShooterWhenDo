@@ -10,6 +10,7 @@ public class ZomBunnyDead : MonoBehaviour {
                 Action.Animation("2",gameObject);
                 Action.Edit("this.counter","this.counter-1",scopeList);
                 Action.PlaySound("ZomBunnyDeath",gameObject);
+                Action.PlayParticles("DeathParticles",gameObject);
         }
         if(Condition.Compare("this.counter<0",scopeList)){
                 Action.Delete(gameObject);
