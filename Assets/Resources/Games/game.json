@@ -280,7 +280,7 @@
                 },
                 {
                     "When": ["Mouse(Toggle)"],
-                    "Do": ["Spawn(Bullet, this, despX, despY, despZ)", "ShotLight.Active=1", "Spawn(Laser, this)", "PlaySound(PlayerGunShot)", "PlayParticles(BulletSpawner)"]
+                    "Do": ["Spawn(Bullet, this, despX, despY, despZ, this.ry)", "ShotLight.Active=1", "Spawn(Laser, this)", "PlaySound(PlayerGunShot)", "PlayParticles(BulletSpawner)"]
                 }
             ]
         },

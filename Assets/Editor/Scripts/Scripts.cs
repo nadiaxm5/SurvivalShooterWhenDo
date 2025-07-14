@@ -179,21 +179,22 @@ public static class Scripts
         else if (name == "QuitGame" || name == "LoadScene" || name == "UpdateMousePosition") command = name + "()";
         else if (name == "Spawn")
         {
-            // Asumimos siempre que el segundo parámetro es el objeto padre
-            command = $"Spawn(\"{parameters[0]}\", gameObject";
+            string prefab = parameters[0];
+            command = $"Spawn(\"{prefab}\", gameObject";
 
+            // Extra params
+            List<string> extraParams = new List<string>();
             for (int i = 2; i < parameters.Length; i++)
-            {
-                string param = parameters[i];
+                extraParams.Add($"\"{parameters[i].Trim()}\"");
 
-                // Si es número, le agregamos 'f'
-                if (float.TryParse(param, out _))
-                    command += $", {param}f";
-                else
-                    command += $", {param}";
-            }
+            // Rellenar con ceros si faltan
+            while (extraParams.Count < 4)
+                extraParams.Add("\"0\"");
 
-            command += ")";
+            foreach (string param in extraParams)
+                command += $", {param}";
+
+            command += ", scopeList)";
         }
         return (command);
     }
