@@ -23,7 +23,7 @@ public class ZomBunny : MonoBehaviour {
         }
         if(Condition.Compare("this.health<=0",scopeList)){
                 Action.Edit("Player.score","Player.score+10",scopeList);
-                Action.Spawn("ZomBunnyDead", gameObject,  this);
+                Action.Spawn("ZomBunnyDead", gameObject);
                 Action.Delete(gameObject);
         }
     }

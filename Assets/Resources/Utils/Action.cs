@@ -73,16 +73,11 @@ public static class Action
         LineRenderer lr = newObj.GetComponent<LineRenderer>();
         if (lr != null)
         {
-            Vector3 start = spawnPos;
-            float angle = newObj.transform.eulerAngles.z * Mathf.Deg2Rad;
-            Vector3 dir = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f);
+            Vector3 start = newObj.transform.position;
+            float angle = newObj.transform.eulerAngles.y * Mathf.Deg2Rad;
+            Vector3 dir = new Vector3(Mathf.Sin(angle), 0, Mathf.Cos(angle));
             Vector3 end = start + dir * 100f;
-
-            if (Physics.Raycast(start, dir, out RaycastHit hit, 100f))
-            {
-                end = hit.point;
-            }
-
+            if (Physics.Raycast(start, dir, out RaycastHit hit, 100f)) end = hit.point;
             lr.SetPosition(0, start);
             lr.SetPosition(1, end);
         }

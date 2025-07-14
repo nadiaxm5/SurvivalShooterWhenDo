@@ -179,11 +179,20 @@ public static class Scripts
         else if (name == "QuitGame" || name == "LoadScene" || name == "UpdateMousePosition") command = name + "()";
         else if (name == "Spawn")
         {
+            // Asumimos siempre que el segundo parámetro es el objeto padre
             command = $"Spawn(\"{parameters[0]}\", gameObject";
-            if (parameters.Length > 1) command += $", {parameters[1]}"; // offsetX
-            if (parameters.Length > 2) command += $", {parameters[2]}"; // offsetY
-            if (parameters.Length > 3) command += $", {parameters[3]}"; // offsetZ
-            if (parameters.Length > 4) command += $", {parameters[4]}"; // extraAngle
+
+            for (int i = 2; i < parameters.Length; i++)
+            {
+                string param = parameters[i];
+
+                // Si es número, le agregamos 'f'
+                if (float.TryParse(param, out _))
+                    command += $", {param}f";
+                else
+                    command += $", {param}";
+            }
+
             command += ")";
         }
         return (command);

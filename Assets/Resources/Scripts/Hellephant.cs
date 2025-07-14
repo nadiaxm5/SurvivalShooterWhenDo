@@ -23,7 +23,7 @@ public class Hellephant : MonoBehaviour {
         }
         if(Condition.Compare("this.health<=0",scopeList)){
                 Action.Edit("Player.score","Player.score+50",scopeList);
-                Action.Spawn("HellephantDead", gameObject,  this);
+                Action.Spawn("HellephantDead", gameObject);
                 Action.Delete(gameObject);
         }
     }
