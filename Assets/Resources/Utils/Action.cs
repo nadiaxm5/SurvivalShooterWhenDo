@@ -21,14 +21,15 @@ public static class Action
     public static void Spawn(string prefabName, GameObject me, string offsetXExp, string offsetYExp, string offsetZExp, string extraAngleExp, Dictionary<string, GameObject> scopeList)
     {
         Parser parser = new Parser();
-        foreach (KeyValuePair<string, GameObject> s in scopeList)
-            parser.ExpressionContext[s.Key].Set(Utils.GetProperty(s));
+        foreach (var pair in scopeList)
+            parser.ExpressionContext[pair.Key].Set(Utils.GetProperty(pair));
+
         float offsetX = (float)parser.ParseNumber(offsetXExp).GetNumber();
         float offsetY = (float)parser.ParseNumber(offsetYExp).GetNumber();
         float offsetZ = (float)parser.ParseNumber(offsetZExp).GetNumber();
         float extraAngle = (float)parser.ParseNumber(extraAngleExp).GetNumber();
 
-        GameObject prefab = Resources.Load<GameObject>("Prefabs/" + prefabName);
+        GameObject prefab = Resources.Load<GameObject>($"Prefabs/{prefabName}");
         if (prefab == null)
         {
             Debug.LogWarning($"Prefab '{prefabName}' no encontrado en Resources/Prefabs.");
@@ -40,23 +41,16 @@ public static class Action
         newObj.SetActive(true);
 
         System.Type scriptType = System.Type.GetType(prefabName);
-        if (scriptType != null && scriptType.IsSubclassOf(typeof(MonoBehaviour)))
+        if (scriptType?.IsSubclassOf(typeof(MonoBehaviour)) == true)
         {
             var script = newObj.AddComponent(scriptType);
             scriptType.GetField("Active")?.SetValue(script, true);
 
-            var propListField = scriptType.GetField("propertyList");
-            if (propListField != null)
+            var propList = scriptType.GetField("propertyList")?.GetValue(script) as Dictionary<string, float>;
+            if (propList != null)
             {
-                Dictionary<string, float> propertyList = (Dictionary<string, float>)propListField.GetValue(script);
-                if (propertyList != null)
-                {
-                    foreach (var pair in propertyList)
-                    {
-                        var field = scriptType.GetField(pair.Key);
-                        if (field != null) field.SetValue(script, pair.Value);
-                    }
-                }
+                foreach (var kvp in propList)
+                    scriptType.GetField(kvp.Key)?.SetValue(script, kvp.Value);
             }
         }
 
@@ -64,28 +58,22 @@ public static class Action
         float spawnerAngle = me.transform.eulerAngles.z;
         float radians = spawnerAngle * Mathf.Deg2Rad;
 
-        float cos = Mathf.Cos(radians);
-        float sin = Mathf.Sin(radians);
-
-        float spawnX = spawnerPos.x + offsetX * cos - offsetY * sin;
-        float spawnY = spawnerPos.y + offsetX * sin + offsetY * cos;
-        float spawnZ = spawnerPos.z + offsetZ;
-
-        Vector3 spawnPos = new Vector3(spawnX, spawnY, spawnZ);
-        float totalAngle = spawnerAngle + prefab.transform.eulerAngles.z + extraAngle;
+        Vector3 spawnPos = new Vector3(
+            spawnerPos.x + offsetX * Mathf.Cos(radians) - offsetY * Mathf.Sin(radians),
+            spawnerPos.y + offsetX * Mathf.Sin(radians) + offsetY * Mathf.Cos(radians),
+            spawnerPos.z + offsetZ
+        );
 
         newObj.transform.position = spawnPos;
-        newObj.transform.eulerAngles = new Vector3(0, totalAngle, 0);
+        newObj.transform.eulerAngles = new Vector3(0, spawnerAngle + prefab.transform.eulerAngles.z + extraAngle, 0);
         newObj.transform.localScale = prefab.transform.localScale;
 
-        LineRenderer lr = newObj.GetComponent<LineRenderer>();
-        if (lr != null)
+        if (newObj.TryGetComponent(out LineRenderer lr))
         {
-            Vector3 start = newObj.transform.position;
-            float angle = newObj.transform.eulerAngles.y * Mathf.Deg2Rad;
-            Vector3 dir = new Vector3(Mathf.Sin(angle), 0, Mathf.Cos(angle));
-            Vector3 end = start + dir * 100f;
-            if (Physics.Raycast(start, dir, out RaycastHit hit, 100f)) end = hit.point;
+            Vector3 start = spawnPos;
+            float angleRad = newObj.transform.eulerAngles.y * Mathf.Deg2Rad;
+            Vector3 dir = new Vector3(Mathf.Sin(angleRad), 0, Mathf.Cos(angleRad));
+            Vector3 end = Physics.Raycast(start, dir, out RaycastHit hit, 100f) ? hit.point : start + dir * 100f;
             lr.SetPosition(0, start);
             lr.SetPosition(1, end);
         }

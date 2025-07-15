@@ -246,7 +246,7 @@
             "Tag":"Bullet",
             "Scale": [0.05, 0.05, 0.05],
             "Active": false,
-            "Properties": ["speed=20", "damage=10"],
+            "Properties": ["speed=50", "damage=5"],
             "Script": [
                 {
                     "Do": ["Move(this.ry,this.speed)"]
