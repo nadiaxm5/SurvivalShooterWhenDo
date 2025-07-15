@@ -131,7 +131,7 @@ public static class Utils
                     foreach (string p in properties)
                     {
                         string thisProp = "this." + p;
-                        if (scope.Contains(thisProp) && !scopeList.ContainsKey(thisProp))
+                        if (!scopeList.ContainsKey(thisProp))
                         {
                             scopeList.Add(thisProp, obj);
                         }

@@ -23,11 +23,11 @@ public static class Action
         Parser parser = new Parser();
         foreach (KeyValuePair<string, GameObject> s in scopeList)
             parser.ExpressionContext[s.Key].Set(Utils.GetProperty(s));
-
         float offsetX = (float)parser.ParseNumber(offsetXExp).GetNumber();
         float offsetY = (float)parser.ParseNumber(offsetYExp).GetNumber();
         float offsetZ = (float)parser.ParseNumber(offsetZExp).GetNumber();
         float extraAngle = (float)parser.ParseNumber(extraAngleExp).GetNumber();
+        Debug.Log($"Spawning prefab '{prefabName}' at offsets ({offsetX}, {offsetY}, {offsetZ}) with extra angle {extraAngle} degrees from spawner '{me.name}'.");
 
         GameObject prefab = Resources.Load<GameObject>("Prefabs/" + prefabName);
         if (prefab == null)
@@ -91,7 +91,6 @@ public static class Action
             lr.SetPosition(1, end);
         }
     }
-
 
     public static void Animation(string state, GameObject obj)
     {
