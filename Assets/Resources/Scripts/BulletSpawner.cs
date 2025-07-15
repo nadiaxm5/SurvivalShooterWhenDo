@@ -5,7 +5,7 @@ public class BulletSpawner : MonoBehaviour {
     public bool Active = true;
     public float despX=0.28f;
     public float despY=0.3f;
-    public float despZ=0.3f;
+    public float despZ=0.7f;
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void FixedUpdate(){
         {
@@ -15,8 +15,8 @@ public class BulletSpawner : MonoBehaviour {
                 Action.Edit("this.ry","Player.ry",scopeList);
         }
         if(Condition.Mouse("Toggle")){
-                Action.Spawn("Bullet", gameObject, "this.despX", "this.despY", "this.despZ", "this.ry", scopeList);
-                Action.Spawn("Laser", gameObject, "this.despX", "this.despY", "this.despZ", "this.ry", scopeList);
+                Action.Spawn("Bullet", gameObject, "this.despX", "this.despY", "this.despZ", "0", scopeList);
+                Action.Spawn("Laser", gameObject, "this.despX", "this.despY", "this.despZ", "0", scopeList);
                 Action.Edit("ShotLight.Active","1",scopeList);
                 Action.PlaySound("PlayerGunShot",gameObject);
                 Action.PlayParticles("GunBarrelEnd",gameObject);
@@ -29,7 +29,7 @@ public class BulletSpawner : MonoBehaviour {
         else gameObject.SetActive(false);
     }
     void Awake() {
-        propertyList = Utils.CreateProperties("despX=0.28;despY=0.3;despZ=0.3");
+        propertyList = Utils.CreateProperties("despX=0.28;despY=0.3;despZ=0.7");
     }
     public bool MouseToggle = false;
     void OnMouseToggle(){

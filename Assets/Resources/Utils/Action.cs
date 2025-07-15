@@ -18,7 +18,7 @@ public static class Action
         Utils.SetProperty(property, value, obj);
     }
 
-    public static void Spawn(string prefabName, GameObject me, string offsetXExp, string offsetYExp, string offsetZExp, string extraAngleExp, Dictionary<string, GameObject> scopeList)
+    public static void Spawn(string prefabName, GameObject spawnerObj, string offsetXExp, string offsetYExp, string offsetZExp, string extraAngleExp, Dictionary<string, GameObject> scopeList)
     {
         Parser parser = new Parser();
         foreach (var pair in scopeList)
@@ -45,27 +45,17 @@ public static class Action
         {
             var script = newObj.AddComponent(scriptType);
             scriptType.GetField("Active")?.SetValue(script, true);
-
             var propList = scriptType.GetField("propertyList")?.GetValue(script) as Dictionary<string, float>;
             if (propList != null)
-            {
                 foreach (var kvp in propList)
                     scriptType.GetField(kvp.Key)?.SetValue(script, kvp.Value);
-            }
         }
 
-        Vector3 spawnerPos = me.transform.position;
-        float spawnerAngle = me.transform.eulerAngles.z;
-        float radians = spawnerAngle * Mathf.Deg2Rad;
-
-        Vector3 spawnPos = new Vector3(
-            spawnerPos.x + offsetX * Mathf.Cos(radians) - offsetY * Mathf.Sin(radians),
-            spawnerPos.y + offsetX * Mathf.Sin(radians) + offsetY * Mathf.Cos(radians),
-            spawnerPos.z + offsetZ
-        );
-
+        Vector3 localOffset = new Vector3(offsetX, offsetY, offsetZ);
+        Vector3 spawnPos = spawnerObj.transform.TransformPoint(localOffset);
         newObj.transform.position = spawnPos;
-        newObj.transform.eulerAngles = new Vector3(0, spawnerAngle + prefab.transform.eulerAngles.z + extraAngle, 0);
+        Vector3 baseEuler = spawnerObj.transform.eulerAngles;
+        newObj.transform.eulerAngles = new Vector3(0, baseEuler.y + extraAngle, 0);
         newObj.transform.localScale = prefab.transform.localScale;
 
         if (newObj.TryGetComponent(out LineRenderer lr))
