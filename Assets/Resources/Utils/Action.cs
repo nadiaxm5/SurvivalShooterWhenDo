@@ -27,7 +27,6 @@ public static class Action
         float offsetY = (float)parser.ParseNumber(offsetYExp).GetNumber();
         float offsetZ = (float)parser.ParseNumber(offsetZExp).GetNumber();
         float extraAngle = (float)parser.ParseNumber(extraAngleExp).GetNumber();
-        Debug.Log($"Spawning prefab '{prefabName}' at offsets ({offsetX}, {offsetY}, {offsetZ}) with extra angle {extraAngle} degrees from spawner '{me.name}'.");
 
         GameObject prefab = Resources.Load<GameObject>("Prefabs/" + prefabName);
         if (prefab == null)
@@ -76,7 +75,7 @@ public static class Action
         float totalAngle = spawnerAngle + prefab.transform.eulerAngles.z + extraAngle;
 
         newObj.transform.position = spawnPos;
-        newObj.transform.rotation = Quaternion.Euler(0, 0, totalAngle);
+        newObj.transform.eulerAngles = new Vector3(0, totalAngle, 0);
         newObj.transform.localScale = prefab.transform.localScale;
 
         LineRenderer lr = newObj.GetComponent<LineRenderer>();
@@ -104,7 +103,7 @@ public static class Action
             parser.ExpressionContext[s.Key].Set(Utils.GetProperty(s));
         float angle = (float)parser.ParseNumber(angleExp).GetNumber() * Mathf.Deg2Rad;
         float speed = (float)parser.ParseNumber(speedExp).GetNumber();
-        Utils.SetProperty("this.x", obj.transform.position.x + speed * Mathf.Sin(angle) * Time.deltaTime, obj); //Intercambiado Sin x Cos z
+        Utils.SetProperty("this.x", obj.transform.position.x + speed * Mathf.Sin(angle) * Time.deltaTime, obj);
         Utils.SetProperty("this.z", obj.transform.position.z + speed * Mathf.Cos(angle) * Time.deltaTime, obj);
     }
 

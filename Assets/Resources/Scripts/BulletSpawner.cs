@@ -19,7 +19,7 @@ public class BulletSpawner : MonoBehaviour {
                 Action.Spawn("Laser", gameObject, "this.despX", "this.despY", "this.despZ", "this.ry", scopeList);
                 Action.Edit("ShotLight.Active","1",scopeList);
                 Action.PlaySound("PlayerGunShot",gameObject);
-                Action.PlayParticles("BulletSpawner",gameObject);
+                Action.PlayParticles("GunBarrelEnd",gameObject);
         }
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
