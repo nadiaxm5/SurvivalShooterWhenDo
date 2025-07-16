@@ -104,9 +104,10 @@ GameObject:
   m_Component:
   - component: {fileID: 6443720767144224942}
   - component: {fileID: 1919021977638842724}
+  - component: {fileID: 3537039210049250868}
   m_Layer: 0
   m_Name: Camera
-  m_TagString: Untagged
+  m_TagString: MainCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -177,6 +178,14 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
+--- !u!81 &3537039210049250868
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6702820813521913071}
+  m_Enabled: 1
 --- !u!1 &8749201063460911967
 GameObject:
   m_ObjectHideFlags: 0
@@ -190,7 +199,7 @@ GameObject:
   - component: {fileID: 1103616877543067579}
   m_Layer: 0
   m_Name: GameManager
-  m_TagString: MainCamera
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

@@ -192,5 +192,7 @@ public static class Action
 
         obj.transform.rotation = Quaternion.LookRotation(dir);
         Utils.SetProperty(obj.name + ".ry", obj.transform.eulerAngles.y, obj);
+
+        Debug.Log($"LookAt: {obj.name} is looking at {target.name}");
     }
 }
