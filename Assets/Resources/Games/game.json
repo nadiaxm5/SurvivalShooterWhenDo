@@ -14,12 +14,7 @@
         {
             "Name": "Environment",
             "Prefab": "Environment",
-            "Tag":"Obstacle",
-            "Script": [
-                {
-                    "Do": ["PlaySound(BackgroundMusic)"]
-                }
-            ]
+            "Tag":"Obstacle"
         },
         {
             "Name": "Player",
@@ -29,7 +24,7 @@
             "Properties": ["speed=5", "desp=7", "lastHealth=100.0", "health=100.0", "score=0"],
             "Script": [
                 {
-                    "Do": ["LookAt(MouseWorld)", "UpdateMousePosition()", "Animation(0)", "Camera.x=this.x", "Camera.z=this.z-this.desp"]
+                    "Do": ["LookAt(MouseWorld)", "Animation(0)", "Camera.x=this.x", "Camera.z=this.z-this.desp"]
                 },
                 {
                     "When": ["Keyboard(RightArrow,Press)"],

@@ -91,12 +91,12 @@ public static class Utils
         Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
         List<string> baseProperties = new List<string> { "x", "y", "z", "rx", "ry", "rz", "sx", "sy", "sz", "Active" };
 
-        // Buscar todos los objetos raíz de la escena
+        // Añadir objetos raíz de la escena
         GameObject[] rootObjects = UnityEngine.SceneManagement.SceneManager.GetActiveScene().GetRootGameObjects();
 
         foreach (GameObject root in rootObjects)
         {
-            // Recursivamente añadir todos los hijos, incluso si están inactivos
+            // Añadir todos los hijos
             foreach (Transform t in root.GetComponentsInChildren<Transform>(true))
             {
                 GameObject obj = t.gameObject;
@@ -140,10 +140,33 @@ public static class Utils
             }
         }
 
+        // Añadir variables globales
+        if (GameManager.Instance != null)
+        {
+            var globals = new Dictionary<string, GameObject>
+            {
+                { "Camera", GameManager.Instance.MainCamera?.gameObject },
+                { "MouseWorld", GameManager.Instance.MouseWorldObj },
+                { "MouseScreen", GameManager.Instance.MouseScreenObj }
+            };
+
+            foreach (var pair in globals)
+            {
+                if (pair.Value == null) continue;
+
+                foreach (string p in baseProperties)
+                {
+                    string fullName = pair.Key + "." + p;
+                    if (scope.Contains(fullName) && !scopeList.ContainsKey(fullName))
+                    {
+                        scopeList.Add(fullName, pair.Value);
+                    }
+                }
+            }
+        }
+
         return scopeList;
     }
-
-    //Eliminado CreateObjectList xq ya no se usa
 
     public static Dictionary<string, float> CreateProperties(string s)
     {

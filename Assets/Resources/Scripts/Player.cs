@@ -12,7 +12,6 @@ public class Player : MonoBehaviour {
     void FixedUpdate(){
         {
                 Action.LookAt("MouseWorld",gameObject);
-                Action.UpdateMousePosition();
                 Action.Animation("0",gameObject);
                 Action.Edit("Camera.x","this.x",scopeList);
                 Action.Edit("Camera.z","this.z-this.desp",scopeList);

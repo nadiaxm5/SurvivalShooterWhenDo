@@ -175,23 +175,10 @@ public static class Action
         }
     }
 
-    //Nuevo
     public static void Delete(GameObject me)
     {
         Utils.RemoveFromCollisions(me);
         Object.Destroy(me);
-    }
-
-    public static void UpdateMousePosition()
-    {
-        var screen = GameObject.Find("MouseScreen");
-        var world = GameObject.Find("MouseWorld");
-        if (screen == null || world == null) return;
-
-        screen.transform.position = Input.mousePosition;
-        Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-        if (new Plane(Vector3.up, Vector3.zero).Raycast(ray, out float enter))
-            world.transform.position = ray.GetPoint(enter);
     }
 
     public static void LookAt(string targetName, GameObject obj)
@@ -201,11 +188,9 @@ public static class Action
 
         Vector3 dir = target.transform.position - obj.transform.position;
         dir.y = 0f;
-
         if (dir == Vector3.zero) return;
 
         obj.transform.rotation = Quaternion.LookRotation(dir);
-
         Utils.SetProperty(obj.name + ".ry", obj.transform.eulerAngles.y, obj);
     }
 }
