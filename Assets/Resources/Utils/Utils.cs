@@ -8,6 +8,7 @@ public static class Utils
     public static float GetProperty(KeyValuePair<string, GameObject> s)
     {
         string[] elements = s.Key.Split(new string[] { "." }, StringSplitOptions.None);
+        if (elements.Length < 2) return float.NaN;
         GameObject obj = s.Value;
         float value = float.NaN;
         if (obj != null)
@@ -154,6 +155,10 @@ public static class Utils
             {
                 if (pair.Value == null) continue;
 
+                // Añadir tambien clave simple
+                if (!scopeList.ContainsKey(pair.Key))
+                    scopeList.Add(pair.Key, pair.Value);
+
                 foreach (string p in baseProperties)
                 {
                     string fullName = pair.Key + "." + p;
@@ -187,7 +192,6 @@ public static class Utils
         return (properties);
     }
 
-    //Nuevo
     public static void RemoveFromCollisions(GameObject me)
     {
         var script = me.GetComponent(me.name);

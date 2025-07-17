@@ -13,14 +13,14 @@ public static class Scripts
         Directory.CreateDirectory("Assets/Resources/Scripts/");
         foreach (ActorJson actor in actorList)
         {
-            List<string> tags = new List<string>(InternalEditorUtility.tags); //Modificado
+            List<string> tags = new List<string>(InternalEditorUtility.tags);
             List<string> mouseEvents = new List<string>();
             List<string> scope = new List<string>();
             List<string> spawns = new List<string>();
             List<string> properties = new List<string>();
             string scriptsPath = "Assets/Resources/Scripts/" + actor.Name + ".cs";
             StreamWriter outfile = new StreamWriter(scriptsPath);
-            bool hasCollision = false; //Nuevo
+            bool hasCollision = false;
 
             // Header
             outfile.WriteLine("using UnityEngine;");
@@ -110,7 +110,7 @@ public static class Scripts
             outfile.WriteLine("    }");
 
             // Collisions
-            if (hasCollision) //Editado
+            if (hasCollision)
             {
                 tags = tags.Distinct().ToList();
                 outfile.WriteLine("    public Dictionary<string, HashSet<GameObject>> TagCollisions = new Dictionary<string, HashSet<GameObject>>();");
@@ -172,8 +172,8 @@ public static class Scripts
             if (parameters.Length != counter) command += ",";
         }
         if (name == "Compare" || name == "Edit") command += ",scopeList)";
-        else if (name == "Move" || name == "MoveTo" || name == "NavigateTo") command += ",gameObject,scopeList)";
-        else if (name == "Collision" || name == "Animation" || name == "PlaySound" || name == "StopSound" || name == "PlayParticles" || name == "StopParticles" || name == "LookAt") command += ",gameObject)";
+        else if (name == "Move" || name == "MoveTo" || name == "NavigateTo" || name == "LookAt") command += ",gameObject,scopeList)";
+        else if (name == "Collision" || name == "Animation" || name == "PlaySound" || name == "StopSound" || name == "PlayParticles" || name == "StopParticles") command += ",gameObject)";
         else if (name == "Keyboard" || name == "Mouse") command += ")";
         else if (name == "Delete") command = "Delete(gameObject)";
         else if (name == "QuitGame" || name == "LoadScene") command = name + "()";

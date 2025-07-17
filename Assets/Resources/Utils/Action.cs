@@ -181,9 +181,15 @@ public static class Action
         Object.Destroy(me);
     }
 
-    public static void LookAt(string targetName, GameObject obj)
+    public static void LookAt(string targetName, GameObject obj, Dictionary<string, GameObject> scopeList)
     {
-        var target = GameObject.Find(targetName);
+        if (!scopeList.ContainsKey(targetName))
+        {
+            Debug.LogWarning($"LookAt: '{targetName}' no está en el scope.");
+            return;
+        }
+
+        GameObject target = scopeList[targetName];
         if (target == null || obj == null) return;
 
         Vector3 dir = target.transform.position - obj.transform.position;
@@ -192,7 +198,5 @@ public static class Action
 
         obj.transform.rotation = Quaternion.LookRotation(dir);
         Utils.SetProperty(obj.name + ".ry", obj.transform.eulerAngles.y, obj);
-
-        Debug.Log($"LookAt: {obj.name} is looking at {target.name}");
     }
 }

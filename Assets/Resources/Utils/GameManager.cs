@@ -32,7 +32,6 @@ public class GameManager : MonoBehaviour
         mouseScreenObj.transform.SetParent(transform);
         mouseWorldObj = new GameObject("MouseWorldObj");
         mouseWorldObj.transform.SetParent(transform);
-        DontDestroyOnLoad(gameObject);
     }
 
     private void FixedUpdate()
