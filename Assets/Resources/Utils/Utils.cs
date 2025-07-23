@@ -147,8 +147,7 @@ public static class Utils
             var globals = new Dictionary<string, GameObject>
             {
                 { "Camera", GameManager.Instance.MainCamera?.gameObject },
-                { "MouseWorld", GameManager.Instance.MouseWorldObj },
-                { "MouseScreen", GameManager.Instance.MouseScreenObj }
+                { "Sun", GameManager.Instance.SunLight?.gameObject }
             };
 
             foreach (var pair in globals)

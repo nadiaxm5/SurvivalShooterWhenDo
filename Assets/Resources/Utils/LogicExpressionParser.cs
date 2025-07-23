@@ -1110,11 +1110,18 @@ namespace B83.LogicExpressionParser
             if (GameManager.Instance.MainCamera != null)
                 ExpressionContext["Camera"].Set(GameManager.Instance.MainCamera.gameObject);
 
-            if (GameManager.Instance.MouseScreenObj != null)
-                ExpressionContext["MouseScreen"].Set(GameManager.Instance.MouseScreenObj);
+            if (GameManager.Instance.SunLight != null)
+                ExpressionContext["Sun"].Set(GameManager.Instance.SunLight.gameObject);
 
-            if (GameManager.Instance.MouseWorldObj != null)
-                ExpressionContext["MouseWorld"].Set(GameManager.Instance.MouseWorldObj);
+            // Mouse screen position
+            ExpressionContext["MouseScreenX"].Set(() => GameManager.Instance.MouseScreenX);
+            ExpressionContext["MouseScreenY"].Set(() => GameManager.Instance.MouseScreenY);
+            ExpressionContext["MouseScreenZ"].Set(() => GameManager.Instance.MouseScreenZ);
+
+            // Mouse world position
+            ExpressionContext["MouseWorldX"].Set(() => GameManager.Instance.MouseWorldX);
+            ExpressionContext["MouseWorldY"].Set(() => GameManager.Instance.MouseWorldY);
+            ExpressionContext["MouseWorldZ"].Set(() => GameManager.Instance.MouseWorldZ);
         }
     }
 

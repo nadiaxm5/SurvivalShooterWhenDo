@@ -181,18 +181,20 @@ public static class Action
         Object.Destroy(me);
     }
 
-    public static void LookAt(string targetName, GameObject obj, Dictionary<string, GameObject> scopeList)
+    public static void LookAt(string xExp, string yExp, string zExp, GameObject obj, Dictionary<string, GameObject> scopeList)
     {
-        if (!scopeList.ContainsKey(targetName))
+        Parser parser = new Parser();
+        foreach (var pair in scopeList)
         {
-            Debug.LogWarning($"LookAt: '{targetName}' no está en el scope.");
-            return;
+            parser.ExpressionContext[pair.Key].Set(Utils.GetProperty(pair));
         }
 
-        GameObject target = scopeList[targetName];
-        if (target == null || obj == null) return;
+        float x = (float)parser.ParseNumber(xExp).GetNumber();
+        float y = (float)parser.ParseNumber(yExp).GetNumber();
+        float z = (float)parser.ParseNumber(zExp).GetNumber();
 
-        Vector3 dir = target.transform.position - obj.transform.position;
+        Vector3 targetPos = new Vector3(x, y, z);
+        Vector3 dir = targetPos - obj.transform.position;
         dir.y = 0f;
         if (dir == Vector3.zero) return;
 

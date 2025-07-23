@@ -9,13 +9,20 @@ public class GameManager : MonoBehaviour
 
     private Camera mainCamera;
     private Light sunLight;
-    private GameObject mouseScreenObj;
-    private GameObject mouseWorldObj;
 
     public Camera MainCamera => mainCamera;
     public Light SunLight => sunLight;
-    public GameObject MouseScreenObj => mouseScreenObj;
-    public GameObject MouseWorldObj => mouseWorldObj;
+
+    private Vector3 mouseScreenPosition;
+    private Vector3 mouseWorldPosition;
+
+    public float MouseScreenX => mouseScreenPosition.x;
+    public float MouseScreenY => mouseScreenPosition.y;
+    public float MouseScreenZ => mouseScreenPosition.z;
+
+    public float MouseWorldX => mouseWorldPosition.x;
+    public float MouseWorldY => mouseWorldPosition.y;
+    public float MouseWorldZ => mouseWorldPosition.z;
 
     private void Awake()
     {
@@ -28,10 +35,6 @@ public class GameManager : MonoBehaviour
         Instance = this;
         mainCamera = GetComponentInChildren<Camera>();
         sunLight = GetComponentInChildren<Light>();
-        mouseScreenObj = new GameObject("MouseScreenObj");
-        mouseScreenObj.transform.SetParent(transform);
-        mouseWorldObj = new GameObject("MouseWorldObj");
-        mouseWorldObj.transform.SetParent(transform);
     }
 
     private void FixedUpdate()
@@ -41,9 +44,9 @@ public class GameManager : MonoBehaviour
 
     private void UpdateMousePosition()
     {
-        mouseScreenObj.transform.position = Input.mousePosition;
+        mouseScreenPosition = Input.mousePosition;
         Ray ray = mainCamera.ScreenPointToRay(Input.mousePosition);
         if (new Plane(Vector3.up, Vector3.zero).Raycast(ray, out float enter))
-            mouseWorldObj.transform.position = ray.GetPoint(enter);
+            mouseWorldPosition = ray.GetPoint(enter);
     }
 }
