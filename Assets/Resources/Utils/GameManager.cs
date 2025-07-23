@@ -9,17 +9,14 @@ public class GameManager : MonoBehaviour
 
     private Camera mainCamera;
     private Light sunLight;
-
-    public Camera MainCamera => mainCamera;
-    public Light SunLight => sunLight;
-
     private Vector3 mouseScreenPosition;
     private Vector3 mouseWorldPosition;
 
+    public Camera MainCamera => mainCamera;
+    public Light SunLight => sunLight;
     public float MouseScreenX => mouseScreenPosition.x;
     public float MouseScreenY => mouseScreenPosition.y;
     public float MouseScreenZ => mouseScreenPosition.z;
-
     public float MouseWorldX => mouseWorldPosition.x;
     public float MouseWorldY => mouseWorldPosition.y;
     public float MouseWorldZ => mouseWorldPosition.z;
