@@ -172,7 +172,7 @@ public static class Scripts
             if (parameters.Length != counter) command += ",";
         }
         if (name == "Compare" || name == "Edit") command += ",scopeList)";
-        else if (name == "Move" || name == "MoveTo" || name == "NavigateTo" || name == "LookAt") command += ",gameObject,scopeList)";
+        else if (name == "Move" || name == "MoveTo" || name == "NavigateTo" || name == "RotateTo") command += ",gameObject,scopeList)";
         else if (name == "Collision" || name == "Animation" || name == "PlaySound" || name == "StopSound" || name == "PlayParticles" || name == "StopParticles") command += ",gameObject)";
         else if (name == "Keyboard" || name == "Mouse") command += ")";
         else if (name == "Delete") command = "Delete(gameObject)";

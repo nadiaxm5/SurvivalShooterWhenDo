@@ -181,7 +181,7 @@ public static class Action
         Object.Destroy(me);
     }
 
-    public static void LookAt(string xExp, string yExp, string zExp, GameObject obj, Dictionary<string, GameObject> scopeList)
+    public static void RotateTo(string xExp, string yExp, string zExp, GameObject obj, Dictionary<string, GameObject> scopeList)
     {
         Parser parser = new Parser();
         foreach (var pair in scopeList)
