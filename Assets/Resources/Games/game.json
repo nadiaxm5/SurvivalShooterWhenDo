@@ -24,23 +24,23 @@
             "Properties": ["speed=5", "rotSpeed=360", "desp=7", "lastHealth=100.0", "health=100.0", "score=0"],
             "Script": [
                 {
-                    "Do": ["RotateTo(MouseWorldX, MouseWorldY, MouseWorldZ, this.rotSpeed)", "Animation(0)", "Camera.x=this.x", "Camera.z=this.z-this.desp"]
+                    "Do": ["RotateTo(MouseWorldX, MouseWorldY, MouseWorldZ, this.rotSpeed)", "Animate(0)", "Camera.x=this.x", "Camera.z=this.z-this.desp"]
                 },
                 {
                     "When": ["Keyboard(RightArrow,Press)"],
-                    "Do": ["Move(90,this.speed)", "Animation(1)"]
+                    "Do": ["Move(90,this.speed)", "Animate(1)"]
                 },
                 {
                     "When": ["Keyboard(LeftArrow,Press)"],
-                    "Do": ["Move(-90,this.speed)", "Animation(1)"]
+                    "Do": ["Move(-90,this.speed)", "Animate(1)"]
                 },
                 {
                     "When": ["Keyboard(UpArrow,Press)"],
-                    "Do": ["Move(0,this.speed)", "Animation(1)"]
+                    "Do": ["Move(0,this.speed)", "Animate(1)"]
                 },
                 {
                     "When": ["Keyboard(DownArrow,Press)"],
-                    "Do": ["Move(180,this.speed)", "Animation(1)"]
+                    "Do": ["Move(180,this.speed)", "Animate(1)"]
                 },
                 {
                     "When": ["Collision(Hellephant)"],
@@ -56,7 +56,7 @@
                 },
                 {
                     "When":["this.health<0"],
-                    "Do":["GameOver.Active=1", "BulletSpawner.Active=0", "StopSound(PlayerHurt)", "PlaySound(PlayerDeath)", "Animation(2)", "this.speed=0"]
+                    "Do":["GameOver.Active=1", "BulletSpawner.Active=0", "StopSound(PlayerHurt)", "PlaySound(PlayerDeath)", "Animate(2)", "this.speed=0"]
                 },
                 {
                     "When":["this.health==this.lastHealth"],
@@ -78,11 +78,11 @@
             "Properties": ["speed=2", "health=300", "damage=0.3"],
             "Script": [
                 {
-                    "Do": ["Animation(0)", "NavigateTo(Player.x,Player.z,this.speed)"]
+                    "Do": ["Animate(0)", "NavigateTo(Player.x,Player.z,this.speed)"]
                 },
                 {
                     "When":["Player.health<0"],
-                    "Do":["Animation(1)", "this.speed=0"]
+                    "Do":["Animate(1)", "this.speed=0"]
                 },
                 {
                     "When": ["Collision(Bullet)"],
@@ -102,11 +102,11 @@
             "Properties": ["speed=3", "health=100", "damage=0.15"],
             "Script": [
                 {
-                    "Do": ["Animation(0)", "NavigateTo(Player.x,Player.z,this.speed)"]
+                    "Do": ["Animate(0)", "NavigateTo(Player.x,Player.z,this.speed)"]
                 },
                 {
                     "When":["Player.health<0"],
-                    "Do":["Animation(1)", "this.speed=0"]
+                    "Do":["Animate(1)", "this.speed=0"]
                 },
                 {
                     "When": ["Collision(Bullet)"],
@@ -126,11 +126,11 @@
             "Properties": ["speed=3", "health=100", "damage=0.15"],
             "Script": [
                 {
-                    "Do": ["Animation(0)", "NavigateTo(Player.x,Player.z,this.speed)"]
+                    "Do": ["Animate(0)", "NavigateTo(Player.x,Player.z,this.speed)"]
                 },
                 {
                     "When":["Player.health<0"],
-                    "Do":["Animation(1)", "this.speed=0"]
+                    "Do":["Animate(1)", "this.speed=0"]
                 },
                 {
                     "When": ["Collision(Bullet)"],
@@ -197,7 +197,7 @@
             "Properties":["counter=30"],
             "Script": [
                 {
-                    "Do": ["Animation(2)", "this.counter=this.counter-1", "PlaySound(HellephantDeath)", "PlayParticles(DeathParticles)"]
+                    "Do": ["Animate(2)", "this.counter=this.counter-1", "PlaySound(HellephantDeath)", "PlayParticles(DeathParticles)"]
                 },
                 {
                     "When": ["this.counter<0"],
@@ -212,7 +212,7 @@
             "Properties":["counter=30"],
             "Script": [
                 {
-                    "Do": ["Animation(2)", "this.counter=this.counter-1", "PlaySound(ZomBearDeath)", "PlayParticles(DeathParticles)"]
+                    "Do": ["Animate(2)", "this.counter=this.counter-1", "PlaySound(ZomBearDeath)", "PlayParticles(DeathParticles)"]
                 },
                 {
                     "When": ["this.counter<0"],
@@ -227,7 +227,7 @@
             "Properties":["counter=30"],
             "Script": [
                 {
-                    "Do": ["Animation(2)", "this.counter=this.counter-1", "PlaySound(ZomBunnyDeath)", "PlayParticles(DeathParticles)"]
+                    "Do": ["Animate(2)", "this.counter=this.counter-1", "PlaySound(ZomBunnyDeath)", "PlayParticles(DeathParticles)"]
                 },
                 {
                     "When": ["this.counter<0"],
@@ -319,11 +319,11 @@
             "Properties":["counter=0"],
             "Script":[
                 {
-                    "Do": ["Animation(0)"]
+                    "Do": ["Animate(0)"]
                 },
                 {
                 "When":["this.counter==100"],
-                "Do":["Animation(1)"]
+                "Do":["Animate(1)"]
                 },
                 {
                 "When":["this.counter==150"],

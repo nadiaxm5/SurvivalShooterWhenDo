@@ -9,11 +9,11 @@ public class ZomBunny : MonoBehaviour {
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void FixedUpdate(){
         {
-                Action.Animation("0",gameObject);
+                Action.Animate("0",gameObject);
                 Action.NavigateTo("Player.x","Player.z","this.speed",gameObject,scopeList);
         }
         if(Condition.Compare("Player.health<0",scopeList)){
-                Action.Animation("1",gameObject);
+                Action.Animate("1",gameObject);
                 Action.Edit("this.speed","0",scopeList);
         }
         if(Condition.Collision("Bullet",gameObject)){

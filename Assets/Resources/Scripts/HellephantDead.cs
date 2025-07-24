@@ -7,7 +7,7 @@ public class HellephantDead : MonoBehaviour {
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void FixedUpdate(){
         {
-                Action.Animation("2",gameObject);
+                Action.Animate("2",gameObject);
                 Action.Edit("this.counter","this.counter-1",scopeList);
                 Action.PlaySound("HellephantDeath",gameObject);
                 Action.PlayParticles("DeathParticles",gameObject);

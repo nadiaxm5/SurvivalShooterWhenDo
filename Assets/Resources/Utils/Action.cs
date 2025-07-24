@@ -69,7 +69,7 @@ public static class Action
         }
     }
 
-    public static void Animation(string state, GameObject obj)
+    public static void Animate(string state, GameObject obj)
     {
         obj.GetComponent<Animator>().SetInteger("State", int.Parse(state));
     }

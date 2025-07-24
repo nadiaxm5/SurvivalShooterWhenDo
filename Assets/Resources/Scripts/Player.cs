@@ -13,25 +13,25 @@ public class Player : MonoBehaviour {
     void FixedUpdate(){
         {
                 Action.RotateTo("MouseWorldX"," MouseWorldY"," MouseWorldZ"," this.rotSpeed",gameObject,scopeList);
-                Action.Animation("0",gameObject);
+                Action.Animate("0",gameObject);
                 Action.Edit("Camera.x","this.x",scopeList);
                 Action.Edit("Camera.z","this.z-this.desp",scopeList);
         }
         if(Condition.Keyboard("RightArrow","Press")){
                 Action.Move("90","this.speed",gameObject,scopeList);
-                Action.Animation("1",gameObject);
+                Action.Animate("1",gameObject);
         }
         if(Condition.Keyboard("LeftArrow","Press")){
                 Action.Move("-90","this.speed",gameObject,scopeList);
-                Action.Animation("1",gameObject);
+                Action.Animate("1",gameObject);
         }
         if(Condition.Keyboard("UpArrow","Press")){
                 Action.Move("0","this.speed",gameObject,scopeList);
-                Action.Animation("1",gameObject);
+                Action.Animate("1",gameObject);
         }
         if(Condition.Keyboard("DownArrow","Press")){
                 Action.Move("180","this.speed",gameObject,scopeList);
-                Action.Animation("1",gameObject);
+                Action.Animate("1",gameObject);
         }
         if(Condition.Collision("Hellephant",gameObject)){
                 Action.Edit("this.health","this.health-Hellephant.damage",scopeList);
@@ -50,7 +50,7 @@ public class Player : MonoBehaviour {
                 Action.Edit("BulletSpawner.Active","0",scopeList);
                 Action.StopSound("PlayerHurt",gameObject);
                 Action.PlaySound("PlayerDeath",gameObject);
-                Action.Animation("2",gameObject);
+                Action.Animate("2",gameObject);
                 Action.Edit("this.speed","0",scopeList);
         }
         if(Condition.Compare("this.health==this.lastHealth",scopeList)){
