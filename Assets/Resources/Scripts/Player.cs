@@ -4,6 +4,7 @@ using System.Collections.Generic;
 public class Player : MonoBehaviour {
     public bool Active = true;
     public float speed=5f;
+    public float rotSpeed=360f;
     public float desp=7f;
     public float lastHealth=100.0f;
     public float health=100.0f;
@@ -11,7 +12,7 @@ public class Player : MonoBehaviour {
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void FixedUpdate(){
         {
-                Action.RotateTo("Rotate.x"," Rotate.y"," Rotate.z",gameObject,scopeList);
+                Action.RotateTo("MouseWorldX"," MouseWorldY"," MouseWorldZ"," this.rotSpeed",gameObject,scopeList);
                 Action.Animation("0",gameObject);
                 Action.Edit("Camera.x","this.x",scopeList);
                 Action.Edit("Camera.z","this.z-this.desp",scopeList);
@@ -76,7 +77,7 @@ public class Player : MonoBehaviour {
             TagCollisions[other.tag].Remove(other.gameObject);
     }
     void Awake() {
-        propertyList = Utils.CreateProperties("speed=5;desp=7;lastHealth=100.0;health=100.0;score=0");
+        propertyList = Utils.CreateProperties("speed=5;rotSpeed=360;desp=7;lastHealth=100.0;health=100.0;score=0");
         TagCollisions["Untagged"] = new HashSet<GameObject>();
         TagCollisions["Respawn"] = new HashSet<GameObject>();
         TagCollisions["Finish"] = new HashSet<GameObject>();

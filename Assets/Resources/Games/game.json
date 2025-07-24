@@ -21,10 +21,10 @@
             "Prefab": "Player",
             "Tag":"Player",
             "Position": [0.0, 0.0, 0.0],
-            "Properties": ["speed=5", "desp=7", "lastHealth=100.0", "health=100.0", "score=0"],
+            "Properties": ["speed=5", "rotSpeed=360", "desp=7", "lastHealth=100.0", "health=100.0", "score=0"],
             "Script": [
                 {
-                    "Do": ["LookAt(MouseWorldX, MouseWorldY, MouseWorldZ)", "Animation(0)", "Camera.x=this.x", "Camera.z=this.z-this.desp"]
+                    "Do": ["RotateTo(MouseWorldX, MouseWorldY, MouseWorldZ, this.rotSpeed)", "Animation(0)", "Camera.x=this.x", "Camera.z=this.z-this.desp"]
                 },
                 {
                     "When": ["Keyboard(RightArrow,Press)"],

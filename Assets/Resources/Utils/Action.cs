@@ -181,7 +181,7 @@ public static class Action
         Object.Destroy(me);
     }
 
-    public static void RotateTo(string xExp, string yExp, string zExp, GameObject obj, Dictionary<string, GameObject> scopeList)
+    public static void RotateTo(string xExp, string yExp, string zExp, string speedExp, GameObject obj, Dictionary<string, GameObject> scopeList)
     {
         Parser parser = new Parser();
         foreach (var pair in scopeList)
@@ -192,13 +192,20 @@ public static class Action
         float x = (float)parser.ParseNumber(xExp).GetNumber();
         float y = (float)parser.ParseNumber(yExp).GetNumber();
         float z = (float)parser.ParseNumber(zExp).GetNumber();
+        float speed = (float)parser.ParseNumber(speedExp).GetNumber();
 
         Vector3 targetPos = new Vector3(x, y, z);
         Vector3 dir = targetPos - obj.transform.position;
         dir.y = 0f;
         if (dir == Vector3.zero) return;
 
-        obj.transform.rotation = Quaternion.LookRotation(dir);
+        Quaternion targetRot = Quaternion.LookRotation(dir);
+        obj.transform.rotation = Quaternion.RotateTowards(
+            obj.transform.rotation,
+            targetRot,
+            speed * Time.deltaTime
+        );
+
         Utils.SetProperty(obj.name + ".ry", obj.transform.eulerAngles.y, obj);
     }
 }
