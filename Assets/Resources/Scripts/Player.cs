@@ -9,7 +9,6 @@ public class Player : MonoBehaviour {
     public float lastHealth=100.0f;
     public float health=100.0f;
     public float score=0f;
-    public float prueba=0f;
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void FixedUpdate(){
         {
@@ -61,13 +60,10 @@ public class Player : MonoBehaviour {
                 Action.Edit("DamageCanvas.Active","1",scopeList);
                 Action.Edit("this.lastHealth","this.health",scopeList);
         }
-        if(Condition.Compare("this.health<100 && this.score>0",scopeList)){
-                Action.Edit("this.prueba","1",scopeList);
-        }
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
-        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Edit(Camera.x,this.x);Edit(Camera.z,this.z-this.desp);Move(90,this.speed);Move(-90,this.speed);Move(0,this.speed);Move(180,this.speed);Edit(this.health,this.health-Hellephant.damage);Edit(this.health,this.health-ZomBear.damage);Edit(this.health,this.health-ZomBunny.damage);this.health<0;Edit(GameOver.Active,1);Edit(BulletSpawner.Active,0);Edit(this.speed,0);this.health==this.lastHealth;Edit(DamageCanvas.Active,0);this.health<this.lastHealth;Edit(DamageCanvas.Active,1);Edit(this.lastHealth,this.health);this.health<100 && this.score>0;Edit(this.prueba,1)");
+        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Edit(Camera.x,this.x);Edit(Camera.z,this.z-this.desp);Move(90,this.speed);Move(-90,this.speed);Move(0,this.speed);Move(180,this.speed);Edit(this.health,this.health-Hellephant.damage);Edit(this.health,this.health-ZomBear.damage);Edit(this.health,this.health-ZomBunny.damage);this.health<0;Edit(GameOver.Active,1);Edit(BulletSpawner.Active,0);Edit(this.speed,0);this.health==this.lastHealth;Edit(DamageCanvas.Active,0);this.health<this.lastHealth;Edit(DamageCanvas.Active,1);Edit(this.lastHealth,this.health)");
         if (Active) gameObject.SetActive(true);
         else gameObject.SetActive(false);
     }
@@ -81,7 +77,7 @@ public class Player : MonoBehaviour {
             TagCollisions[other.tag].Remove(other.gameObject);
     }
     void Awake() {
-        propertyList = Utils.CreateProperties("speed=5;rotSpeed=360;desp=7;lastHealth=100.0;health=100.0;score=0;prueba=0");
+        propertyList = Utils.CreateProperties("speed=5;rotSpeed=360;desp=7;lastHealth=100.0;health=100.0;score=0");
         TagCollisions["Untagged"] = new HashSet<GameObject>();
         TagCollisions["Respawn"] = new HashSet<GameObject>();
         TagCollisions["Finish"] = new HashSet<GameObject>();
