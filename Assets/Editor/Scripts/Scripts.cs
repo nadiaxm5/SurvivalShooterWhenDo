@@ -56,7 +56,7 @@ public static class Scripts
                     {
                         string newC = c;
                         if (c.Contains("Collision")) hasCollision = true; //Editado
-                        else if (c.Contains("Mouse")) mouseEvents.Add(StringToElement(c));
+                        else if (c.Contains("Touch")) mouseEvents.Add(StringToElement(c));
                         else if (!c.Contains("Keyboard"))
                         { // if not a Keyboard condition is a Compare condition
                             scope.Add(c);
@@ -174,7 +174,7 @@ public static class Scripts
         if (name == "Compare" || name == "Edit") command += ",scopeList)";
         else if (name == "Move" || name == "MoveTo" || name == "NavigateTo" || name == "RotateTo") command += ",gameObject,scopeList)";
         else if (name == "Collision" || name == "Animate" || name == "PlaySound" || name == "StopSound" || name == "PlayParticles" || name == "StopParticles") command += ",gameObject)";
-        else if (name == "Keyboard" || name == "Mouse") command += ")";
+        else if (name == "Keyboard" || name == "Touch") command += ")";
         else if (name == "Delete") command = "Delete(gameObject)";
         else if (name == "QuitGame" || name == "LoadScene") command = name + "()";
         else if (name == "Spawn")

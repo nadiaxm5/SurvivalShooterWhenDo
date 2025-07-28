@@ -14,7 +14,7 @@ public class BulletSpawner : MonoBehaviour {
                 Action.Edit("this.z","Player.z",scopeList);
                 Action.Edit("this.ry","Player.ry",scopeList);
         }
-        if(Condition.Mouse("Toggle")){
+        if(Condition.Touch("Toggle")){
                 Action.Spawn("Bullet", gameObject, "this.despX", "this.despY", "this.despZ", "0", scopeList);
                 Action.Spawn("Laser", gameObject, "this.despX", "this.despY", "this.despZ", "0", scopeList);
                 Action.Edit("ShotLight.Active","1",scopeList);
