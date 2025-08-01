@@ -8,11 +8,11 @@ public class ZomBearSpawner : MonoBehaviour {
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void FixedUpdate(){
         {
-                Action.Edit("this.currentTime","this.currentTime+1",scopeList);
+            Action.Edit("this.currentTime","this.currentTime+1",scopeList);
         }
         if(Condition.Compare("this.currentTime==this.spawnTime",scopeList)){
-                Action.Edit("this.currentTime","0",scopeList);
-                Action.Spawn("ZomBear", gameObject, "0", "0", "0", "0", scopeList);
+            Action.Edit("this.currentTime","0",scopeList);
+            Action.Spawn("ZomBear", gameObject, "0", "0", "0", "0", scopeList);
         }
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();

@@ -7,13 +7,13 @@ public class ZomBunnyDead : MonoBehaviour {
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void FixedUpdate(){
         {
-                Action.Animate("2",gameObject);
-                Action.Edit("this.counter","this.counter-1",scopeList);
-                Action.PlaySound("ZomBunnyDeath",gameObject);
-                Action.PlayParticles("DeathParticles",gameObject);
+            Action.Animate("2",gameObject);
+            Action.Edit("this.counter","this.counter-1",scopeList);
+            Action.PlaySound("ZomBunnyDeath",gameObject);
+            Action.PlayParticles("DeathParticles",gameObject);
         }
         if(Condition.Compare("this.counter<0",scopeList)){
-                Action.Delete(gameObject);
+            Action.Delete(gameObject);
         }
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();

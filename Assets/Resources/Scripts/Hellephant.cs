@@ -9,22 +9,22 @@ public class Hellephant : MonoBehaviour {
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void FixedUpdate(){
         {
-                Action.Animate("0",gameObject);
-                Action.NavigateTo("Player.x","Player.z","this.speed",gameObject,scopeList);
+            Action.Animate("0",gameObject);
+            Action.NavigateTo("Player.x","Player.z","this.speed",gameObject,scopeList);
         }
         if(Condition.Compare("Player.health<0",scopeList)){
-                Action.Animate("1",gameObject);
-                Action.Edit("this.speed","0",scopeList);
+            Action.Animate("1",gameObject);
+            Action.Edit("this.speed","0",scopeList);
         }
         if(Condition.Collision("Bullet",gameObject)){
-                Action.Edit("this.health","this.health-Bullet.damage",scopeList);
-                Action.PlaySound("HellephantHurt",gameObject);
-                Action.PlayParticles("HitParticles",gameObject);
+            Action.Edit("this.health","this.health-Bullet.damage",scopeList);
+            Action.PlaySound("HellephantHurt",gameObject);
+            Action.PlayParticles("HitParticles",gameObject);
         }
         if(Condition.Compare("this.health<=0",scopeList)){
-                Action.Edit("Player.score","Player.score+50",scopeList);
-                Action.Spawn("HellephantDead", gameObject, "0", "0", "0", "0", scopeList);
-                Action.Delete(gameObject);
+            Action.Edit("Player.score","Player.score+50",scopeList);
+            Action.Spawn("HellephantDead", gameObject, "0", "0", "0", "0", scopeList);
+            Action.Delete(gameObject);
         }
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();

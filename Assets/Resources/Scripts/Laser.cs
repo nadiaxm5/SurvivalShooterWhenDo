@@ -5,7 +5,7 @@ public class Laser : MonoBehaviour {
     public bool Active = false;
     void FixedUpdate(){
         {
-                Action.Delete(gameObject);
+            Action.Delete(gameObject);
         }
     }
     void Start() {

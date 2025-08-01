@@ -7,16 +7,16 @@ public class GameOver : MonoBehaviour {
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void FixedUpdate(){
         {
-                Action.Animate("0",gameObject);
+            Action.Animate("0",gameObject);
         }
         if(Condition.Compare("this.counter==100",scopeList)){
-                Action.Animate("1",gameObject);
+            Action.Animate("1",gameObject);
         }
         if(Condition.Compare("this.counter==150",scopeList)){
-                Action.LoadScene();
+            Action.LoadScene();
         }
         if(Condition.Compare("this.counter<=150",scopeList)){
-                Action.Edit("this.counter","this.counter+1",scopeList);
+            Action.Edit("this.counter","this.counter+1",scopeList);
         }
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();

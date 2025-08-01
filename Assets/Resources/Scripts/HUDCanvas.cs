@@ -5,8 +5,8 @@ public class HUDCanvas : MonoBehaviour {
     public bool Active = true;
     void FixedUpdate(){
         {
-                Action.Edit("this.value","Player.health",scopeList);
-                Action.Edit("this.text","Player.score",scopeList);
+            Action.Edit("this.value","Player.health",scopeList);
+            Action.Edit("this.text","Player.score",scopeList);
         }
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();

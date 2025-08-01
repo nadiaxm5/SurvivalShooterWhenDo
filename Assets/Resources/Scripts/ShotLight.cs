@@ -5,10 +5,10 @@ public class ShotLight : MonoBehaviour {
     public bool Active = false;
     void FixedUpdate(){
         {
-                Action.Edit("this.x","BulletSpawner.x",scopeList);
-                Action.Edit("this.y","BulletSpawner.y",scopeList);
-                Action.Edit("this.z","BulletSpawner.z",scopeList);
-                Action.Edit("this.Active","0",scopeList);
+            Action.Edit("this.x","BulletSpawner.x",scopeList);
+            Action.Edit("this.y","BulletSpawner.y",scopeList);
+            Action.Edit("this.z","BulletSpawner.z",scopeList);
+            Action.Edit("this.Active","0",scopeList);
         }
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();

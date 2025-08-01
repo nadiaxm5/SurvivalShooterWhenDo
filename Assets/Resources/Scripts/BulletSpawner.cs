@@ -9,17 +9,19 @@ public class BulletSpawner : MonoBehaviour {
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void FixedUpdate(){
         {
-                Action.Edit("this.x","Player.x",scopeList);
-                Action.Edit("this.y","Player.y",scopeList);
-                Action.Edit("this.z","Player.z",scopeList);
-                Action.Edit("this.ry","Player.ry",scopeList);
+            Action.Edit("this.x","Player.x",scopeList);
+            Action.Edit("this.y","Player.y",scopeList);
+            Action.Edit("this.z","Player.z",scopeList);
+            Action.Edit("this.ry","Player.ry",scopeList);
         }
+    }
+    void Update(){
         if(Condition.Touch("Toggle")){
-                Action.Spawn("Bullet", gameObject, "this.despX", "this.despY", "this.despZ", "0", scopeList);
-                Action.Spawn("Laser", gameObject, "this.despX", "this.despY", "this.despZ", "0", scopeList);
-                Action.Edit("ShotLight.Active","1",scopeList);
-                Action.PlaySound("PlayerGunShot",gameObject);
-                Action.PlayParticles("GunBarrelEnd",gameObject);
+            Action.Spawn("Bullet", gameObject, "this.despX", "this.despY", "this.despZ", "0", scopeList);
+            Action.Spawn("Laser", gameObject, "this.despX", "this.despY", "this.despZ", "0", scopeList);
+            Action.Edit("ShotLight.Active","1",scopeList);
+            Action.PlaySound("PlayerGunShot",gameObject);
+            Action.PlayParticles("GunBarrelEnd",gameObject);
         }
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();

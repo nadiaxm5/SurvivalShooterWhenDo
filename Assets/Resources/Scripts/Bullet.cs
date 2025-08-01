@@ -8,19 +8,19 @@ public class Bullet : MonoBehaviour {
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void FixedUpdate(){
         {
-                Action.Move("this.ry","this.speed",gameObject,scopeList);
+            Action.Move("this.ry","this.speed",gameObject,scopeList);
         }
         if(Condition.Collision("Hellephant",gameObject)){
-                Action.Delete(gameObject);
+            Action.Delete(gameObject);
         }
         if(Condition.Collision("ZomBear",gameObject)){
-                Action.Delete(gameObject);
+            Action.Delete(gameObject);
         }
         if(Condition.Collision("ZomBunny",gameObject)){
-                Action.Delete(gameObject);
+            Action.Delete(gameObject);
         }
         if(Condition.Collision("Obstacle",gameObject)){
-                Action.Delete(gameObject);
+            Action.Delete(gameObject);
         }
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
