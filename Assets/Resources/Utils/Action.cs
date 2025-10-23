@@ -25,60 +25,44 @@ public static class Action
         foreach (var pair in scopeList)
             parser.ExpressionContext[pair.Key].Set(Utils.GetProperty(pair));
 
-        // --- Desplazamientos relativos ---
-        float offsetX = (float)parser.ParseNumber(offsetXExp).GetNumber();
-        float offsetY = (float)parser.ParseNumber(offsetYExp).GetNumber();
-        float offsetZ = (float)parser.ParseNumber(offsetZExp).GetNumber();
+        float ParseNum(string exp) => (float)parser.ParseNumber(exp).GetNumber();
 
-        // --- Rotaciones relativas ---
-        float offsetRx = (float)parser.ParseNumber(offsetRxExp).GetNumber();
-        float offsetRy = (float)parser.ParseNumber(offsetRyExp).GetNumber();
-        float offsetRz = (float)parser.ParseNumber(offsetRzExp).GetNumber();
+        Vector3 offsetPos = new(ParseNum(offsetXExp), ParseNum(offsetYExp), ParseNum(offsetZExp));
+        Vector3 offsetRot = new(ParseNum(offsetRxExp), ParseNum(offsetRyExp), ParseNum(offsetRzExp));
 
-        // --- Cargar prefab ---
-        GameObject prefab = Resources.Load<GameObject>($"Prefabs/{prefabName}");
-        if (prefab == null)
+        var prefab = Resources.Load<GameObject>($"Prefabs/{prefabName}");
+        if (!prefab)
         {
             Debug.LogWarning($"Prefab '{prefabName}' no encontrado en Resources/Prefabs.");
             return;
         }
 
-        // --- Instanciar objeto ---
-        GameObject newObj = Object.Instantiate(prefab);
+        var newObj = Object.Instantiate(prefab);
         newObj.name = prefab.name;
         newObj.SetActive(true);
 
-        // --- Copiar posibles scripts (opcional, según tu arquitectura actual) ---
-        System.Type scriptType = System.Type.GetType(prefabName);
+        newObj.transform.position = spawnerObj.transform.TransformPoint(offsetPos);
+        newObj.transform.rotation = spawnerObj.transform.rotation * Quaternion.Euler(offsetRot);
+        newObj.transform.localScale = prefab.transform.localScale;
+
+        var scriptType = System.Type.GetType(prefabName);
         if (scriptType?.IsSubclassOf(typeof(MonoBehaviour)) == true)
         {
             var script = newObj.AddComponent(scriptType);
             scriptType.GetField("Active")?.SetValue(script, true);
-            var propList = scriptType.GetField("propertyList")?.GetValue(script) as Dictionary<string, float>;
-            if (propList != null)
-                foreach (var kvp in propList)
-                    scriptType.GetField(kvp.Key)?.SetValue(script, kvp.Value);
+
+            if (scriptType.GetField("propertyList")?.GetValue(script) is Dictionary<string, float> props)
+                foreach (var (prop, val) in props)
+                    scriptType.GetField(prop)?.SetValue(script, val);
         }
 
-        // --- Calcular posición relativa ---
-        Vector3 localOffset = new Vector3(offsetX, offsetY, offsetZ);
-        Vector3 spawnPos = spawnerObj.transform.TransformPoint(localOffset);
-        newObj.transform.position = spawnPos;
-
-        // --- Calcular rotación relativa ---
-        Quaternion baseRotation = spawnerObj.transform.rotation;
-        Quaternion relativeRotation = Quaternion.Euler(offsetRx, offsetRy, offsetRz);
-        newObj.transform.rotation = baseRotation * relativeRotation;
-
-        // --- Mantener escala original ---
-        newObj.transform.localScale = prefab.transform.localScale;
-
-        // --- Soporte especial para LineRenderer ---
         if (newObj.TryGetComponent(out LineRenderer lr))
         {
-            Vector3 start = spawnPos;
+            Vector3 start = newObj.transform.position;
             Vector3 dir = newObj.transform.forward;
-            Vector3 end = Physics.Raycast(start, dir, out RaycastHit hit, 100f) ? hit.point : start + dir * 100f;
+            Vector3 end = Physics.Raycast(start, dir, out RaycastHit hit, 100f)
+                ? hit.point
+                : start + dir * 100f;
             lr.SetPosition(0, start);
             lr.SetPosition(1, end);
         }
