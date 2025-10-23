@@ -73,15 +73,23 @@ public static class Action
         obj.GetComponent<Animator>().SetInteger("State", int.Parse(state));
     }
 
-    public static void Move(string angleExp, string speedExp, GameObject obj, Dictionary<string, GameObject> scopeList)
+    public static void Move(string vExp, string rxExp, string ryExp, string rzExp, GameObject obj, Dictionary<string, GameObject> scopeList)
     {
         Parser parser = new Parser();
         foreach (KeyValuePair<string, GameObject> s in scopeList)
             parser.ExpressionContext[s.Key].Set(Utils.GetProperty(s));
-        float angle = (float)parser.ParseNumber(angleExp).GetNumber() * Mathf.Deg2Rad;
-        float speed = (float)parser.ParseNumber(speedExp).GetNumber();
-        Utils.SetProperty("this.x", obj.transform.position.x + speed * Mathf.Sin(angle) * Time.deltaTime, obj);
-        Utils.SetProperty("this.z", obj.transform.position.z + speed * Mathf.Cos(angle) * Time.deltaTime, obj);
+
+        float v = (float)parser.ParseNumber(vExp).GetNumber();
+        float rx = (float)parser.ParseNumber(rxExp).GetNumber() * Mathf.Deg2Rad;
+        float ry = (float)parser.ParseNumber(ryExp).GetNumber() * Mathf.Deg2Rad;
+        float rz = (float)parser.ParseNumber(rzExp).GetNumber() * Mathf.Deg2Rad;
+
+        Vector3 direction = new Vector3(Mathf.Cos(rx) * Mathf.Sin(ry), Mathf.Sin(rx), Mathf.Cos(rx) * Mathf.Cos(ry)).normalized;
+        Vector3 delta = direction * v * Time.deltaTime;
+
+        Utils.SetProperty("this.x", obj.transform.position.x + delta.x, obj);
+        Utils.SetProperty("this.y", obj.transform.position.y + delta.y, obj);
+        Utils.SetProperty("this.z", obj.transform.position.z + delta.z, obj);
     }
 
     public static void MoveTo(string xExp, string zExp, string speedExp, GameObject obj, Dictionary<string, GameObject> scopeList)

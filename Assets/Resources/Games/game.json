@@ -28,19 +28,19 @@
                 },
                 {
                     "When": ["Keyboard(RightArrow,press)"],
-                    "Do": ["Move(90,this.speed)", "Animate(1)"]
+                    "Do": ["Move(this.speed, 0, 90, 0)", "Animate(1)"]
                 },
                 {
                     "When": ["Keyboard(LeftArrow,press)"],
-                    "Do": ["Move(-90,this.speed)", "Animate(1)"]
+                    "Do": ["Move(this.speed, 0, -90, 0)", "Animate(1)"]
                 },
                 {
                     "When": ["Keyboard(UpArrow,press)"],
-                    "Do": ["Move(0,this.speed)", "Animate(1)"]
+                    "Do": ["Move(this.speed, 0, 0, 0)", "Animate(1)"]
                 },
                 {
                     "When": ["Keyboard(DownArrow,press)"],
-                    "Do": ["Move(180,this.speed)", "Animate(1)"]
+                    "Do": ["Move(this.speed, 0, 180, 0)", "Animate(1)"]
                 },
                 {
                     "When": ["Collision(Hellephant)"],
@@ -248,7 +248,7 @@
             "Properties": ["speed=50", "damage=5"],
             "Script": [
                 {
-                    "Do": ["Move(this.ry,this.speed)"]
+                    "Do": ["Move(this.speed, 0, this.ry, 0)"]
                 },
                 {
                     "When": ["Collision(Hellephant)"],
