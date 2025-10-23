@@ -18,17 +18,24 @@ public static class Action
         Utils.SetProperty(property, value, obj);
     }
 
-    public static void Spawn(string prefabName, GameObject spawnerObj, string offsetXExp, string offsetYExp, string offsetZExp, string extraAngleExp, Dictionary<string, GameObject> scopeList)
+    public static void Spawn(string prefabName, GameObject spawnerObj, string offsetXExp, string offsetYExp, string offsetZExp,
+                            string offsetRxExp, string offsetRyExp, string offsetRzExp, Dictionary<string, GameObject> scopeList)
     {
         Parser parser = new Parser();
         foreach (var pair in scopeList)
             parser.ExpressionContext[pair.Key].Set(Utils.GetProperty(pair));
 
+        // --- Desplazamientos relativos ---
         float offsetX = (float)parser.ParseNumber(offsetXExp).GetNumber();
         float offsetY = (float)parser.ParseNumber(offsetYExp).GetNumber();
         float offsetZ = (float)parser.ParseNumber(offsetZExp).GetNumber();
-        float extraAngle = (float)parser.ParseNumber(extraAngleExp).GetNumber();
 
+        // --- Rotaciones relativas ---
+        float offsetRx = (float)parser.ParseNumber(offsetRxExp).GetNumber();
+        float offsetRy = (float)parser.ParseNumber(offsetRyExp).GetNumber();
+        float offsetRz = (float)parser.ParseNumber(offsetRzExp).GetNumber();
+
+        // --- Cargar prefab ---
         GameObject prefab = Resources.Load<GameObject>($"Prefabs/{prefabName}");
         if (prefab == null)
         {
@@ -36,10 +43,12 @@ public static class Action
             return;
         }
 
+        // --- Instanciar objeto ---
         GameObject newObj = Object.Instantiate(prefab);
         newObj.name = prefab.name;
         newObj.SetActive(true);
 
+        // --- Copiar posibles scripts (opcional, según tu arquitectura actual) ---
         System.Type scriptType = System.Type.GetType(prefabName);
         if (scriptType?.IsSubclassOf(typeof(MonoBehaviour)) == true)
         {
@@ -51,18 +60,24 @@ public static class Action
                     scriptType.GetField(kvp.Key)?.SetValue(script, kvp.Value);
         }
 
+        // --- Calcular posición relativa ---
         Vector3 localOffset = new Vector3(offsetX, offsetY, offsetZ);
         Vector3 spawnPos = spawnerObj.transform.TransformPoint(localOffset);
         newObj.transform.position = spawnPos;
-        Vector3 baseEuler = spawnerObj.transform.eulerAngles;
-        newObj.transform.eulerAngles = new Vector3(0, baseEuler.y + extraAngle, 0);
+
+        // --- Calcular rotación relativa ---
+        Quaternion baseRotation = spawnerObj.transform.rotation;
+        Quaternion relativeRotation = Quaternion.Euler(offsetRx, offsetRy, offsetRz);
+        newObj.transform.rotation = baseRotation * relativeRotation;
+
+        // --- Mantener escala original ---
         newObj.transform.localScale = prefab.transform.localScale;
 
+        // --- Soporte especial para LineRenderer ---
         if (newObj.TryGetComponent(out LineRenderer lr))
         {
             Vector3 start = spawnPos;
-            float angleRad = newObj.transform.eulerAngles.y * Mathf.Deg2Rad;
-            Vector3 dir = new Vector3(Mathf.Sin(angleRad), 0, Mathf.Cos(angleRad));
+            Vector3 dir = newObj.transform.forward;
             Vector3 end = Physics.Raycast(start, dir, out RaycastHit hit, 100f) ? hit.point : start + dir * 100f;
             lr.SetPosition(0, start);
             lr.SetPosition(1, end);

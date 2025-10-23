@@ -34,7 +34,6 @@ public class Player : MonoBehaviour {
         }
         if(Condition.Compare("Compare(this.health<0)",scopeList)){
             Action.Edit("GameOver.Active","1",scopeList);
-            Action.StopSound("PlayerHurt",gameObject);
             Action.PlaySound("PlayerDeath",gameObject);
             Action.Animate("2",gameObject);
             Action.Edit("this.speed","0",scopeList);
@@ -65,8 +64,8 @@ public class Player : MonoBehaviour {
             Action.Animate("1",gameObject);
         }
         if(Condition.Touch("press")){
-            Action.Spawn("Bullet", gameObject, "this.despX", "this.despY", "this.despZ", "0", scopeList);
-            Action.Spawn("Laser", gameObject, "this.despX", "this.despY", "this.despZ", "0", scopeList);
+            Action.Spawn("Bullet", gameObject, "this.despX", "this.despY", "this.despZ", "0", "0", "0", scopeList);
+            Action.Spawn("Laser", gameObject, "this.despX", "this.despY", "this.despZ", "0", "0", "0", scopeList);
             Action.Edit("ShotLight.Active","1",scopeList);
             Action.PlaySound("PlayerGunShot",gameObject);
             Action.PlayParticles("GunBarrelEnd",gameObject);

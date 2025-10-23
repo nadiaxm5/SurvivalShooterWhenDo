@@ -23,7 +23,7 @@ public class ZomBear : MonoBehaviour {
         }
         if(Condition.Compare("Compare(this.health<=0)",scopeList)){
             Action.Edit("Player.score","Player.score+10",scopeList);
-            Action.Spawn("ZomBearDead", gameObject, "0", "0", "0", "0", scopeList);
+            Action.Spawn("ZomBearDead", gameObject, "0", "0", "0", "0", "0", "0", scopeList);
             Action.Delete(gameObject);
         }
     }
