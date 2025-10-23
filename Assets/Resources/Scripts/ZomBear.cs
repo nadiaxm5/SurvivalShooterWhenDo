@@ -10,7 +10,7 @@ public class ZomBear : MonoBehaviour {
     void FixedUpdate(){
         {
             Action.Animate("0",gameObject);
-            Action.NavigateTo("Player.x","Player.z","this.speed",gameObject,scopeList);
+            Action.NavigateTo("this.speed","Player.x","Player.y","Player.z",gameObject,scopeList);
         }
         if(Condition.Compare("Compare(Player.health<0)",scopeList)){
             Action.Animate("1",gameObject);
@@ -29,7 +29,7 @@ public class ZomBear : MonoBehaviour {
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
-        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"NavigateTo(Player.x,Player.z,this.speed);Compare(Player.health<0);Edit(this.speed,0);Edit(this.health,this.health-Bullet.damage);Compare(this.health<=0);Edit(Player.score,Player.score+10)");
+        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"NavigateTo(this.speed,Player.x,Player.y,Player.z);Compare(Player.health<0);Edit(this.speed,0);Edit(this.health,this.health-Bullet.damage);Compare(this.health<=0);Edit(Player.score,Player.score+10)");
         if (Active) gameObject.SetActive(true);
         else gameObject.SetActive(false);
     }

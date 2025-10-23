@@ -82,7 +82,7 @@
             "Properties": ["speed=2", "health=300", "damage=0.3"],
             "Script": [
                 {
-                    "Do": ["Animate(0)", "NavigateTo(Player.x,Player.z,this.speed)"]
+                    "Do": ["Animate(0)", "NavigateTo(this.speed,Player.x,Player.y,Player.z)"]
                 },
                 {
                     "When":["Compare(Player.health<0)"],
@@ -106,7 +106,7 @@
             "Properties": ["speed=3", "health=100", "damage=0.15"],
             "Script": [
                 {
-                    "Do": ["Animate(0)", "NavigateTo(Player.x,Player.z,this.speed)"]
+                    "Do": ["Animate(0)", "NavigateTo(this.speed,Player.x,Player.y,Player.z)"]
                 },
                 {
                     "When":["Compare(Player.health<0)"],
@@ -130,7 +130,7 @@
             "Properties": ["speed=3", "health=100", "damage=0.15"],
             "Script": [
                 {
-                    "Do": ["Animate(0)", "NavigateTo(Player.x,Player.z,this.speed)"]
+                    "Do": ["Animate(0)", "NavigateTo(this.speed,Player.x,Player.y,Player.z)"]
                 },
                 {
                     "When":["Compare(Player.health<0)"],
