@@ -246,4 +246,29 @@ public static class Action
 
         Utils.SetProperty(obj.name + ".ry", obj.transform.eulerAngles.y, obj);
     }
+
+    public static void Push(string forceExp, string rxExp, string ryExp, string rzExp, GameObject obj, Dictionary<string, GameObject> scopeList)
+    {
+        Debug.Log("Estoy llamando a push");
+        Parser parser = new Parser();
+        foreach (KeyValuePair<string, GameObject> s in scopeList)
+            parser.ExpressionContext[s.Key].Set(Utils.GetProperty(s));
+
+        float force = (float)parser.ParseNumber(forceExp).GetNumber();
+        float rx = (float)parser.ParseNumber(rxExp).GetNumber() * Mathf.Deg2Rad;
+        float ry = (float)parser.ParseNumber(ryExp).GetNumber() * Mathf.Deg2Rad;
+        float rz = (float)parser.ParseNumber(rzExp).GetNumber() * Mathf.Deg2Rad;
+
+        Vector3 direction = new Vector3(
+            Mathf.Cos(rx) * Mathf.Sin(ry),
+            Mathf.Sin(rx),
+            Mathf.Cos(rx) * Mathf.Cos(ry)
+        ).normalized;
+
+        Vector3 forceVector = direction * force;
+        Rigidbody rb = obj.GetComponent<Rigidbody>();
+
+        if (rb != null) rb.AddForce(forceVector, ForceMode.Force); // F = m·a
+        else obj.transform.position += forceVector * Time.deltaTime;
+    }
 }

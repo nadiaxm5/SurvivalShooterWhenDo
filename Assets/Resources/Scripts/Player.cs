@@ -70,6 +70,9 @@ public class Player : MonoBehaviour {
             Action.PlaySound("PlayerGunShot",gameObject);
             Action.PlayParticles("GunBarrelEnd",gameObject);
         }
+        if(Condition.Keyboard("Space","press")){
+            Action.Push("20"," 0"," this.ry"," 0",gameObject,scopeList);
+        }
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
