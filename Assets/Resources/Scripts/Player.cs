@@ -71,7 +71,7 @@ public class Player : MonoBehaviour {
             Action.PlayParticles("GunBarrelEnd",gameObject);
         }
         if(Condition.Keyboard("Space","press")){
-            Action.Push("20"," 0"," this.ry"," 0",gameObject,scopeList);
+            Action.PushTo("20"," 0"," 90"," 0",gameObject,scopeList);
         }
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();

@@ -249,7 +249,6 @@ public static class Action
 
     public static void Push(string forceExp, string rxExp, string ryExp, string rzExp, GameObject obj, Dictionary<string, GameObject> scopeList)
     {
-        Debug.Log("Estoy llamando a push");
         Parser parser = new Parser();
         foreach (KeyValuePair<string, GameObject> s in scopeList)
             parser.ExpressionContext[s.Key].Set(Utils.GetProperty(s));
@@ -269,6 +268,26 @@ public static class Action
         Rigidbody rb = obj.GetComponent<Rigidbody>();
 
         if (rb != null) rb.AddForce(forceVector, ForceMode.Force); // F = m·a
+        else obj.transform.position += forceVector * Time.deltaTime;
+    }
+
+    public static void PushTo(string forceExp, string xExp, string yExp, string zExp, GameObject obj, Dictionary<string, GameObject> scopeList)
+    {
+        Parser parser = new Parser();
+        foreach (KeyValuePair<string, GameObject> s in scopeList)
+            parser.ExpressionContext[s.Key].Set(Utils.GetProperty(s));
+
+        float force = (float)parser.ParseNumber(forceExp).GetNumber();
+        float targetX = (float)parser.ParseNumber(xExp).GetNumber();
+        float targetY = (float)parser.ParseNumber(yExp).GetNumber();
+        float targetZ = (float)parser.ParseNumber(zExp).GetNumber();
+
+        Vector3 targetPos = new Vector3(targetX, targetY, targetZ);
+        Vector3 direction = (targetPos - obj.transform.position).normalized;
+        Vector3 forceVector = direction * force;
+
+        Rigidbody rb = obj.GetComponent<Rigidbody>();
+        if (rb != null) rb.AddForce(forceVector, ForceMode.Force);
         else obj.transform.position += forceVector * Time.deltaTime;
     }
 }
