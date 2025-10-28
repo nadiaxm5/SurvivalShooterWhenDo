@@ -9,10 +9,9 @@ public static class Action
     public static void Edit(string property, string valueExp, Dictionary<string, GameObject> scopeList)
     {
         Parser parser = new Parser();
-        foreach (KeyValuePair<string, GameObject> s in scopeList)
-        {
-            parser.ExpressionContext[s.Key].Set(Utils.GetProperty(s));
-        }
+        foreach (var pair in scopeList)
+            parser.ExpressionContext[pair.Key].Set(Utils.GetProperty(pair));
+
         float value = (float)parser.ParseNumber(valueExp).GetNumber();
         GameObject obj = scopeList[property];
         Utils.SetProperty(property, value, obj);
@@ -76,8 +75,8 @@ public static class Action
     public static void Move(string vExp, string rxExp, string ryExp, string rzExp, GameObject obj, Dictionary<string, GameObject> scopeList)
     {
         Parser parser = new Parser();
-        foreach (KeyValuePair<string, GameObject> s in scopeList)
-            parser.ExpressionContext[s.Key].Set(Utils.GetProperty(s));
+        foreach (var pair in scopeList)
+            parser.ExpressionContext[pair.Key].Set(Utils.GetProperty(pair));
 
         float v = (float)parser.ParseNumber(vExp).GetNumber();
         float rx = (float)parser.ParseNumber(rxExp).GetNumber() * Mathf.Deg2Rad;
@@ -95,8 +94,8 @@ public static class Action
     public static void MoveTo(string speedExp, string xExp, string yExp, string zExp, GameObject obj, Dictionary<string, GameObject> scopeList)
     {
         Parser parser = new Parser();
-        foreach (KeyValuePair<string, GameObject> s in scopeList)
-            parser.ExpressionContext[s.Key].Set(Utils.GetProperty(s));
+        foreach (var pair in scopeList)
+            parser.ExpressionContext[pair.Key].Set(Utils.GetProperty(pair));
 
         float targetX = (float)parser.ParseNumber(xExp).GetNumber();
         float targetY = (float)parser.ParseNumber(yExp).GetNumber();
@@ -120,8 +119,8 @@ public static class Action
     public static void NavigateTo(string speedExp, string xExp, string yExp, string zExp, GameObject obj, Dictionary<string, GameObject> scopeList)
     {
         Parser parser = new Parser();
-        foreach (KeyValuePair<string, GameObject> s in scopeList)
-            parser.ExpressionContext[s.Key].Set(Utils.GetProperty(s));
+        foreach (var pair in scopeList)
+            parser.ExpressionContext[pair.Key].Set(Utils.GetProperty(pair));
 
         float x = (float)parser.ParseNumber(xExp).GetNumber();
         float y = (float)parser.ParseNumber(yExp).GetNumber();
@@ -203,6 +202,7 @@ public static class Action
         Parser parser = new Parser();
         foreach (var pair in scopeList)
             parser.ExpressionContext[pair.Key].Set(Utils.GetProperty(pair));
+
         float angleSpeed = (float)parser.ParseNumber(angleExp).GetNumber();
         float rx = (float)parser.ParseNumber(rxExp).GetNumber();
         float ry = (float)parser.ParseNumber(ryExp).GetNumber();
@@ -223,9 +223,7 @@ public static class Action
     {
         Parser parser = new Parser();
         foreach (var pair in scopeList)
-        {
             parser.ExpressionContext[pair.Key].Set(Utils.GetProperty(pair));
-        }
 
         float x = (float)parser.ParseNumber(xExp).GetNumber();
         float y = (float)parser.ParseNumber(yExp).GetNumber();
@@ -250,8 +248,8 @@ public static class Action
     public static void Push(string forceExp, string rxExp, string ryExp, string rzExp, GameObject obj, Dictionary<string, GameObject> scopeList)
     {
         Parser parser = new Parser();
-        foreach (KeyValuePair<string, GameObject> s in scopeList)
-            parser.ExpressionContext[s.Key].Set(Utils.GetProperty(s));
+        foreach (var pair in scopeList)
+            parser.ExpressionContext[pair.Key].Set(Utils.GetProperty(pair));
 
         float force = (float)parser.ParseNumber(forceExp).GetNumber();
         float rx = (float)parser.ParseNumber(rxExp).GetNumber() * Mathf.Deg2Rad;
@@ -274,8 +272,8 @@ public static class Action
     public static void PushTo(string forceExp, string xExp, string yExp, string zExp, GameObject obj, Dictionary<string, GameObject> scopeList)
     {
         Parser parser = new Parser();
-        foreach (KeyValuePair<string, GameObject> s in scopeList)
-            parser.ExpressionContext[s.Key].Set(Utils.GetProperty(s));
+        foreach (var pair in scopeList)
+            parser.ExpressionContext[pair.Key].Set(Utils.GetProperty(pair));
 
         float force = (float)parser.ParseNumber(forceExp).GetNumber();
         float targetX = (float)parser.ParseNumber(xExp).GetNumber();
@@ -289,5 +287,25 @@ public static class Action
         Rigidbody rb = obj.GetComponent<Rigidbody>();
         if (rb != null) rb.AddForce(forceVector, ForceMode.Force);
         else obj.transform.position += forceVector * Time.deltaTime;
+    }
+
+    public static void Torque(string rxExp, string ryExp, string rzExp, GameObject obj, Dictionary<string, GameObject> scopeList)
+    {
+        Parser parser = new Parser();
+        foreach (var pair in scopeList)
+            parser.ExpressionContext[pair.Key].Set(Utils.GetProperty(pair));
+
+        float rx = (float)parser.ParseNumber(rxExp).GetNumber();
+        float ry = (float)parser.ParseNumber(ryExp).GetNumber();
+        float rz = (float)parser.ParseNumber(rzExp).GetNumber();
+
+        Vector3 torqueVector = new Vector3(rx, ry, rz);
+        Rigidbody rb = obj.GetComponent<Rigidbody>();
+        if (rb != null) rb.AddTorque(torqueVector, ForceMode.Force);
+        else obj.transform.Rotate(torqueVector * Time.deltaTime, Space.Self);
+
+        Utils.SetProperty(obj.name + ".rx", obj.transform.eulerAngles.x, obj);
+        Utils.SetProperty(obj.name + ".ry", obj.transform.eulerAngles.y, obj);
+        Utils.SetProperty(obj.name + ".rz", obj.transform.eulerAngles.z, obj);
     }
 }
