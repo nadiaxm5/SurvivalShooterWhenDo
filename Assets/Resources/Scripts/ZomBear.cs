@@ -12,7 +12,7 @@ public class ZomBear : MonoBehaviour {
             Action.Animate("0",gameObject);
             Action.NavigateTo("this.speed","Player.x","Player.y","Player.z",gameObject,scopeList);
         }
-        if(Condition.Compare("Compare(Player.health<0)",scopeList)){
+        if(Condition.Compare("Player.health<0",scopeList)){
             Action.Animate("1",gameObject);
             Action.Edit("this.speed","0",scopeList);
         }
@@ -21,7 +21,7 @@ public class ZomBear : MonoBehaviour {
             Action.PlaySound("ZomBearHurt",gameObject);
             Action.PlayParticles("HitParticles",gameObject);
         }
-        if(Condition.Compare("Compare(this.health<=0)",scopeList)){
+        if(Condition.Compare("this.health<=0",scopeList)){
             Action.Edit("Player.score","Player.score+10",scopeList);
             Action.Spawn("ZomBearDead", gameObject, "0", "0", "0", "0", "0", "0", scopeList);
             Action.Delete(gameObject);
@@ -29,7 +29,7 @@ public class ZomBear : MonoBehaviour {
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
-        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"NavigateTo(this.speed,Player.x,Player.y,Player.z);Compare(Player.health<0);Edit(this.speed,0);Edit(this.health,this.health-Bullet.damage);Compare(this.health<=0);Edit(Player.score,Player.score+10)");
+        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"NavigateTo(this.speed,Player.x,Player.y,Player.z);Player.health<0;Edit(this.speed,0);Edit(this.health,this.health-Bullet.damage);this.health<=0;Edit(Player.score,Player.score+10)");
         if (Active) gameObject.SetActive(true);
         else gameObject.SetActive(false);
     }

@@ -55,15 +55,15 @@
                     "Do": ["this.health=this.health-ZomBunny.damage", "PlaySound(PlayerHurt)"]
                 },
                 {
-                    "When":["Compare(this.health<0)"],
+                    "When":["this.health<0"],
                     "Do":["GameOver.Active=1", "PlaySound(PlayerDeath)", "Animate(2)", "this.speed=0"]
                 },
                 {
-                    "When":["Compare(this.health==this.lastHealth)"],
+                    "When":["this.health==this.lastHealth"],
                     "Do":["DamageCanvas.Active=0"]
                 },
                 {
-                    "When":["Compare(this.health<this.lastHealth)"],
+                    "When":["this.health<this.lastHealth"],
                     "Do":["DamageCanvas.Active=1", "this.lastHealth=this.health"]
                 },
                 {
@@ -85,7 +85,7 @@
                     "Do": ["Animate(0)", "NavigateTo(this.speed,Player.x,Player.y,Player.z)"]
                 },
                 {
-                    "When":["Compare(Player.health<0)"],
+                    "When":["Player.health<0"],
                     "Do":["Animate(1)", "this.speed=0"]
                 },
                 {
@@ -93,7 +93,7 @@
                     "Do": ["this.health=this.health-Bullet.damage", "PlaySound(HellephantHurt)", "PlayParticles(HitParticles)"]
                 },
                 {
-                    "When": ["Compare(this.health<=0)"],
+                    "When": ["this.health<=0"],
                     "Do": ["Player.score=Player.score+50", "Spawn(HellephantDead, this)", "Delete(this)"]
                 }
             ]
@@ -109,7 +109,7 @@
                     "Do": ["Animate(0)", "NavigateTo(this.speed,Player.x,Player.y,Player.z)"]
                 },
                 {
-                    "When":["Compare(Player.health<0)"],
+                    "When":["Player.health<0"],
                     "Do":["Animate(1)", "this.speed=0"]
                 },
                 {
@@ -117,7 +117,7 @@
                     "Do": ["this.health=this.health-Bullet.damage", "PlaySound(ZomBearHurt)", "PlayParticles(HitParticles)"]
                 },
                 {
-                    "When": ["Compare(this.health<=0)"],
+                    "When": ["this.health<=0"],
                     "Do": ["Player.score=Player.score+10", "Spawn(ZomBearDead, this)", "Delete(this)"]
                 }
             ]
@@ -133,7 +133,7 @@
                     "Do": ["Animate(0)", "NavigateTo(this.speed,Player.x,Player.y,Player.z)"]
                 },
                 {
-                    "When":["Compare(Player.health<0)"],
+                    "When":["Player.health<0"],
                     "Do":["Animate(1)", "this.speed=0"]
                 },
                 {
@@ -141,7 +141,7 @@
                     "Do": ["this.health=this.health-Bullet.damage", "PlaySound(ZomBunnyHurt)", "PlayParticles(HitParticles)"]
                 },
                 {
-                    "When": ["Compare(this.health<=0)"],
+                    "When": ["this.health<=0"],
                     "Do": ["Player.score=Player.score+10", "Spawn(ZomBunnyDead, this)", "Delete(this)"]
                 }
             ]
@@ -157,7 +157,7 @@
                     "Do": ["this.currentTime=this.currentTime+1"]
                 },
                 {
-                    "When": ["Compare(this.currentTime==this.spawnTime)"],
+                    "When": ["this.currentTime==this.spawnTime"],
                     "Do": ["this.currentTime=0", "Spawn(Hellephant, this)"]
                 }
             ]
@@ -173,7 +173,7 @@
                     "Do": ["this.currentTime=this.currentTime+1"]
                 },
                 {
-                    "When": ["Compare(this.currentTime==this.spawnTime)"],
+                    "When": ["this.currentTime==this.spawnTime"],
                     "Do": ["this.currentTime=0", "Spawn(ZomBear, this)"]
                 }
             ]
@@ -189,7 +189,7 @@
                     "Do": ["this.currentTime=this.currentTime+1"]
                 },
                 {
-                    "When": ["Compare(this.currentTime==this.spawnTime)"],
+                    "When": ["this.currentTime==this.spawnTime"],
                     "Do": ["this.currentTime=0", "Spawn(ZomBunny, this)"]
                 }
             ]
@@ -204,7 +204,7 @@
                     "Do": ["Animate(2)", "this.counter=this.counter-1", "PlaySound(HellephantDeath)", "PlayParticles(DeathParticles)"]
                 },
                 {
-                    "When": ["Compare(this.counter<0)"],
+                    "When": ["this.counter<0"],
                     "Do": ["Delete(this)"]
                 }
             ]
@@ -219,7 +219,7 @@
                     "Do": ["Animate(2)", "this.counter=this.counter-1", "PlaySound(ZomBearDeath)", "PlayParticles(DeathParticles)"]
                 },
                 {
-                    "When": ["Compare(this.counter<0)"],
+                    "When": ["this.counter<0"],
                     "Do": ["Delete(this)"]
                 }
             ]
@@ -234,7 +234,7 @@
                     "Do": ["Animate(2)", "this.counter=this.counter-1", "PlaySound(ZomBunnyDeath)", "PlayParticles(DeathParticles)"]
                 },
                 {
-                    "When": ["Compare(this.counter<0)"],
+                    "When": ["this.counter<0"],
                     "Do": ["Delete(this)"]
                 }
             ]
@@ -311,14 +311,14 @@
                     "Do": ["Animate(0)"]
                 },
                 {
-                "When":["Compare(this.counter==100)"],
+                "When":["this.counter==100"],
                 "Do":["Animate(1)"]
                 },
                 {
-                "When":["Compare(this.counter==150)"],
+                "When":["this.counter==150"],
                 "Do":["LoadScene()"]
                 },{
-                "When":["Compare(this.counter<=150)"],
+                "When":["this.counter<=150"],
                 "Do":["this.counter=this.counter+1"]
                 }
             ]
