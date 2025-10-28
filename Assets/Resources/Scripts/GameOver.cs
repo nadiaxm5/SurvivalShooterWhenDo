@@ -6,11 +6,11 @@ public class GameOver : MonoBehaviour {
     public float counter=0f;
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void FixedUpdate(){
-        {
-            Action.Animate("0",gameObject);
+        if(Condition.Compare("this.counter<100",scopeList)){
+            Action.Animate("Idle",gameObject);
         }
         if(Condition.Compare("this.counter==100",scopeList)){
-            Action.Animate("1",gameObject);
+            Action.Animate("GameOver",gameObject);
         }
         if(Condition.Compare("this.counter==150",scopeList)){
             Action.LoadScene();
@@ -21,7 +21,7 @@ public class GameOver : MonoBehaviour {
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
-        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"this.counter==100;this.counter==150;this.counter<=150;Edit(this.counter,this.counter+1)");
+        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"this.counter<100;this.counter==100;this.counter==150;this.counter<=150;Edit(this.counter,this.counter+1)");
         if (Active) gameObject.SetActive(true);
         else gameObject.SetActive(false);
     }

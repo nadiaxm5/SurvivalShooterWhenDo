@@ -12,11 +12,11 @@ public class Player : MonoBehaviour {
     public float despX=0.28f;
     public float despY=0.3f;
     public float despZ=0.7f;
+    public float moving=0f;
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void FixedUpdate(){
         {
             Action.RotateTo("MouseWorldX"," MouseWorldY"," MouseWorldZ"," this.rotSpeed",gameObject,scopeList);
-            Action.Animate("0",gameObject);
             Action.Edit("Camera.x","this.x",scopeList);
             Action.Edit("Camera.z","this.z-this.desp",scopeList);
         }
@@ -35,7 +35,7 @@ public class Player : MonoBehaviour {
         if(Condition.Compare("this.health<0",scopeList)){
             Action.Edit("GameOver.Active","1",scopeList);
             Action.PlaySound("PlayerDeath",gameObject);
-            Action.Animate("2",gameObject);
+            Action.Edit("this.moving","2",scopeList);
             Action.Edit("this.speed","0",scopeList);
         }
         if(Condition.Compare("this.health==this.lastHealth",scopeList)){
@@ -45,23 +45,44 @@ public class Player : MonoBehaviour {
             Action.Edit("DamageCanvas.Active","1",scopeList);
             Action.Edit("this.lastHealth","this.health",scopeList);
         }
+        if(Condition.Compare("this.moving==0",scopeList)){
+            Action.Animate("Idle",gameObject);
+        }
+        if(Condition.Compare("this.moving==1",scopeList)){
+            Action.Animate("Move",gameObject);
+        }
+        if(Condition.Compare("this.moving==2",scopeList)){
+            Action.Animate("Death",gameObject);
+        }
     }
     void Update(){
         if(Condition.Keyboard("RightArrow","press")){
             Action.Move("this.speed"," 0"," 90"," 0",gameObject,scopeList);
-            Action.Animate("1",gameObject);
+            Action.Edit("this.moving","1",scopeList);
         }
         if(Condition.Keyboard("LeftArrow","press")){
             Action.Move("this.speed"," 0"," -90"," 0",gameObject,scopeList);
-            Action.Animate("1",gameObject);
+            Action.Edit("this.moving","1",scopeList);
         }
         if(Condition.Keyboard("UpArrow","press")){
             Action.Move("this.speed"," 0"," 0"," 0",gameObject,scopeList);
-            Action.Animate("1",gameObject);
+            Action.Edit("this.moving","1",scopeList);
         }
         if(Condition.Keyboard("DownArrow","press")){
             Action.Move("this.speed"," 0"," 180"," 0",gameObject,scopeList);
-            Action.Animate("1",gameObject);
+            Action.Edit("this.moving","1",scopeList);
+        }
+        if(Condition.Keyboard("RightArrow","up")){
+            Action.Edit("this.moving","0",scopeList);
+        }
+        if(Condition.Keyboard("LeftArrow","up")){
+            Action.Edit("this.moving","0",scopeList);
+        }
+        if(Condition.Keyboard("UpArrow","up")){
+            Action.Edit("this.moving","0",scopeList);
+        }
+        if(Condition.Keyboard("DownArrow","up")){
+            Action.Edit("this.moving","0",scopeList);
         }
         if(Condition.Touch("press")){
             Action.Spawn("Bullet", gameObject, "this.despX", "this.despY", "this.despZ", "0", "0", "0", scopeList);
@@ -73,7 +94,7 @@ public class Player : MonoBehaviour {
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
-        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Edit(Camera.x,this.x);Edit(Camera.z,this.z-this.desp);Edit(this.health,this.health-Hellephant.damage);Edit(this.health,this.health-ZomBear.damage);Edit(this.health,this.health-ZomBunny.damage);this.health<0;Edit(GameOver.Active,1);Edit(this.speed,0);this.health==this.lastHealth;Edit(DamageCanvas.Active,0);this.health<this.lastHealth;Edit(DamageCanvas.Active,1);Edit(this.lastHealth,this.health);Move(this.speed, 0, 90, 0);Move(this.speed, 0, -90, 0);Move(this.speed, 0, 0, 0);Move(this.speed, 0, 180, 0);Edit(ShotLight.Active,1)");
+        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Edit(Camera.x,this.x);Edit(Camera.z,this.z-this.desp);Edit(this.health,this.health-Hellephant.damage);Edit(this.health,this.health-ZomBear.damage);Edit(this.health,this.health-ZomBunny.damage);this.health<0;Edit(GameOver.Active,1);Edit(this.moving,2);Edit(this.speed,0);this.health==this.lastHealth;Edit(DamageCanvas.Active,0);this.health<this.lastHealth;Edit(DamageCanvas.Active,1);Edit(this.lastHealth,this.health);this.moving==0;this.moving==1;Animate(Move);this.moving==2;Move(this.speed, 0, 90, 0);Edit(this.moving,1);Move(this.speed, 0, -90, 0);Move(this.speed, 0, 0, 0);Move(this.speed, 0, 180, 0);Edit(this.moving,0);Edit(ShotLight.Active,1)");
         if (Active) gameObject.SetActive(true);
         else gameObject.SetActive(false);
     }
@@ -87,7 +108,7 @@ public class Player : MonoBehaviour {
             TagCollisions[other.tag].Remove(other.gameObject);
     }
     void Awake() {
-        propertyList = Utils.CreateProperties("speed=5;rotSpeed=360;lastHealth=100.0;health=100.0;score=0;desp=7;despX=0.28;despY=0.3;despZ=0.7");
+        propertyList = Utils.CreateProperties("speed=5;rotSpeed=360;lastHealth=100.0;health=100.0;score=0;desp=7;despX=0.28;despY=0.3;despZ=0.7;moving=0");
         TagCollisions["Untagged"] = new HashSet<GameObject>();
         TagCollisions["Respawn"] = new HashSet<GameObject>();
         TagCollisions["Finish"] = new HashSet<GameObject>();

@@ -6,14 +6,15 @@ public class ZomBear : MonoBehaviour {
     public float speed=3f;
     public float health=100f;
     public float damage=0.15f;
+    public float moving=0f;
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void FixedUpdate(){
         {
-            Action.Animate("0",gameObject);
+            Action.Edit("this.moving","1",scopeList);
             Action.NavigateTo("this.speed","Player.x","Player.y","Player.z",gameObject,scopeList);
         }
         if(Condition.Compare("Player.health<0",scopeList)){
-            Action.Animate("1",gameObject);
+            Action.Edit("this.moving","0",scopeList);
             Action.Edit("this.speed","0",scopeList);
         }
         if(Condition.Collision("Bullet",gameObject)){
@@ -26,10 +27,16 @@ public class ZomBear : MonoBehaviour {
             Action.Spawn("ZomBearDead", gameObject, "0", "0", "0", "0", "0", "0", scopeList);
             Action.Delete(gameObject);
         }
+        if(Condition.Compare("this.moving==0",scopeList)){
+            Action.Animate("Idle",gameObject);
+        }
+        if(Condition.Compare("this.moving==1",scopeList)){
+            Action.Animate("Move",gameObject);
+        }
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
-        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"NavigateTo(this.speed,Player.x,Player.y,Player.z);Player.health<0;Edit(this.speed,0);Edit(this.health,this.health-Bullet.damage);this.health<=0;Edit(Player.score,Player.score+10)");
+        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Edit(this.moving,1);NavigateTo(this.speed,Player.x,Player.y,Player.z);Player.health<0;Edit(this.moving,0);Edit(this.speed,0);Edit(this.health,this.health-Bullet.damage);this.health<=0;Edit(Player.score,Player.score+10);this.moving==0;this.moving==1;Animate(Move)");
         if (Active) gameObject.SetActive(true);
         else gameObject.SetActive(false);
     }
@@ -43,7 +50,7 @@ public class ZomBear : MonoBehaviour {
             TagCollisions[other.tag].Remove(other.gameObject);
     }
     void Awake() {
-        propertyList = Utils.CreateProperties("speed=3;health=100;damage=0.15");
+        propertyList = Utils.CreateProperties("speed=3;health=100;damage=0.15;moving=0");
         TagCollisions["Untagged"] = new HashSet<GameObject>();
         TagCollisions["Respawn"] = new HashSet<GameObject>();
         TagCollisions["Finish"] = new HashSet<GameObject>();

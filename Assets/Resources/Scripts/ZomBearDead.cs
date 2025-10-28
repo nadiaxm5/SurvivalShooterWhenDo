@@ -7,7 +7,7 @@ public class ZomBearDead : MonoBehaviour {
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void FixedUpdate(){
         {
-            Action.Animate("2",gameObject);
+            Action.Animate("Death",gameObject);
             Action.Edit("this.counter","this.counter-1",scopeList);
             Action.PlaySound("ZomBearDeath",gameObject);
             Action.PlayParticles("DeathParticles",gameObject);
