@@ -16,7 +16,7 @@ public class Player : MonoBehaviour {
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void FixedUpdate(){
         {
-            Action.RotateTo("MouseWorldX"," MouseWorldY"," MouseWorldZ"," this.rotSpeed",gameObject,scopeList);
+            Action.RotateTo("this.rotSpeed"," MouseWorldX"," MouseWorldY"," MouseWorldZ"," this.x"," this.y"," this.z",gameObject,scopeList);
             Action.Edit("Camera.x","this.x",scopeList);
             Action.Edit("Camera.z","this.z-this.desp",scopeList);
         }
