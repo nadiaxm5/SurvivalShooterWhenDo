@@ -85,6 +85,10 @@
                 {
                     "When": ["this.moving==2"],
                     "Do": ["Animate(Death)"]
+                },
+                {
+                    "When": ["CheckActive.Active==1"],
+                    "Do": ["PushTo(20,0,90,0)"]
                 }
             ]
         },
@@ -363,6 +367,25 @@
                 "Do":["this.counter=this.counter+1"]
                 }
             ]
+        },
+        {
+            "Name": "CounterActive",
+            "Prefab": "CounterActive",
+            "Properties":["counter=0"],
+            "Script":[
+                {
+                "When":["this.counter==150"],
+                "Do":["CheckActive.Active=1"]
+                },{
+                "When":["this.counter<=150"],
+                "Do":["this.counter=this.counter+1"]
+                }
+            ]
+        },
+        {
+            "Name": "CheckActive",
+            "Prefab": "CheckActive",
+            "Active": false
         }
     ]
 }
