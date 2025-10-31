@@ -1,7 +1,8 @@
-﻿using System.Collections.Generic;
-using System.Linq;
-using System;
+﻿using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
+using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEditorInternal;
 
@@ -56,7 +57,6 @@ public static class Scripts
                 else fixedSentences.Add(s);
             }
 
-            // FixedUpdate
             if (fixedSentences.Any())
             {
                 outfile.WriteLine("    void FixedUpdate(){");
