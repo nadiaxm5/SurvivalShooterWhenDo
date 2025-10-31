@@ -8,7 +8,9 @@ public class Laser : MonoBehaviour {
             Action.Delete(gameObject);
         }
     }
+    public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
+        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Delete(this)");
         if (Active) gameObject.SetActive(true);
         else gameObject.SetActive(false);
     }
