@@ -85,10 +85,6 @@
                 {
                     "When": ["Compare(this.moving==2)"],
                     "Do": ["Animate(Death)"]
-                },
-                {
-                    "When": ["Touch(down)"],
-                    "Do": ["PushTo(20,0,90,0)"]
                 }
             ]
         },
