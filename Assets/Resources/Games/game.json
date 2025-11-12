@@ -1,5 +1,5 @@
 {
-    "Name": "SURVIVAL_SHOOTER",
+    "GameName": "SURVIVAL_SHOOTER",
     "CameraPosition": [0, 6, -7],
     "CameraRotation": [30, 0.0, 0.0],
     "SunPosition": [3.3899, 10.902, -5.8255],
@@ -8,17 +8,17 @@
     "SunAmbientColor": [170, 180, 200],
     "Cast": [
         {
-            "Name": "LightingReflection",
-            "Prefab": "LightingReflection"
+            "ActorName": "LightingReflection",
+            "PrefabName": "LightingReflection"
         },
         {
-            "Name": "Environment",
-            "Prefab": "Environment",
+            "ActorName": "Environment",
+            "PrefabName": "Environment",
             "Tag":"Obstacle"
         },
         {
-            "Name": "Player",
-            "Prefab": "Player",
+            "ActorName": "Player",
+            "PrefabName": "Player",
             "Tag":"Player",
             "Position": [0.0, 0.0, 0.0],
             "Properties": ["speed=5", "rotSpeed=360", "lastHealth=100.0", "health=100.0", "score=0", "desp=7", "despX=0.28", "despY=0.3", "despZ=0.7", "moving=0"],
@@ -89,8 +89,8 @@
             ]
         },
         {
-            "Name": "Hellephant",
-            "Prefab": "Hellephant",
+            "ActorName": "Hellephant",
+            "PrefabName": "Hellephant",
             "Tag":"Hellephant",
             "Active": false,
             "Position": [0.0, 0.0, 32.0],
@@ -123,8 +123,8 @@
             ]
         },
         {
-            "Name": "ZomBear",
-            "Prefab": "ZomBear",
+            "ActorName": "ZomBear",
+            "PrefabName": "ZomBear",
             "Tag":"ZomBear",
             "Active": false,
             "Properties": ["speed=3", "health=100", "damage=0.15", "moving=0"],
@@ -155,8 +155,8 @@
             ]
         },
         {
-            "Name": "ZomBunny",
-            "Prefab": "ZomBunny",
+            "ActorName": "ZomBunny",
+            "PrefabName": "ZomBunny",
             "Tag":"ZomBunny",
             "Active": false,
             "Properties": ["speed=3", "health=100", "damage=0.15", "moving=0"],
@@ -187,8 +187,8 @@
             ]
         },
         {
-            "Name": "HellephantSpawner",
-            "Prefab": "HellephantSpawner",
+            "ActorName": "HellephantSpawner",
+            "PrefabName": "HellephantSpawner",
             "Position": [0.0, 0.0, 32.0],
             "Rotation": [0.0, -130.0, 0.0],
             "Properties": ["spawnTime=300.0", "currentTime=0.0"],
@@ -203,8 +203,8 @@
             ]
         },
         {
-            "Name": "ZomBearSpawner",
-            "Prefab": "ZomBearSpawner",
+            "ActorName": "ZomBearSpawner",
+            "PrefabName": "ZomBearSpawner",
             "Position": [22.5, 0.0, 15.0],
             "Rotation": [0.0, -120.0, 0.0],
             "Properties": ["spawnTime=150.0", "currentTime=0.0"],
@@ -219,8 +219,8 @@
             ]
         },
         {
-            "Name": "ZomBunnySpawner",
-            "Prefab": "ZomBunnySpawner",
+            "ActorName": "ZomBunnySpawner",
+            "PrefabName": "ZomBunnySpawner",
             "Position": [-20.5, 0.0, 12.5],
             "Rotation": [0.0, 130.0, 0.0],
             "Properties": ["spawnTime=150.0", "currentTime=0.0"],
@@ -235,8 +235,8 @@
             ]
         },
         {
-            "Name":"HellephantDead",
-            "Prefab":"HellephantDead",
+            "ActorName":"HellephantDead",
+            "PrefabName":"HellephantDead",
             "Active": false,
             "Properties":["counter=30"],
             "Script": [
@@ -250,8 +250,8 @@
             ]
         },
         {
-            "Name":"ZomBearDead",
-            "Prefab":"ZomBearDead",
+            "ActorName":"ZomBearDead",
+            "PrefabName":"ZomBearDead",
             "Active": false,
             "Properties":["counter=30"],
             "Script": [
@@ -265,8 +265,8 @@
             ]
         },
         {
-            "Name":"ZomBunnyDead",
-            "Prefab":"ZomBunnyDead",
+            "ActorName":"ZomBunnyDead",
+            "PrefabName":"ZomBunnyDead",
             "Active": false,
             "Properties":["counter=30"],
             "Script": [
@@ -280,8 +280,8 @@
             ]
         },
         {
-            "Name": "Bullet",
-            "Prefab": "Bullet",
+            "ActorName": "Bullet",
+            "PrefabName": "Bullet",
             "Tag":"Bullet",
             "Scale": [0.05, 0.05, 0.05],
             "Active": false,
@@ -309,8 +309,8 @@
             ]
         },
         {
-            "Name":"ShotLight",
-            "Prefab":"ShotLight",
+            "ActorName":"ShotLight",
+            "PrefabName":"ShotLight",
             "Active": false,
             "Script": [
                 {
@@ -319,8 +319,8 @@
             ]
         },
         {
-            "Name":"Laser",
-            "Prefab":"Laser",
+            "ActorName":"Laser",
+            "PrefabName":"Laser",
             "Active": false,
             "Script": [
                 {
@@ -329,21 +329,21 @@
             ]
         },
         {
-            "Name":"DamageCanvas",
-            "Prefab":"DamageCanvas",
+            "ActorName":"DamageCanvas",
+            "PrefabName":"DamageCanvas",
             "Active": false
         },
         {
-            "Name":"HUDCanvas",
-            "Prefab":"HUDCanvas",
+            "ActorName":"HUDCanvas",
+            "PrefabName":"HUDCanvas",
             "Script": [
                 {
                     "Do": ["Edit(this.value,Player.health)", "Edit(this.text,Player.score)"]
                 }
             ]
         },{
-            "Name":"GameOver",
-            "Prefab":"GameOver",
+            "ActorName":"GameOver",
+            "PrefabName":"GameOver",
             "Active": false,
             "Properties":["counter=0"],
             "Script":[

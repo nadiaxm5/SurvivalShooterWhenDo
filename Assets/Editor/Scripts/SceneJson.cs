@@ -2,21 +2,30 @@
 
 [System.Serializable]
 public class SceneJson {
-    public string Name;
+    public string GameName;
+    public float[] ScreenResolution; //New
     public float[] CameraPosition;
     public float[] CameraRotation;
     public float[] SunPosition;
     public float[] SunRotation;
     public byte[] SunColor;
     public byte[] SunAmbientColor;
+    public byte[] BackgroundColor; //New
+    public float[] Gravity; //New
+    public string SoundTrack; //New
+    public float FPS; //New
+    public float Time; //New
+    public float DeltaTime; //New
+    public float Mouse; //New
+    public float MouseWorld; //New
     public List<ActorJson> Cast;
 }
 
 [System.Serializable]
 public class ActorJson {
-    public string Name;
+    public string ActorName;
     public bool Active = true;
-    public string Prefab;
+    public string PrefabName;
     public string Tag;
     public float[] Position;
     public float[] Rotation;

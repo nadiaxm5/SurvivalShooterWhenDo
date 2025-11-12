@@ -141,34 +141,6 @@ public static class Utils
             }
         }
 
-        // Añadir variables globales
-        if (GameManager.Instance != null)
-        {
-            var globals = new Dictionary<string, GameObject>
-            {
-                { "Camera", GameManager.Instance.MainCamera?.gameObject },
-                { "Sun", GameManager.Instance.SunLight?.gameObject }
-            };
-
-            foreach (var pair in globals)
-            {
-                if (pair.Value == null) continue;
-
-                // Añadir tambien clave simple
-                if (!scopeList.ContainsKey(pair.Key))
-                    scopeList.Add(pair.Key, pair.Value);
-
-                foreach (string p in baseProperties)
-                {
-                    string fullName = pair.Key + "." + p;
-                    if (scope.Contains(fullName) && !scopeList.ContainsKey(fullName))
-                    {
-                        scopeList.Add(fullName, pair.Value);
-                    }
-                }
-            }
-        }
-
         return scopeList;
     }
 

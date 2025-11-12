@@ -762,7 +762,6 @@ namespace B83.LogicExpressionParser
         {
             context = new ExpressionContext();
             m_ParsingContext = aParsingContext;
-            AddGlobalReferences(); // Aquí se incluyen los objetos globales automáticamente
         }
 
         private ILogicResult ParseLogicResult(string aExpression, int aMaxRecursion)
@@ -1101,25 +1100,6 @@ namespace B83.LogicExpressionParser
             if (firstLetter != '_' && (firstLetter < 'a' || firstLetter > 'z'))
                 return false;
             return true;
-        }
-
-        private void AddGlobalReferences()
-        {
-            if (GameManager.Instance == null) return;
-
-            if (GameManager.Instance.MainCamera != null)
-                ExpressionContext["Camera"].Set(GameManager.Instance.MainCamera.gameObject);
-
-            if (GameManager.Instance.SunLight != null)
-                ExpressionContext["Sun"].Set(GameManager.Instance.SunLight.gameObject);
-
-            ExpressionContext["MouseScreenX"].Set(() => GameManager.Instance.MouseScreenX);
-            ExpressionContext["MouseScreenY"].Set(() => GameManager.Instance.MouseScreenY);
-            ExpressionContext["MouseScreenZ"].Set(() => GameManager.Instance.MouseScreenZ);
-
-            ExpressionContext["MouseWorldX"].Set(() => GameManager.Instance.MouseWorldX);
-            ExpressionContext["MouseWorldY"].Set(() => GameManager.Instance.MouseWorldY);
-            ExpressionContext["MouseWorldZ"].Set(() => GameManager.Instance.MouseWorldZ);
         }
     }
 

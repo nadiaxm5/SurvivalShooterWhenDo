@@ -195,7 +195,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7169102079179884785}
-  - component: {fileID: 2838178501498887039}
   - component: {fileID: 1103616877543067579}
   m_Layer: 0
   m_Name: GameManager
@@ -221,18 +220,6 @@ Transform:
   - {fileID: 3650241043274633382}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2838178501498887039
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8749201063460911967}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c16455e0c20236409fa68d0b11c8790, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!82 &1103616877543067579
 AudioSource:
   m_ObjectHideFlags: 0

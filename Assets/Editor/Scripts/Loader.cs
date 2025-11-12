@@ -14,7 +14,7 @@ public static class Loader
         SceneJson scene = JsonUtility.FromJson<SceneJson>(json);
         scene.Cast.Reverse();
         var newScene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
-        newScene.name = scene.Name;
+        newScene.name = scene.GameName;
 
         // Eliminar cámara y luz por defecto
         GameObject defaultCamera = GameObject.Find("Main Camera");
@@ -60,6 +60,7 @@ public static class Loader
         // Load GameObjects
         CreateTags(scene.Cast);
         LoadPrefabs(scene.Cast);
+        LoadGameManager(scene);
         LoadScripts(scene.Cast);
         Debug.Log("Load " + fileName + " finished");
     }
@@ -100,15 +101,21 @@ public static class Loader
     {
         foreach (ActorJson actor in actorList)
         {
-            Object prefab = AssetDatabase.LoadAssetAtPath("Assets/Resources/Prefabs/" + actor.Prefab + ".prefab", typeof(GameObject));
+            Object prefab = AssetDatabase.LoadAssetAtPath("Assets/Resources/Prefabs/" + actor.PrefabName + ".prefab", typeof(GameObject));
             GameObject obj = (GameObject)PrefabUtility.InstantiatePrefab((GameObject)prefab);
-            obj.name = actor.Name;
+            obj.name = actor.ActorName;
             if (actor.Tag != null) obj.tag = actor.Tag;
             if (actor.Position != null) obj.transform.position = new Vector3(actor.Position[0], actor.Position[1], actor.Position[2]);
             if (actor.Rotation != null) obj.transform.eulerAngles = new Vector3(actor.Rotation[0], actor.Rotation[1], actor.Rotation[2]);
             if (actor.Scale != null) obj.transform.localScale = new Vector3(actor.Scale[0], actor.Scale[1], actor.Scale[2]);
         }
         AssetDatabase.Refresh();
+    }
+
+    private static void LoadGameManager(SceneJson scene)
+    {
+        Scripts.CreateGameManager(scene);
+
     }
 
     private static void LoadScripts(List<ActorJson> actorList)
