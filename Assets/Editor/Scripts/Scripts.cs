@@ -11,8 +11,6 @@ public static class Scripts
 {
     public static void Create(List<ActorJson> actorList)
     {
-        Directory.Delete("Assets/Resources/Scripts/", true);
-        Directory.CreateDirectory("Assets/Resources/Scripts/");
         foreach (ActorJson actor in actorList)
         {
             List<string> tags = new List<string>(InternalEditorUtility.tags);
@@ -206,7 +204,6 @@ public static class Scripts
             outfile.WriteLine("}");
             outfile.Close();
         }
-        AssetDatabase.Refresh();
     }
 
     private static string StringToCommand(string element)
@@ -261,81 +258,21 @@ public static class Scripts
 
     public static void CreateGameManager(SceneJson scene)
     {
-        UnityEngine.Debug.Log("Creando game manager");
+        string path = "Assets/Resources/Scripts/GameManager.cs";
 
-        // Crear directorio si no existe
-        string directory = "Assets/Resources/Scripts/";
-        if (!Directory.Exists(directory))
+        using (StreamWriter outfile = new StreamWriter(path))
         {
-            Directory.CreateDirectory(directory);
-        }
-
-        string path = Path.Combine(directory, "GameManager.cs");
-
-        try
-        {
-            using (StreamWriter outfile = new StreamWriter(path))
-            {
-                outfile.WriteLine("using UnityEngine;");
-                outfile.WriteLine("");
-                outfile.WriteLine("public class GameManager : MonoBehaviour");
-                outfile.WriteLine("{");
-
-                // Variables del SceneJson
-                outfile.WriteLine($"    public string GameName = \"{scene.GameName ?? "Unknown"}\";");
-
-                if (scene.ScreenResolution != null && scene.ScreenResolution.Length >= 2)
-                    outfile.WriteLine($"    public Vector2 ScreenResolution = new Vector2({scene.ScreenResolution[0]}f, {scene.ScreenResolution[1]}f);");
-
-                if (scene.CameraPosition != null && scene.CameraPosition.Length >= 3)
-                    outfile.WriteLine($"    public Vector3 CameraPosition = new Vector3({scene.CameraPosition[0]}f, {scene.CameraPosition[1]}f, {scene.CameraPosition[2]}f);");
-
-                if (scene.CameraRotation != null && scene.CameraRotation.Length >= 3)
-                    outfile.WriteLine($"    public Vector3 CameraRotation = new Vector3({scene.CameraRotation[0]}f, {scene.CameraRotation[1]}f, {scene.CameraRotation[2]}f);");
-
-                if (scene.SunPosition != null && scene.SunPosition.Length >= 3)
-                    outfile.WriteLine($"    public Vector3 SunPosition = new Vector3({scene.SunPosition[0]}f, {scene.SunPosition[1]}f, {scene.SunPosition[2]}f);");
-
-                if (scene.SunRotation != null && scene.SunRotation.Length >= 3)
-                    outfile.WriteLine($"    public Vector3 SunRotation = new Vector3({scene.SunRotation[0]}f, {scene.SunRotation[1]}f, {scene.SunRotation[2]}f);");
-
-                if (scene.SunColor != null && scene.SunColor.Length >= 3)
-                    outfile.WriteLine($"    public Color SunColor = new Color32({scene.SunColor[0]}, {scene.SunColor[1]}, {scene.SunColor[2]}, 255);");
-
-                if (scene.SunAmbientColor != null && scene.SunAmbientColor.Length >= 3)
-                    outfile.WriteLine($"    public Color SunAmbientColor = new Color32({scene.SunAmbientColor[0]}, {scene.SunAmbientColor[1]}, {scene.SunAmbientColor[2]}, 255);");
-
-                if (scene.BackgroundColor != null && scene.BackgroundColor.Length >= 3)
-                    outfile.WriteLine($"    public Color BackgroundColor = new Color32({scene.BackgroundColor[0]}, {scene.BackgroundColor[1]}, {scene.BackgroundColor[2]}, 255);");
-
-                if (scene.Gravity != null && scene.Gravity.Length >= 3)
-                    outfile.WriteLine($"    public Vector3 Gravity = new Vector3({scene.Gravity[0]}f, {scene.Gravity[1]}f, {scene.Gravity[2]}f);");
-
-                if (!string.IsNullOrEmpty(scene.SoundTrack))
-                    outfile.WriteLine($"    public string SoundTrack = \"{scene.SoundTrack}\";");
-
-                outfile.WriteLine($"    public float FPS = {scene.FPS}f;");
-                outfile.WriteLine($"    public float TimeValue = {scene.Time}f;");
-                outfile.WriteLine($"    public float DeltaTime = {scene.DeltaTime}f;");
-                outfile.WriteLine($"    public float Mouse = {scene.Mouse}f;");
-                outfile.WriteLine($"    public float MouseWorld = {scene.MouseWorld}f;");
-
-                outfile.WriteLine("    void Start()");
-                outfile.WriteLine("    {");
-                outfile.WriteLine("        Debug.Log($\"GameManager iniciado: {GameName}\");");
-                outfile.WriteLine("    }");
-
-                outfile.WriteLine("}");
-                outfile.Flush();
-            }
-
-            UnityEngine.Debug.Log($"GameManager creado exitosamente en: {path}");
-            AssetDatabase.Refresh();
-        }
-        catch (System.Exception ex)
-        {
-            UnityEngine.Debug.LogError($"Error creando GameManager: {ex.Message}");
+            outfile.WriteLine("using UnityEngine;");
+            outfile.WriteLine("");
+            outfile.WriteLine("public class GameManager : MonoBehaviour");
+            outfile.WriteLine("{");
+            outfile.WriteLine($"    public string GameName = \"{scene.GameName}\";");
+            outfile.WriteLine("    ");
+            outfile.WriteLine("    void Start()");
+            outfile.WriteLine("    {");
+            outfile.WriteLine("        Debug.Log(\"GameManager funcionando!\");");
+            outfile.WriteLine("    }");
+            outfile.WriteLine("}");
         }
     }
-
 }

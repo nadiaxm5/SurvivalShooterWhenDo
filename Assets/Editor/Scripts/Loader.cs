@@ -60,8 +60,7 @@ public static class Loader
         // Load GameObjects
         CreateTags(scene.Cast);
         LoadPrefabs(scene.Cast);
-        LoadGameManager(scene);
-        LoadScripts(scene.Cast);
+        LoadScripts(scene);
         Debug.Log("Load " + fileName + " finished");
     }
 
@@ -112,15 +111,16 @@ public static class Loader
         AssetDatabase.Refresh();
     }
 
-    private static void LoadGameManager(SceneJson scene)
+    private static void LoadScripts(SceneJson scene)
     {
+        if (Directory.Exists("Assets/Resources/Scripts/")) 
+            Directory.Delete("Assets/Resources/Scripts/", true);
+        Directory.CreateDirectory("Assets/Resources/Scripts/");
+
         Scripts.CreateGameManager(scene);
+        Scripts.Create(scene.Cast);
+        AssetDatabase.Refresh();
 
-    }
-
-    private static void LoadScripts(List<ActorJson> actorList)
-    {
-        Scripts.Create(actorList); // Create Scripts
         var scripts = Resources.LoadAll<MonoScript>("Scripts");
         foreach (var script in scripts)
         { // Add scripts to gameObjects
