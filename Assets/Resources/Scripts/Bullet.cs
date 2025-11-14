@@ -8,7 +8,7 @@ public class Bullet : MonoBehaviour {
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void FixedUpdate(){
         {
-            Action.Move("this.speed"," 0"," this.ry"," 0",gameObject,scopeList);
+            Action.Move("this.speed","0","this.ry","0",gameObject,scopeList);
         }
         if(Condition.Collision("Hellephant",gameObject)){
             Action.Delete(gameObject);

@@ -16,8 +16,8 @@ public class SceneJson {
     public float FPS; //New
     public float Time; //New
     public float DeltaTime; //New
-    public float Mouse; //New
-    public float MouseWorld; //New
+    public float[] Mouse; //New
+    public float[] MouseWorld; //New
     public List<ActorJson> Cast;
 }
 

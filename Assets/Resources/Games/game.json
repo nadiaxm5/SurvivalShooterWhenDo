@@ -24,7 +24,7 @@
             "Properties": ["speed=5", "rotSpeed=360", "lastHealth=100.0", "health=100.0", "score=0", "desp=7", "despX=0.28", "despY=0.3", "despZ=0.7", "moving=0"],
             "Script": [
                 {
-                    "Do": ["RotateTo(this.rotSpeed, MouseWorldX, MouseWorldY, MouseWorldZ, this.x, this.y, this.z)", "Edit(Camera.x,this.x)", "Edit(Camera.z,this.z-this.desp)"]
+                    "Do": ["RotateTo(this.rotSpeed, #MouseWorld.x, #MouseWorld.y, #MouseWorld.z, this.x, this.y, this.z)", "Edit(#CameraPosition.x,this.x)", "Edit(#CameraPosition.z,this.z-this.desp)"]
                 },
                 {
                     "When": ["Keyboard(RightArrow,press)"],
