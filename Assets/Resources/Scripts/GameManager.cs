@@ -17,9 +17,10 @@ public class GameManager : MonoBehaviour
     public Color BackgroundColor = new Color32(0, 0, 0, 255);
     public Vector3 Gravity = new Vector3(0f, -9.81f, 0f);
     public string SoundTrack = "";
-    public float FPS = 60f;
-    public float TimeValue = 0f;
-    public float DeltaTime = 0f;
+    private float initialFPS = 60f;
+    public float FPS { get; private set; }
+    public float TimeValue { get; private set; }
+    public float DeltaTime { get; private set; }
     public Vector3 Mouse = Vector3.zero;
     public Vector3 MouseWorld = Vector3.zero;
 
@@ -43,11 +44,23 @@ public class GameManager : MonoBehaviour
         ApplyGlobalSettings();
     }
 
+    void Update()
+    {
+        UpdateRuntimeVariables();
+    }
+
     void FixedUpdate()
     {
         UpdateMousePosition();
         ApplyCameraSettings();
         ApplySunSettings();
+    }
+
+    private void UpdateRuntimeVariables()
+    {
+        TimeValue = Time.time;
+        DeltaTime = Time.deltaTime;
+        FPS = 1.0f / Time.deltaTime;
     }
 
     private void UpdateMousePosition()
@@ -85,7 +98,7 @@ public class GameManager : MonoBehaviour
     private void ApplyGlobalSettings()
     {
         Physics.gravity = Gravity;
-        Application.targetFrameRate = (int)FPS;
+        Application.targetFrameRate = (int)initialFPS;
         if (ScreenResolution != Vector2.zero)
         {
             Screen.SetResolution((int)ScreenResolution.x, (int)ScreenResolution.y, true);

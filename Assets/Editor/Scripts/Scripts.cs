@@ -333,14 +333,13 @@ public static class Scripts
             else
                 outfile.WriteLine("    public string SoundTrack = \"\";");
 
-            // FPS 60 default
-            outfile.WriteLine($"    public float FPS = {(scene.FPS != 0 ? scene.FPS.ToString(System.Globalization.CultureInfo.InvariantCulture) : "60")}f;");
+            // FPS - ahora será calculado en tiempo real, pero mantenemos el valor inicial para targetFrameRate
+            outfile.WriteLine($"    private float initialFPS = {(scene.FPS != 0 ? scene.FPS.ToString(System.Globalization.CultureInfo.InvariantCulture) : "60")}f;");
+            outfile.WriteLine("    public float FPS { get; private set; }");
 
-            // TimeValue 0 default
-            outfile.WriteLine($"    public float TimeValue = {(scene.Time != 0 ? scene.Time.ToString(System.Globalization.CultureInfo.InvariantCulture) : "0")}f;");
-
-            // DeltaTime 0 default
-            outfile.WriteLine($"    public float DeltaTime = {(scene.DeltaTime != 0 ? scene.DeltaTime.ToString(System.Globalization.CultureInfo.InvariantCulture) : "0")}f;");
+            // TimeValue y DeltaTime ahora serán calculados en tiempo real
+            outfile.WriteLine("    public float TimeValue { get; private set; }");
+            outfile.WriteLine("    public float DeltaTime { get; private set; }");
 
             outfile.WriteLine("    public Vector3 Mouse = Vector3.zero;");
             outfile.WriteLine("    public Vector3 MouseWorld = Vector3.zero;");
@@ -367,11 +366,25 @@ public static class Scripts
             outfile.WriteLine("    }");
             outfile.WriteLine("");
 
+            outfile.WriteLine("    void Update()");
+            outfile.WriteLine("    {");
+            outfile.WriteLine("        UpdateRuntimeVariables();");
+            outfile.WriteLine("    }");
+            outfile.WriteLine("");
+
             outfile.WriteLine("    void FixedUpdate()");
             outfile.WriteLine("    {");
             outfile.WriteLine("        UpdateMousePosition();");
             outfile.WriteLine("        ApplyCameraSettings();");
             outfile.WriteLine("        ApplySunSettings();");
+            outfile.WriteLine("    }");
+            outfile.WriteLine("");
+
+            outfile.WriteLine("    private void UpdateRuntimeVariables()");
+            outfile.WriteLine("    {");
+            outfile.WriteLine("        TimeValue = Time.time;");
+            outfile.WriteLine("        DeltaTime = Time.deltaTime;");
+            outfile.WriteLine("        FPS = 1.0f / Time.deltaTime;");
             outfile.WriteLine("    }");
             outfile.WriteLine("");
 
@@ -413,7 +426,7 @@ public static class Scripts
             outfile.WriteLine("    private void ApplyGlobalSettings()");
             outfile.WriteLine("    {");
             outfile.WriteLine("        Physics.gravity = Gravity;");
-            outfile.WriteLine("        Application.targetFrameRate = (int)FPS;");
+            outfile.WriteLine("        Application.targetFrameRate = (int)initialFPS;");
             outfile.WriteLine("        if (ScreenResolution != Vector2.zero)");
             outfile.WriteLine("        {");
             outfile.WriteLine("            Screen.SetResolution((int)ScreenResolution.x, (int)ScreenResolution.y, true);");
