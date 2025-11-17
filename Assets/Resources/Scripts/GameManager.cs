@@ -20,6 +20,7 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
+        // Singleton pattern
         if (Instance == null)
         {
             Instance = this;

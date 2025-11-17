@@ -16,9 +16,9 @@ public class Player : MonoBehaviour {
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     void FixedUpdate(){
         {
-            Action.RotateTo("this.rotSpeed",GameManager.Instance.MouseWorld.x,GameManager.Instance.MouseWorld.y,GameManager.Instance.MouseWorld.z,"this.x","this.y","this.z",gameObject,scopeList);
-            Action.Edit(GameManager.Instance.CameraPosition.x,"this.x",scopeList);
-            Action.Edit(GameManager.Instance.CameraPosition.z,"this.z-this.desp",scopeList);
+            Action.RotateTo("this.rotSpeed"," #MouseWorld.x"," #MouseWorld.y"," #MouseWorld.z"," this.x"," this.y"," this.z",gameObject,scopeList);
+            Action.Edit("#CameraPosition.x","this.x",scopeList);
+            Action.Edit("#CameraPosition.z","this.z-this.desp",scopeList);
         }
         if(Condition.Collision("Hellephant",gameObject)){
             Action.Edit("this.health","this.health-Hellephant.damage",scopeList);
@@ -57,19 +57,19 @@ public class Player : MonoBehaviour {
     }
     void Update(){
         if(Condition.Keyboard("RightArrow","press")){
-            Action.Move("this.speed","0","90","0",gameObject,scopeList);
+            Action.Move("this.speed"," 0"," 90"," 0",gameObject,scopeList);
             Action.Edit("this.moving","1",scopeList);
         }
         if(Condition.Keyboard("LeftArrow","press")){
-            Action.Move("this.speed","0","-90","0",gameObject,scopeList);
+            Action.Move("this.speed"," 0"," -90"," 0",gameObject,scopeList);
             Action.Edit("this.moving","1",scopeList);
         }
         if(Condition.Keyboard("UpArrow","press")){
-            Action.Move("this.speed","0","0","0",gameObject,scopeList);
+            Action.Move("this.speed"," 0"," 0"," 0",gameObject,scopeList);
             Action.Edit("this.moving","1",scopeList);
         }
         if(Condition.Keyboard("DownArrow","press")){
-            Action.Move("this.speed","0","180","0",gameObject,scopeList);
+            Action.Move("this.speed"," 0"," 180"," 0",gameObject,scopeList);
             Action.Edit("this.moving","1",scopeList);
         }
         if(Condition.Keyboard("RightArrow","up")){

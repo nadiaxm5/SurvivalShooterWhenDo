@@ -207,7 +207,7 @@ public static class Scripts
     }
 
     private static string StringToCommand(string element)
-    {
+    {// traslate a game.json comand into a valid unity command
         int init = element.IndexOf("(");
         int end = element.LastIndexOf(")");
         string name = element.Substring(0, init);
@@ -219,9 +219,7 @@ public static class Scripts
         foreach (string s in parameters)
         {
             counter++;
-            // Procesar parámetros que empiezan con #
-            string processedParam = ProcessGameManagerReference(s.Trim());
-            command += processedParam;
+            command += "\"" + s + "\"";
             if (parameters.Length != counter) command += ",";
         }
         if (name == "Compare" || name == "Edit" || name == "Check") command += ",scopeList)";
@@ -237,7 +235,7 @@ public static class Scripts
 
             List<string> extraParams = new List<string>();
             for (int i = 2; i < parameters.Length; i++)
-                extraParams.Add(ProcessGameManagerReference(parameters[i].Trim()));
+                extraParams.Add($"\"{parameters[i].Trim()}\"");
 
             while (extraParams.Count < 6)
                 extraParams.Add("\"0\"");
@@ -248,32 +246,6 @@ public static class Scripts
             command += ", scopeList)";
         }
         return (command);
-    }
-
-    // Nueva función para procesar referencias al GameManager
-    private static string ProcessGameManagerReference(string parameter)
-    {
-        // Si el parámetro empieza con #, lo convertimos a referencia del GameManager
-        if (parameter.StartsWith("#"))
-        {
-            string reference = parameter.Substring(1); // Quitamos el #
-
-            // Si es una referencia simple como #Mouse o #MouseWorld
-            if (!reference.Contains("."))
-            {
-                return $"GameManager.Instance.{reference}";
-            }
-            else
-            {
-                // Si tiene sub-propiedades como #Mouse.x o #MouseWorld.y
-                return $"GameManager.Instance.{reference}";
-            }
-        }
-        else
-        {
-            // Si no empieza con #, lo dejamos como string entre comillas
-            return $"\"{parameter}\"";
-        }
     }
 
     private static string StringToElement(string element)
@@ -342,6 +314,7 @@ public static class Scripts
 
             outfile.WriteLine("    void Start()");
             outfile.WriteLine("    {");
+            outfile.WriteLine("        // Singleton pattern");
             outfile.WriteLine("        if (Instance == null)");
             outfile.WriteLine("        {");
             outfile.WriteLine("            Instance = this;");
@@ -371,7 +344,6 @@ public static class Scripts
             outfile.WriteLine("    }");
 
             outfile.WriteLine("}");
-            outfile.Flush();
         }
     }
 }
