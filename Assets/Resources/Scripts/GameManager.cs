@@ -5,6 +5,7 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance { get; private set; }
     private Camera mainCamera;
     private Light sunLight;
+    private AudioSource audioSource;
 
     public string GameName = "SURVIVAL_SHOOTER";
     public Vector2 ScreenResolution = new Vector2(1920f, 1080f);
@@ -16,7 +17,17 @@ public class GameManager : MonoBehaviour
     public Color SunAmbientColor = new Color32(170, 180, 200, 255);
     public Color BackgroundColor = new Color32(0, 0, 0, 255);
     public Vector3 Gravity = new Vector3(0f, -9.81f, 0f);
-    public string SoundTrack = "";
+
+    public string SoundTrack
+    {
+        get
+        {
+            if (audioSource != null && audioSource.clip != null)
+                return audioSource.clip.name;
+            return "";
+        }
+    }
+
     private float initialFPS = 60f;
     public float FPS { get; private set; }
     public float TimeValue { get; private set; }
@@ -24,7 +35,7 @@ public class GameManager : MonoBehaviour
     public Vector3 Mouse = Vector3.zero;
     public Vector3 MouseWorld = Vector3.zero;
 
-    void Start()
+    private void Start()
     {
         if (Instance == null)
         {
@@ -35,21 +46,22 @@ public class GameManager : MonoBehaviour
         {
             Destroy(gameObject);
         }
-        
+
         mainCamera = GetComponentInChildren<Camera>();
         sunLight = GetComponentInChildren<Light>();
-        
+        audioSource = GetComponent<AudioSource>();
+
         ApplyCameraSettings();
         ApplySunSettings();
         ApplyGlobalSettings();
     }
 
-    void Update()
+    private void Update()
     {
         UpdateRuntimeVariables();
     }
 
-    void FixedUpdate()
+    private void FixedUpdate()
     {
         UpdateMousePosition();
         ApplyCameraSettings();
@@ -104,5 +116,4 @@ public class GameManager : MonoBehaviour
             Screen.SetResolution((int)ScreenResolution.x, (int)ScreenResolution.y, true);
         }
     }
-
 }

@@ -269,6 +269,7 @@ public static class Scripts
             outfile.WriteLine("    public static GameManager Instance { get; private set; }");
             outfile.WriteLine("    private Camera mainCamera;");
             outfile.WriteLine("    private Light sunLight;");
+            outfile.WriteLine("    private AudioSource audioSource;");
             outfile.WriteLine("");
 
             outfile.WriteLine($"    public string GameName = \"{scene.GameName ?? "Unknown"}\";");
@@ -327,17 +328,19 @@ public static class Scripts
             else
                 outfile.WriteLine("    public Vector3 Gravity = new Vector3(0f, -9.81f, 0f);");
 
-            // SoundTrack "" default
-            if (!string.IsNullOrEmpty(scene.SoundTrack))
-                outfile.WriteLine($"    public string SoundTrack = \"{scene.SoundTrack}\";");
-            else
-                outfile.WriteLine("    public string SoundTrack = \"\";");
+            outfile.WriteLine("    public string SoundTrack");
+            outfile.WriteLine("    {");
+            outfile.WriteLine("        get");
+            outfile.WriteLine("        {");
+            outfile.WriteLine("            if (audioSource != null && audioSource.clip != null)");
+            outfile.WriteLine("                return audioSource.clip.name;");
+            outfile.WriteLine("            return \"\";");
+            outfile.WriteLine("        }");
+            outfile.WriteLine("    }");
 
-            // FPS - ahora será calculado en tiempo real, pero mantenemos el valor inicial para targetFrameRate
             outfile.WriteLine($"    private float initialFPS = {(scene.FPS != 0 ? scene.FPS.ToString(System.Globalization.CultureInfo.InvariantCulture) : "60")}f;");
             outfile.WriteLine("    public float FPS { get; private set; }");
 
-            // TimeValue y DeltaTime ahora serán calculados en tiempo real
             outfile.WriteLine("    public float TimeValue { get; private set; }");
             outfile.WriteLine("    public float DeltaTime { get; private set; }");
 
@@ -359,6 +362,7 @@ public static class Scripts
             outfile.WriteLine("        ");
             outfile.WriteLine("        mainCamera = GetComponentInChildren<Camera>();");
             outfile.WriteLine("        sunLight = GetComponentInChildren<Light>();");
+            outfile.WriteLine("        audioSource = GetComponent<AudioSource>();");
             outfile.WriteLine("        ");
             outfile.WriteLine("        ApplyCameraSettings();");
             outfile.WriteLine("        ApplySunSettings();");
