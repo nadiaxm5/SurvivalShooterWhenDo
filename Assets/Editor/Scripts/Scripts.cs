@@ -268,53 +268,86 @@ public static class Scripts
             outfile.WriteLine("{");
             outfile.WriteLine("    public static GameManager Instance { get; private set; }");
             outfile.WriteLine("    private Camera mainCamera;");
+            outfile.WriteLine("    private Light sunLight;");
             outfile.WriteLine("");
 
-            // Variables del SceneJson
             outfile.WriteLine($"    public string GameName = \"{scene.GameName ?? "Unknown"}\";");
 
+            // ScreenResolution 1920x1080 default
             if (scene.ScreenResolution != null && scene.ScreenResolution.Length >= 2)
                 outfile.WriteLine($"    public Vector2 ScreenResolution = new Vector2({scene.ScreenResolution[0].ToString(System.Globalization.CultureInfo.InvariantCulture)}f, {scene.ScreenResolution[1].ToString(System.Globalization.CultureInfo.InvariantCulture)}f);");
+            else
+                outfile.WriteLine("    public Vector2 ScreenResolution = new Vector2(1920f, 1080f);");
 
+            // CameraPosition (0, 1, -10) default
             if (scene.CameraPosition != null && scene.CameraPosition.Length >= 3)
                 outfile.WriteLine($"    public Vector3 CameraPosition = new Vector3({scene.CameraPosition[0].ToString(System.Globalization.CultureInfo.InvariantCulture)}f, {scene.CameraPosition[1].ToString(System.Globalization.CultureInfo.InvariantCulture)}f, {scene.CameraPosition[2].ToString(System.Globalization.CultureInfo.InvariantCulture)}f);");
+            else
+                outfile.WriteLine("    public Vector3 CameraPosition = new Vector3(0f, 1f, -10f);");
 
+            // CameraRotation (0, 0, 0) default
             if (scene.CameraRotation != null && scene.CameraRotation.Length >= 3)
                 outfile.WriteLine($"    public Vector3 CameraRotation = new Vector3({scene.CameraRotation[0].ToString(System.Globalization.CultureInfo.InvariantCulture)}f, {scene.CameraRotation[1].ToString(System.Globalization.CultureInfo.InvariantCulture)}f, {scene.CameraRotation[2].ToString(System.Globalization.CultureInfo.InvariantCulture)}f);");
+            else
+                outfile.WriteLine("    public Vector3 CameraRotation = new Vector3(0f, 0f, 0f);");
 
+            // SunPosition (0, 3, 0) default
             if (scene.SunPosition != null && scene.SunPosition.Length >= 3)
                 outfile.WriteLine($"    public Vector3 SunPosition = new Vector3({scene.SunPosition[0].ToString(System.Globalization.CultureInfo.InvariantCulture)}f, {scene.SunPosition[1].ToString(System.Globalization.CultureInfo.InvariantCulture)}f, {scene.SunPosition[2].ToString(System.Globalization.CultureInfo.InvariantCulture)}f);");
+            else
+                outfile.WriteLine("    public Vector3 SunPosition = new Vector3(0f, 3f, 0f);");
 
+            // SunRotation (50, -30, 0) default
             if (scene.SunRotation != null && scene.SunRotation.Length >= 3)
                 outfile.WriteLine($"    public Vector3 SunRotation = new Vector3({scene.SunRotation[0].ToString(System.Globalization.CultureInfo.InvariantCulture)}f, {scene.SunRotation[1].ToString(System.Globalization.CultureInfo.InvariantCulture)}f, {scene.SunRotation[2].ToString(System.Globalization.CultureInfo.InvariantCulture)}f);");
+            else
+                outfile.WriteLine("    public Vector3 SunRotation = new Vector3(50f, -30f, 0f);");
 
+            // SunColor (255, 255, 255) default
             if (scene.SunColor != null && scene.SunColor.Length >= 3)
                 outfile.WriteLine($"    public Color SunColor = new Color32({scene.SunColor[0]}, {scene.SunColor[1]}, {scene.SunColor[2]}, 255);");
+            else
+                outfile.WriteLine("    public Color SunColor = new Color32(255, 255, 255, 255);");
 
+            // SunAmbientColor (128, 128, 128) default
             if (scene.SunAmbientColor != null && scene.SunAmbientColor.Length >= 3)
                 outfile.WriteLine($"    public Color SunAmbientColor = new Color32({scene.SunAmbientColor[0]}, {scene.SunAmbientColor[1]}, {scene.SunAmbientColor[2]}, 255);");
+            else
+                outfile.WriteLine("    public Color SunAmbientColor = new Color32(128, 128, 128, 255);");
 
+            // BackgroundColor (0, 0, 0) default
             if (scene.BackgroundColor != null && scene.BackgroundColor.Length >= 3)
                 outfile.WriteLine($"    public Color BackgroundColor = new Color32({scene.BackgroundColor[0]}, {scene.BackgroundColor[1]}, {scene.BackgroundColor[2]}, 255);");
+            else
+                outfile.WriteLine("    public Color BackgroundColor = new Color32(0, 0, 0, 255);");
 
+            // Gravity (0, -9.81, 0) default
             if (scene.Gravity != null && scene.Gravity.Length >= 3)
                 outfile.WriteLine($"    public Vector3 Gravity = new Vector3({scene.Gravity[0].ToString(System.Globalization.CultureInfo.InvariantCulture)}f, {scene.Gravity[1].ToString(System.Globalization.CultureInfo.InvariantCulture)}f, {scene.Gravity[2].ToString(System.Globalization.CultureInfo.InvariantCulture)}f);");
+            else
+                outfile.WriteLine("    public Vector3 Gravity = new Vector3(0f, -9.81f, 0f);");
 
+            // SoundTrack "" default
             if (!string.IsNullOrEmpty(scene.SoundTrack))
                 outfile.WriteLine($"    public string SoundTrack = \"{scene.SoundTrack}\";");
+            else
+                outfile.WriteLine("    public string SoundTrack = \"\";");
 
-            outfile.WriteLine($"    public float FPS = {scene.FPS.ToString(System.Globalization.CultureInfo.InvariantCulture)}f;");
-            outfile.WriteLine($"    public float TimeValue = {scene.Time.ToString(System.Globalization.CultureInfo.InvariantCulture)}f;");
-            outfile.WriteLine($"    public float DeltaTime = {scene.DeltaTime.ToString(System.Globalization.CultureInfo.InvariantCulture)}f;");
+            // FPS 60 default
+            outfile.WriteLine($"    public float FPS = {(scene.FPS != 0 ? scene.FPS.ToString(System.Globalization.CultureInfo.InvariantCulture) : "60")}f;");
 
-            // Nuevas variables para mouse
+            // TimeValue 0 default
+            outfile.WriteLine($"    public float TimeValue = {(scene.Time != 0 ? scene.Time.ToString(System.Globalization.CultureInfo.InvariantCulture) : "0")}f;");
+
+            // DeltaTime 0 default
+            outfile.WriteLine($"    public float DeltaTime = {(scene.DeltaTime != 0 ? scene.DeltaTime.ToString(System.Globalization.CultureInfo.InvariantCulture) : "0")}f;");
+
             outfile.WriteLine("    public Vector3 Mouse = Vector3.zero;");
             outfile.WriteLine("    public Vector3 MouseWorld = Vector3.zero;");
             outfile.WriteLine("");
 
             outfile.WriteLine("    void Start()");
             outfile.WriteLine("    {");
-            outfile.WriteLine("        // Singleton pattern");
             outfile.WriteLine("        if (Instance == null)");
             outfile.WriteLine("        {");
             outfile.WriteLine("            Instance = this;");
@@ -325,23 +358,68 @@ public static class Scripts
             outfile.WriteLine("            Destroy(gameObject);");
             outfile.WriteLine("        }");
             outfile.WriteLine("        ");
-            outfile.WriteLine("        Debug.Log($\"GameManager iniciado: {GameName}\");");
-            outfile.WriteLine("        mainCamera = Camera.main;");
+            outfile.WriteLine("        mainCamera = GetComponentInChildren<Camera>();");
+            outfile.WriteLine("        sunLight = GetComponentInChildren<Light>();");
+            outfile.WriteLine("        ");
+            outfile.WriteLine("        ApplyCameraSettings();");
+            outfile.WriteLine("        ApplySunSettings();");
+            outfile.WriteLine("        ApplyGlobalSettings();");
             outfile.WriteLine("    }");
+            outfile.WriteLine("");
 
             outfile.WriteLine("    void FixedUpdate()");
             outfile.WriteLine("    {");
             outfile.WriteLine("        UpdateMousePosition();");
+            outfile.WriteLine("        ApplyCameraSettings();");
+            outfile.WriteLine("        ApplySunSettings();");
             outfile.WriteLine("    }");
             outfile.WriteLine("");
 
             outfile.WriteLine("    private void UpdateMousePosition()");
             outfile.WriteLine("    {");
-            outfile.WriteLine("        Mouse = Input.mousePosition;");
-            outfile.WriteLine("        Ray ray = mainCamera.ScreenPointToRay(Input.mousePosition);");
-            outfile.WriteLine("        if (new Plane(Vector3.up, Vector3.zero).Raycast(ray, out float enter))");
-            outfile.WriteLine("            MouseWorld = ray.GetPoint(enter);");
+            outfile.WriteLine("        if (mainCamera != null)");
+            outfile.WriteLine("        {");
+            outfile.WriteLine("            Mouse = Input.mousePosition;");
+            outfile.WriteLine("            Ray ray = mainCamera.ScreenPointToRay(Input.mousePosition);");
+            outfile.WriteLine("            if (new Plane(Vector3.up, Vector3.zero).Raycast(ray, out float enter))");
+            outfile.WriteLine("                MouseWorld = ray.GetPoint(enter);");
+            outfile.WriteLine("        }");
             outfile.WriteLine("    }");
+            outfile.WriteLine("");
+
+            outfile.WriteLine("    private void ApplyCameraSettings()");
+            outfile.WriteLine("    {");
+            outfile.WriteLine("        if (mainCamera != null)");
+            outfile.WriteLine("        {");
+            outfile.WriteLine("            mainCamera.transform.position = CameraPosition;");
+            outfile.WriteLine("            mainCamera.transform.eulerAngles = CameraRotation;");
+            outfile.WriteLine("            mainCamera.backgroundColor = BackgroundColor;");
+            outfile.WriteLine("        }");
+            outfile.WriteLine("    }");
+            outfile.WriteLine("");
+
+            outfile.WriteLine("    private void ApplySunSettings()");
+            outfile.WriteLine("    {");
+            outfile.WriteLine("        if (sunLight != null)");
+            outfile.WriteLine("        {");
+            outfile.WriteLine("            sunLight.transform.position = SunPosition;");
+            outfile.WriteLine("            sunLight.transform.eulerAngles = SunRotation;");
+            outfile.WriteLine("            sunLight.color = SunColor;");
+            outfile.WriteLine("            RenderSettings.ambientLight = SunAmbientColor;");
+            outfile.WriteLine("        }");
+            outfile.WriteLine("    }");
+            outfile.WriteLine("");
+
+            outfile.WriteLine("    private void ApplyGlobalSettings()");
+            outfile.WriteLine("    {");
+            outfile.WriteLine("        Physics.gravity = Gravity;");
+            outfile.WriteLine("        Application.targetFrameRate = (int)FPS;");
+            outfile.WriteLine("        if (ScreenResolution != Vector2.zero)");
+            outfile.WriteLine("        {");
+            outfile.WriteLine("            Screen.SetResolution((int)ScreenResolution.x, (int)ScreenResolution.y, true);");
+            outfile.WriteLine("        }");
+            outfile.WriteLine("    }");
+            outfile.WriteLine("");
 
             outfile.WriteLine("}");
         }

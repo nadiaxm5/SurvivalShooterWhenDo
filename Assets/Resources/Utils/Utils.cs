@@ -56,7 +56,7 @@ public static class Utils
         GameManager gameManager = gameManagerObj.GetComponent<GameManager>();
         if (gameManager == null)
         {
-            Debug.LogError("GameManager component not found");
+            Debug.Log("GameManager component not found");
             return float.NaN;
         }
 
