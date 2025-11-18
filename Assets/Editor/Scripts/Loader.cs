@@ -78,6 +78,8 @@ public static class Loader
         {
             Object prefab = AssetDatabase.LoadAssetAtPath("Assets/Resources/Prefabs/" + actor.PrefabName + ".prefab", typeof(GameObject));
             GameObject obj = (GameObject)PrefabUtility.InstantiatePrefab((GameObject)prefab);
+            Rigidbody rb = obj.GetComponent<Rigidbody>();
+
             obj.name = actor.ActorName;
             if (actor.Tag != null) obj.tag = actor.Tag;
             if (actor.Position != null) obj.transform.position = new Vector3(actor.Position[0], actor.Position[1], actor.Position[2]);

@@ -34,6 +34,13 @@ public class ActorJson
     public float[] Position;
     public float[] Rotation;
     public float[] Scale;
+    public float Angle;
+    public float[] Velocity;
+    public float[] AngularVelocity;
+    public float Density;
+    public float Friction;
+    public float Restitution;
+    public float Damping;
     public List<string> Properties;
     public List<SentenceJson> Script = new List<SentenceJson>();
 }
