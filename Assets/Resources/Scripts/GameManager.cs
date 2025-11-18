@@ -108,6 +108,7 @@ public class GameManager : MonoBehaviour
             sunLight.color = SunColor;
             RenderSettings.ambientLight = SunAmbientColor;
         }
+        RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;
     }
 
     private void ApplyGlobalSettings()

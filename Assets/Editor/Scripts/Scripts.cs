@@ -439,6 +439,7 @@ public static class Scripts
             outfile.WriteLine("            sunLight.color = SunColor;");
             outfile.WriteLine("            RenderSettings.ambientLight = SunAmbientColor;");
             outfile.WriteLine("        }");
+            outfile.WriteLine("        RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Flat;");
             outfile.WriteLine("    }");
             outfile.WriteLine("");
 
