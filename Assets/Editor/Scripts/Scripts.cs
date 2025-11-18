@@ -338,7 +338,6 @@ public static class Scripts
             outfile.WriteLine("        }");
             outfile.WriteLine("    }");
 
-            outfile.WriteLine($"    private float initialFPS = {(scene.FPS != 0 ? scene.FPS.ToString(System.Globalization.CultureInfo.InvariantCulture) : "60")}f;");
             outfile.WriteLine("    public float FPS { get; private set; }");
 
             outfile.WriteLine("    public float TimeValue { get; private set; }");
@@ -348,6 +347,24 @@ public static class Scripts
             outfile.WriteLine("    public Vector3 MouseWorld = Vector3.zero;");
             outfile.WriteLine("");
 
+            // Custom variables
+            if (scene.CustomVariables != null && scene.CustomVariables.Count > 0)
+            {
+                outfile.WriteLine("    // Custom Global Variables");
+
+                foreach (var customVar in scene.CustomVariables)
+                {
+                    if (!string.IsNullOrEmpty(customVar.name) && !string.IsNullOrEmpty(customVar.type))
+                    {
+                        string fieldDeclaration = GenerateCustomVariableDeclaration(customVar);
+                        if (!string.IsNullOrEmpty(fieldDeclaration))
+                        {
+                            outfile.WriteLine($"    {fieldDeclaration}");
+                        }
+                    }
+                }
+            }
+
             outfile.WriteLine("    void Start()");
             outfile.WriteLine("    {");
             outfile.WriteLine("        if (Instance == null)");
@@ -356,9 +373,7 @@ public static class Scripts
             outfile.WriteLine("            DontDestroyOnLoad(gameObject);");
             outfile.WriteLine("        }");
             outfile.WriteLine("        else");
-            outfile.WriteLine("        {");
             outfile.WriteLine("            Destroy(gameObject);");
-            outfile.WriteLine("        }");
             outfile.WriteLine("        ");
             outfile.WriteLine("        mainCamera = GetComponentInChildren<Camera>();");
             outfile.WriteLine("        sunLight = GetComponentInChildren<Light>();");
@@ -430,15 +445,49 @@ public static class Scripts
             outfile.WriteLine("    private void ApplyGlobalSettings()");
             outfile.WriteLine("    {");
             outfile.WriteLine("        Physics.gravity = Gravity;");
-            outfile.WriteLine("        Application.targetFrameRate = (int)initialFPS;");
             outfile.WriteLine("        if (ScreenResolution != Vector2.zero)");
-            outfile.WriteLine("        {");
             outfile.WriteLine("            Screen.SetResolution((int)ScreenResolution.x, (int)ScreenResolution.y, true);");
-            outfile.WriteLine("        }");
             outfile.WriteLine("    }");
             outfile.WriteLine("");
 
             outfile.WriteLine("}");
         }
+    }
+
+    private static string GenerateCustomVariableDeclaration(CustomVariable customVar)
+    {
+        string name = customVar.name;
+        string type = customVar.type.ToLower();
+
+        switch (type)
+        {
+            case "int":
+                return $"public int {name} = {customVar.intValue};";
+            case "float":
+                return $"public float {name} = {customVar.floatValue.ToString(System.Globalization.CultureInfo.InvariantCulture)}f;";
+            case "string":
+                return $"public string {name} = \"{customVar.stringValue}\";";
+            case "bool":
+                return $"public bool {name} = {customVar.boolValue.ToString().ToLower()};";
+            case "vector2":
+                if (customVar.arrayValue != null && customVar.arrayValue.Length >= 2)
+                {
+                    string x = customVar.arrayValue[0].ToString(System.Globalization.CultureInfo.InvariantCulture);
+                    string y = customVar.arrayValue[1].ToString(System.Globalization.CultureInfo.InvariantCulture);
+                    return $"public Vector2 {name} = new Vector2({x}f, {y}f);";
+                }
+                break;
+
+            case "vector3":
+                if (customVar.arrayValue != null && customVar.arrayValue.Length >= 3)
+                {
+                    string x = customVar.arrayValue[0].ToString(System.Globalization.CultureInfo.InvariantCulture);
+                    string y = customVar.arrayValue[1].ToString(System.Globalization.CultureInfo.InvariantCulture);
+                    string z = customVar.arrayValue[2].ToString(System.Globalization.CultureInfo.InvariantCulture);
+                    return $"public Vector3 {name} = new Vector3({x}f, {y}f, {z}f);";
+                }
+                break;
+        }
+        return null;
     }
 }

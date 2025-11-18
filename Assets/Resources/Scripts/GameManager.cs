@@ -17,7 +17,6 @@ public class GameManager : MonoBehaviour
     public Color SunAmbientColor = new Color32(170, 180, 200, 255);
     public Color BackgroundColor = new Color32(0, 0, 0, 255);
     public Vector3 Gravity = new Vector3(0f, -9.81f, 0f);
-
     public string SoundTrack
     {
         get
@@ -27,15 +26,21 @@ public class GameManager : MonoBehaviour
             return "";
         }
     }
-
-    private float initialFPS = 60f;
     public float FPS { get; private set; }
     public float TimeValue { get; private set; }
     public float DeltaTime { get; private set; }
     public Vector3 Mouse = Vector3.zero;
     public Vector3 MouseWorld = Vector3.zero;
 
-    private void Start()
+    // Custom Global Variables
+    public int WaveNumber = 1;
+    public int TotalEnemies = 10;
+    public string GameDifficulty = "Hard";
+    public int PlayerLives = 3;
+    public bool BonusActive = true;
+    public Vector3 RespawnPosition = new Vector3(5f, 0f, 5f);
+    public float GameSpeed = 1.5f;
+    void Start()
     {
         if (Instance == null)
         {
@@ -43,25 +48,23 @@ public class GameManager : MonoBehaviour
             DontDestroyOnLoad(gameObject);
         }
         else
-        {
             Destroy(gameObject);
-        }
-
+        
         mainCamera = GetComponentInChildren<Camera>();
         sunLight = GetComponentInChildren<Light>();
         audioSource = GetComponent<AudioSource>();
-
+        
         ApplyCameraSettings();
         ApplySunSettings();
         ApplyGlobalSettings();
     }
 
-    private void Update()
+    void Update()
     {
         UpdateRuntimeVariables();
     }
 
-    private void FixedUpdate()
+    void FixedUpdate()
     {
         UpdateMousePosition();
         ApplyCameraSettings();
@@ -110,10 +113,8 @@ public class GameManager : MonoBehaviour
     private void ApplyGlobalSettings()
     {
         Physics.gravity = Gravity;
-        Application.targetFrameRate = (int)initialFPS;
         if (ScreenResolution != Vector2.zero)
-        {
             Screen.SetResolution((int)ScreenResolution.x, (int)ScreenResolution.y, true);
-        }
     }
+
 }

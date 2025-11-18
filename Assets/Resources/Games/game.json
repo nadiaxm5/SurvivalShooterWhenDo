@@ -6,6 +6,15 @@
     "SunRotation": [22.704, 65.875, -175.012],
     "SunColor": [195, 184, 255],
     "SunAmbientColor": [170, 180, 200],
+    "CustomVariables": [
+        {"name": "WaveNumber", "type": "int", "intValue": 1},
+        {"name": "TotalEnemies", "type": "int", "intValue": 10},
+        {"name": "GameDifficulty", "type": "string", "stringValue": "Hard"},
+        {"name": "PlayerLives", "type": "int", "intValue": 3},
+        {"name": "BonusActive", "type": "bool", "boolValue": true},
+        {"name": "RespawnPosition", "type": "Vector3", "arrayValue": [5, 0, 5]},
+        {"name": "GameSpeed", "type": "float", "floatValue": 1.5}
+    ],
     "Cast": [
         {
             "ActorName": "LightingReflection",
