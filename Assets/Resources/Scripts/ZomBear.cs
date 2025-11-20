@@ -8,6 +8,7 @@ public class ZomBear : MonoBehaviour {
     public float damage=0.15f;
     public float moving=0f;
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
+    private Dictionary<string, float> timers = new Dictionary<string, float>();
     void FixedUpdate(){
         {
             Action.Edit("this.moving","1",scopeList);
@@ -36,7 +37,7 @@ public class ZomBear : MonoBehaviour {
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
-        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Edit(this.moving,1);NavigateTo(this.speed,Player.x,Player.y,Player.z);Compare(Player.health<0);Edit(this.moving,0);Edit(this.speed,0);Edit(this.health,this.health-Bullet.damage);PlaySound(ZomBearHurt);PlayParticles(HitParticles);Compare(this.health<=0);Edit(Player.score,Player.score+10);Spawn(ZomBearDead, this);Delete(this);Compare(this.moving==0);Animate(Idle);Compare(this.moving==1);Animate(Move)");
+        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Edit(this.moving,1);NavigateTo(this.speed,Player.x,Player.y,Player.z);Compare(Player.health<0);Edit(this.moving,0);Edit(this.speed,0);Collision(Bullet);Edit(this.health,this.health-Bullet.damage);PlaySound(ZomBearHurt);PlayParticles(HitParticles);Compare(this.health<=0);Edit(Player.score,Player.score+10);Spawn(ZomBearDead, this);Delete(this);Compare(this.moving==0);Animate(Idle);Compare(this.moving==1);Animate(Move)");
         if (Active) gameObject.SetActive(true);
         else gameObject.SetActive(false);
     }

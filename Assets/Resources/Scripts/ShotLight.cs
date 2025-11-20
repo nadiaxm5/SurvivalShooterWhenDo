@@ -3,6 +3,7 @@ using System.Collections.Generic;
 
 public class ShotLight : MonoBehaviour {
     public bool Active = false;
+    private Dictionary<string, float> timers = new Dictionary<string, float>();
     void FixedUpdate(){
         {
             Action.Edit("this.x","Player.x",scopeList);

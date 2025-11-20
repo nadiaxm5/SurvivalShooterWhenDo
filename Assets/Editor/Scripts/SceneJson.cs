@@ -15,9 +15,6 @@ public class SceneJson
     public byte[] BackgroundColor;
     public float[] Gravity;
     public string SoundTrack;
-    public float FPS;
-    public float Time;
-    public float DeltaTime;
     public float[] Mouse;
     public float[] MouseWorld;
     public List<ActorJson> Cast;
@@ -34,7 +31,7 @@ public class ActorJson
     public float[] Position;
     public float[] Rotation;
     public float[] Scale;
-    public float Angle;
+    public float[] Size;
     public float[] Velocity;
     public float[] AngularVelocity;
     public float Density;

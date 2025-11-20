@@ -6,6 +6,7 @@ public class ZomBearSpawner : MonoBehaviour {
     public float spawnTime=150.0f;
     public float currentTime=0.0f;
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
+    private Dictionary<string, float> timers = new Dictionary<string, float>();
     void FixedUpdate(){
         {
             Action.Edit("this.currentTime","this.currentTime+1",scopeList);

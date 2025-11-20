@@ -36,16 +36,17 @@ public static class Scripts
                 outfile.WriteLine("    public float " + p + "f;");
             }
 
-            // Acumuladores de estructuras
+            // Structure Accumulators
             string joinProperties = string.Join(";", properties);
             string joinSpawns = string.Join(",", spawns);
             string joinScope = "";
 
-            // Diccionarios
+            // Dictionaries
             if (joinProperties.Length > 0)
                 outfile.WriteLine("    public Dictionary<string, float> propertyList = new Dictionary<string, float>();");
+            outfile.WriteLine("    private Dictionary<string, float> timers = new Dictionary<string, float>();");
 
-            // Separar sentencias en Update y FixedUpdate
+            // Split Update and FixedUpdate
             List<SentenceJson> updateSentences = new List<SentenceJson>();
             List<SentenceJson> fixedSentences = new List<SentenceJson>();
 
@@ -66,15 +67,10 @@ public static class Scripts
                         outfile.Write("        if(");
                         foreach (string c in s.When)
                         {
-                            string newC = c;
                             if (c.Contains("Collision")) hasCollision = true;
                             else if (c.Contains("Touch")) mouseEvents.Add(StringToElement(c));
-                            else
-                            {
-                                scope.Add(c);
-                                newC = c;
-                            }
-                            outfile.Write("Condition." + StringToCommand(newC));
+                            scope.Add(c);
+                            outfile.Write("Condition." + StringToCommand(c));
                             if (s.When.Last() != c) outfile.Write(" && ");
                         }
                         outfile.WriteLine("){");
@@ -86,11 +82,9 @@ public static class Scripts
 
                     foreach (string a in s.Do)
                     {
-                        string newA = a;
-                        if (a.Contains("Spawn")) spawns.Add(StringToElement(newA));
+                        if (a.Contains("Spawn")) spawns.Add(StringToElement(a));
                         scope.Add(a);
-
-                        outfile.WriteLine("            Action." + StringToCommand(newA) + ";");
+                        outfile.WriteLine("            Action." + StringToCommand(a) + ";");
                     }
                     outfile.WriteLine("        }");
                 }
@@ -108,15 +102,10 @@ public static class Scripts
                         outfile.Write("        if(");
                         foreach (string c in s.When)
                         {
-                            string newC = c;
                             if (c.Contains("Collision")) hasCollision = true;
                             else if (c.Contains("Touch")) mouseEvents.Add(StringToElement(c));
-                            else
-                            {
-                                scope.Add(c);
-                                newC = c;
-                            }
-                            outfile.Write("Condition." + StringToCommand(newC));
+                            scope.Add(c);
+                            outfile.Write("Condition." + StringToCommand(c));
                             if (s.When.Last() != c) outfile.Write(" && ");
                         }
                         outfile.WriteLine("){");
@@ -128,18 +117,16 @@ public static class Scripts
 
                     foreach (string a in s.Do)
                     {
-                        string newA = a;
-                        if (a.Contains("Spawn")) spawns.Add(StringToElement(newA));
+                        if (a.Contains("Spawn")) spawns.Add(StringToElement(a));
                         scope.Add(a);
-
-                        outfile.WriteLine("            Action." + StringToCommand(newA) + ";");
+                        outfile.WriteLine("            Action." + StringToCommand(a) + ";");
                     }
                     outfile.WriteLine("        }");
                 }
                 outfile.WriteLine("    }");
             }
 
-            // Awake (acumulador)
+            // Awake
             List<string> awakeLines = new List<string>();
             if (joinProperties.Length != 0)
                 awakeLines.Add("        propertyList = Utils.CreateProperties(\"" + joinProperties + "\");");
@@ -179,7 +166,7 @@ public static class Scripts
                 outfile.WriteLine("    }");
             }
 
-            // Escribir Awake
+            // Write Awake
             if (awakeLines.Any())
             {
                 outfile.WriteLine("    void Awake() {");
@@ -200,14 +187,14 @@ public static class Scripts
                 }
             }
 
-            // Cierre clase
             outfile.WriteLine("}");
             outfile.Close();
         }
     }
 
     private static string StringToCommand(string element)
-    {// traslate a game.json comand into a valid unity command
+    {
+        // Traslate a game.json comand into a valid unity command
         int init = element.IndexOf("(");
         int end = element.LastIndexOf(")");
         string name = element.Substring(0, init);
@@ -224,7 +211,7 @@ public static class Scripts
         }
         if (name == "Compare" || name == "Edit" || name == "Check") command += ",scopeList)";
         else if (name == "Move" || name == "MoveTo" || name == "NavigateTo" || name == "RotateTo" || name == "Rotate" || name == "Push" || name == "PushTo" || name == "Torque") command += ",gameObject,scopeList)";
-        else if (name == "Collision" || name == "Animate" || name == "PlaySound" || name == "StopSound" || name == "PlayParticles" || name == "StopParticles") command += ",gameObject)";
+        else if (name == "Collision" || name == "Animate" || name == "PlaySound" || name == "StopSound" || name == "PlayParticles" || name == "StopParticles" || name == "Timer") command += ",gameObject)";
         else if (name == "Keyboard" || name == "Touch") command += ")";
         else if (name == "Delete") command = "Delete(gameObject)";
         else if (name == "QuitGame" || name == "LoadScene") command = name + "()";
@@ -340,7 +327,7 @@ public static class Scripts
 
             outfile.WriteLine("    public float FPS { get; private set; }");
 
-            outfile.WriteLine("    public float TimeValue { get; private set; }");
+            outfile.WriteLine("    public float Time { get; private set; }");
             outfile.WriteLine("    public float DeltaTime { get; private set; }");
 
             outfile.WriteLine("    public Vector3 Mouse = Vector3.zero;");
@@ -401,9 +388,9 @@ public static class Scripts
 
             outfile.WriteLine("    private void UpdateRuntimeVariables()");
             outfile.WriteLine("    {");
-            outfile.WriteLine("        TimeValue = Time.time;");
-            outfile.WriteLine("        DeltaTime = Time.deltaTime;");
-            outfile.WriteLine("        FPS = 1.0f / Time.deltaTime;");
+            outfile.WriteLine("        Time = UnityEngine.Time.time;");
+            outfile.WriteLine("        DeltaTime = UnityEngine.Time.deltaTime;");
+            outfile.WriteLine("        FPS = 1.0f / UnityEngine.Time.deltaTime;");
             outfile.WriteLine("    }");
             outfile.WriteLine("");
 

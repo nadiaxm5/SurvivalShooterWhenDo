@@ -5,6 +5,7 @@ public class ZomBunnyDead : MonoBehaviour {
     public bool Active = false;
     public float counter=30f;
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
+    private Dictionary<string, float> timers = new Dictionary<string, float>();
     void FixedUpdate(){
         {
             Action.Animate("Death",gameObject);

@@ -60,4 +60,32 @@ public static class Condition
             default: return false;
         }
     }
+
+    public static bool Timer(string secondsString, GameObject obj)
+    {
+        float seconds = float.Parse(secondsString, System.Globalization.CultureInfo.InvariantCulture);
+
+        var script = obj.GetComponent<MonoBehaviour>();
+        var field = script.GetType().GetField("timers", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        if (field == null)
+            return false;
+
+        var timers = field.GetValue(script) as Dictionary<string, float>;
+        if (timers == null)
+            return false;
+
+        string key = "timer_" + secondsString;
+
+        float lastTime = 0f;
+        if (timers.ContainsKey(key))
+            lastTime = timers[key];
+
+        if (UnityEngine.Time.time - lastTime >= seconds)
+        {
+            timers[key] = UnityEngine.Time.time;
+            return true;
+        }
+
+        return false;
+    }
 }
