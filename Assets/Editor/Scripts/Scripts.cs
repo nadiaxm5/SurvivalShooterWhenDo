@@ -14,7 +14,6 @@ public static class Scripts
         foreach (ActorJson actor in actorList)
         {
             List<string> tags = new List<string>(InternalEditorUtility.tags);
-            List<string> mouseEvents = new List<string>();
             List<string> scope = new List<string>();
             List<string> spawns = new List<string>();
             List<string> properties = new List<string>();
@@ -68,7 +67,6 @@ public static class Scripts
                         foreach (string c in s.When)
                         {
                             if (c.Contains("Collision")) hasCollision = true;
-                            else if (c.Contains("Touch")) mouseEvents.Add(StringToElement(c));
                             scope.Add(c);
                             outfile.Write("Condition." + StringToCommand(c));
                             if (s.When.Last() != c) outfile.Write(" && ");
@@ -103,7 +101,6 @@ public static class Scripts
                         foreach (string c in s.When)
                         {
                             if (c.Contains("Collision")) hasCollision = true;
-                            else if (c.Contains("Touch")) mouseEvents.Add(StringToElement(c));
                             scope.Add(c);
                             outfile.Write("Condition." + StringToCommand(c));
                             if (s.When.Last() != c) outfile.Write(" && ");
@@ -173,18 +170,6 @@ public static class Scripts
                 foreach (string line in awakeLines)
                     outfile.WriteLine(line);
                 outfile.WriteLine("    }");
-            }
-
-            // Mouse Events
-            if (mouseEvents.Any())
-            {
-                foreach (string e in mouseEvents)
-                {
-                    outfile.WriteLine("    public bool Mouse" + e + " = false;");
-                    outfile.WriteLine("    void OnMouse" + e + "(){");
-                    outfile.WriteLine("        Mouse" + e + "=true;");
-                    outfile.WriteLine("    }");
-                }
             }
 
             outfile.WriteLine("}");

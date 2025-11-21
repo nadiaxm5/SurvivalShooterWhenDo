@@ -123,8 +123,4 @@ public class Player : MonoBehaviour {
         TagCollisions["ZomBunny"] = new HashSet<GameObject>();
         TagCollisions["Bullet"] = new HashSet<GameObject>();
     }
-    public bool Mousepress = false;
-    void OnMousepress(){
-        Mousepress=true;
-    }
 }
