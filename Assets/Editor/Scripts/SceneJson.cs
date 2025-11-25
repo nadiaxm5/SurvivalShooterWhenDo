@@ -36,8 +36,8 @@ public class ActorJson
     public float[] AngularVelocity;
     public float Density;
     public float Friction;
-    public float Restitution;
-    public float Damping;
+    public float Bounciness;
+    public float Drag;
     public List<string> Properties;
     public List<SentenceJson> Script = new List<SentenceJson>();
 }
