@@ -50,15 +50,40 @@ public static class Condition
         return false;
     }
 
-    public static bool Touch(string type)
+    public static bool Touch(string type, string onActor, GameObject obj)
     {
+        // If on actor is false
+        if (onActor.Contains("false"))
+        {
+            switch (type)
+            {
+                case "press": return Input.GetMouseButton(0);
+                case "down": return Input.GetMouseButtonDown(0);
+                case "up": return Input.GetMouseButtonUp(0);
+                case "tap":
+                    return Input.GetMouseButtonUp(0) && !Input.GetMouseButton(0);
+
+                case "isOver": return false;
+            }
+            return false;
+        }
+
+        // If on actor is true
+        bool isOverActor =
+            Physics.Raycast(
+                Camera.main.ScreenPointToRay(Input.mousePosition),
+                out RaycastHit hit
+            ) && hit.collider.gameObject == obj;
+
         switch (type)
         {
-            case "press": return Input.GetMouseButton(0);
-            case "down": return Input.GetMouseButtonDown(0);
-            case "up": return Input.GetMouseButtonUp(0);
-            default: return false;
+            case "isOver": return isOverActor;
+            case "press": return isOverActor && Input.GetMouseButton(0);
+            case "down": return isOverActor && Input.GetMouseButtonDown(0);
+            case "up": return isOverActor && Input.GetMouseButtonUp(0);
+            case "tap": return isOverActor && Input.GetMouseButtonUp(0) && !Input.GetMouseButton(0);
         }
+        return false;
     }
 
     public static bool Timer(string secondsString, GameObject obj)

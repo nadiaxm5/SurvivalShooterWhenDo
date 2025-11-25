@@ -80,7 +80,7 @@
                     "Do":["Edit(DamageCanvas.Active,1)", "Edit(this.lastHealth,this.health)"]
                 },
                 {
-                    "When": ["Touch(press)"],
+                    "When": ["Touch(press, false)"],
                     "Do": ["Spawn(Bullet, this, this.despX, this.despY, this.despZ)", "Spawn(Laser, this, this.despX, this.despY, this.despZ)", "Edit(ShotLight.Active,1)", "PlaySound(PlayerGunShot)", "PlayParticles(GunBarrelEnd)"]
                 },
                 {

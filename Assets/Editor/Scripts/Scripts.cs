@@ -196,8 +196,8 @@ public static class Scripts
         }
         if (name == "Compare" || name == "Edit" || name == "Check") command += ",scopeList)";
         else if (name == "Move" || name == "MoveTo" || name == "NavigateTo" || name == "RotateTo" || name == "Rotate" || name == "Push" || name == "PushTo" || name == "Torque") command += ",gameObject,scopeList)";
-        else if (name == "Collision" || name == "Animate" || name == "PlaySound" || name == "StopSound" || name == "PlayParticles" || name == "StopParticles" || name == "Timer") command += ",gameObject)";
-        else if (name == "Keyboard" || name == "Touch") command += ")";
+        else if (name == "Collision" || name == "Touch" || name == "Animate" || name == "PlaySound" || name == "StopSound" || name == "PlayParticles" || name == "StopParticles" || name == "Timer") command += ",gameObject)";
+        else if (name == "Keyboard") command += ")";
         else if (name == "Delete") command = "Delete(gameObject)";
         else if (name == "QuitGame" || name == "LoadScene") command = name + "()";
         else if (name == "Spawn")
