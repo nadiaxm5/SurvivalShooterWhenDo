@@ -56,6 +56,7 @@ public static class Scripts
                 else fixedSentences.Add(s);
             }
 
+            //FixedUpdate
             if (fixedSentences.Any())
             {
                 outfile.WriteLine("    void FixedUpdate(){");
@@ -64,14 +65,15 @@ public static class Scripts
                     if (s.When.Any())
                     {
                         outfile.Write("        if(");
-                        foreach (string c in s.When)
+                        string conditionExpression = ProcessCondition(s.When[0]);
+                        outfile.Write(conditionExpression);
+                        outfile.WriteLine("){");
+
+                        foreach (string c in ExtractIndividualConditions(s.When[0]))
                         {
                             if (c.Contains("Collision")) hasCollision = true;
                             scope.Add(c);
-                            outfile.Write("Condition." + StringToCommand(c));
-                            if (s.When.Last() != c) outfile.Write(" && ");
                         }
-                        outfile.WriteLine("){");
                     }
                     else
                     {
@@ -98,14 +100,15 @@ public static class Scripts
                     if (s.When.Any())
                     {
                         outfile.Write("        if(");
-                        foreach (string c in s.When)
+                        string conditionExpression = ProcessCondition(s.When[0]);
+                        outfile.Write(conditionExpression);
+                        outfile.WriteLine("){");
+
+                        foreach (string c in ExtractIndividualConditions(s.When[0]))
                         {
                             if (c.Contains("Collision")) hasCollision = true;
                             scope.Add(c);
-                            outfile.Write("Condition." + StringToCommand(c));
-                            if (s.When.Last() != c) outfile.Write(" && ");
                         }
-                        outfile.WriteLine("){");
                     }
                     else
                     {
@@ -226,6 +229,40 @@ public static class Scripts
         int end = element.LastIndexOf(")");
         string tag = element.Substring(init + 1, end - init - 1);
         return (tag);
+    }
+
+    private static string ProcessCondition(string condition)
+    {
+        string result = condition
+            .Replace(" AND ", " && ")
+            .Replace(" OR ", " || ")
+            .Replace("NOT ", "!");
+
+        var individualConditions = ExtractIndividualConditions(condition);
+        foreach (string individualCondition in individualConditions)
+        {
+            string replacement = $"Condition.{StringToCommand(individualCondition)}";
+            result = result.Replace(individualCondition, replacement);
+        }
+
+        return result;
+    }
+
+    private static List<string> ExtractIndividualConditions(string conditionExpression)
+    {
+        List<string> conditions = new List<string>();
+
+        var matches = Regex.Matches(
+            conditionExpression,
+            @"[a-zA-Z_][a-zA-Z0-9_]*\([^)]+\)"
+        );
+
+        foreach (Match match in matches)
+        {
+            conditions.Add(match.Value);
+        }
+
+        return conditions;
     }
 
     public static void CreateGameManager(SceneJson scene)

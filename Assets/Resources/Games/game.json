@@ -51,10 +51,9 @@
                     "When": ["Keyboard(DownArrow,press)"],
                     "Do": ["Move(this.speed, 0, 180, 0)", "Edit(this.moving,1)"]
                 },
-                { "When": ["Keyboard(RightArrow,up)"], "Do": ["Edit(this.moving,0)"] },
-                { "When": ["Keyboard(LeftArrow,up)"], "Do": ["Edit(this.moving,0)"] },
-                { "When": ["Keyboard(UpArrow,up)"], "Do": ["Edit(this.moving,0)"] },
-                { "When": ["Keyboard(DownArrow,up)"], "Do": ["Edit(this.moving,0)"] },
+                {   "When": ["Keyboard(RightArrow,up) OR Keyboard(LeftArrow,up) OR Keyboard(UpArrow,up) OR Keyboard(DownArrow,up)"], 
+                    "Do": ["Edit(this.moving,0)"] 
+                },
                 {
                     "When": ["Collision(Hellephant)"],
                     "Do": ["Edit(this.health,this.health-Hellephant.damage)", "PlaySound(PlayerHurt)"]
