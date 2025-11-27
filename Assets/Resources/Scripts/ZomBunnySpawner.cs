@@ -18,7 +18,7 @@ public class ZomBunnySpawner : MonoBehaviour {
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
-        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Edit(this.currentTime,this.currentTime+1);Compare(this.currentTime==this.spawnTime);Edit(this.currentTime,0);Spawn(ZomBunny, this)");
+        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Edit(this.currentTime,this.currentTime+1);Compare(this.currentTime==this.spawnTime);Edit(this.currentTime,0);Spawn(ZomBunny,this)");
         if (Active) gameObject.SetActive(true);
         else gameObject.SetActive(false);
     }

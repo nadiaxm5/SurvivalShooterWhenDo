@@ -18,7 +18,7 @@ public class HellephantSpawner : MonoBehaviour {
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
-        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Edit(this.currentTime,this.currentTime+1);Compare(this.currentTime==this.spawnTime);Edit(this.currentTime,0);Spawn(Hellephant, this)");
+        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Edit(this.currentTime,this.currentTime+1);Compare(this.currentTime==this.spawnTime);Edit(this.currentTime,0);Spawn(Hellephant,this)");
         if (Active) gameObject.SetActive(true);
         else gameObject.SetActive(false);
     }

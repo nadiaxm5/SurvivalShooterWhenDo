@@ -37,7 +37,7 @@ public class Hellephant : MonoBehaviour {
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
-        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Edit(this.moving,1);NavigateTo(this.speed,Player.x,Player.y,Player.z);Compare(Player.health<0);Edit(this.moving,0);Edit(this.speed,0);Collision(Bullet);Edit(this.health,this.health-Bullet.damage);PlaySound(HellephantHurt);PlayParticles(HitParticles);Compare(this.health<=0);Edit(Player.score,Player.score+50);Spawn(HellephantDead, this);Delete(this);Compare(this.moving==0);Animate(Idle);Compare(this.moving==1);Animate(Move)");
+        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Edit(this.moving,1);NavigateTo(this.speed,Player.x,Player.y,Player.z);Compare(Player.health<0);Edit(this.moving,0);Edit(this.speed,0);Collision(Bullet);Edit(this.health,this.health-Bullet.damage);PlaySound(HellephantHurt);PlayParticles(HitParticles);Compare(this.health<=0);Edit(Player.score,Player.score+50);Spawn(HellephantDead,this);Delete(this);Compare(this.moving==0);Animate(Idle);Compare(this.moving==1);Animate(Move)");
         if (Active) gameObject.SetActive(true);
         else gameObject.SetActive(false);
     }

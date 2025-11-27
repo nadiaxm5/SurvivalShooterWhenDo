@@ -17,7 +17,7 @@ public class Player : MonoBehaviour {
     private Dictionary<string, float> timers = new Dictionary<string, float>();
     void FixedUpdate(){
         {
-            Action.RotateTo("this.rotSpeed"," #MouseWorld.x"," #MouseWorld.y"," #MouseWorld.z"," this.x"," this.y"," this.z",gameObject,scopeList);
+            Action.RotateTo("this.rotSpeed","#MouseWorld.x","#MouseWorld.y","#MouseWorld.z","this.x","this.y","this.z",gameObject,scopeList);
             Action.Edit("#CameraPosition.x","this.x",scopeList);
             Action.Edit("#CameraPosition.z","this.z-this.desp",scopeList);
         }
@@ -76,7 +76,7 @@ public class Player : MonoBehaviour {
         if(Condition.Keyboard("RightArrow","up") || Condition.Keyboard("LeftArrow","up") || Condition.Keyboard("UpArrow","up") || Condition.Keyboard("DownArrow","up")){
             Action.Edit("this.moving","0",scopeList);
         }
-        if(Condition.Touch("press"," false",gameObject)){
+        if(Condition.Touch("press","false",gameObject)){
             Action.Spawn("Bullet", gameObject, "this.despX", "this.despY", "this.despZ", "0", "0", "0", scopeList);
             Action.Spawn("Laser", gameObject, "this.despX", "this.despY", "this.despZ", "0", "0", "0", scopeList);
             Action.Edit("ShotLight.Active","1",scopeList);
@@ -86,7 +86,7 @@ public class Player : MonoBehaviour {
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
-        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"RotateTo(this.rotSpeed, #MouseWorld.x, #MouseWorld.y, #MouseWorld.z, this.x, this.y, this.z);Edit(#CameraPosition.x,this.x);Edit(#CameraPosition.z,this.z-this.desp);Collision(Hellephant);Edit(this.health,this.health-Hellephant.damage);PlaySound(PlayerHurt);Collision(ZomBear);Edit(this.health,this.health-ZomBear.damage);Collision(ZomBunny);Edit(this.health,this.health-ZomBunny.damage);Compare(this.health<0);Edit(GameOver.Active,1);PlaySound(PlayerDeath);Edit(this.moving,2);Edit(this.speed,0);Compare(this.health==this.lastHealth);Edit(DamageCanvas.Active,0);Compare(this.health<this.lastHealth);Edit(DamageCanvas.Active,1);Edit(this.lastHealth,this.health);Compare(this.moving==0);Animate(Idle);Compare(this.moving==1);Animate(Move);Compare(this.moving==2);Animate(Death);Keyboard(RightArrow,press);Move(this.speed, 0, 90, 0);Edit(this.moving,1);Keyboard(LeftArrow,press);Move(this.speed, 0, -90, 0);Keyboard(UpArrow,press);Move(this.speed, 0, 0, 0);Keyboard(DownArrow,press);Move(this.speed, 0, 180, 0);Keyboard(RightArrow,up);Keyboard(LeftArrow,up);Keyboard(UpArrow,up);Keyboard(DownArrow,up);Edit(this.moving,0);Touch(press, false);Spawn(Bullet, this, this.despX, this.despY, this.despZ);Spawn(Laser, this, this.despX, this.despY, this.despZ);Edit(ShotLight.Active,1);PlaySound(PlayerGunShot);PlayParticles(GunBarrelEnd)");
+        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"RotateTo(this.rotSpeed,#MouseWorld.x,#MouseWorld.y,#MouseWorld.z,this.x,this.y,this.z);Edit(#CameraPosition.x,this.x);Edit(#CameraPosition.z,this.z-this.desp);Collision(Hellephant);Edit(this.health,this.health-Hellephant.damage);PlaySound(PlayerHurt);Collision(ZomBear);Edit(this.health,this.health-ZomBear.damage);Collision(ZomBunny);Edit(this.health,this.health-ZomBunny.damage);Compare(this.health<0);Edit(GameOver.Active,1);PlaySound(PlayerDeath);Edit(this.moving,2);Edit(this.speed,0);Compare(this.health==this.lastHealth);Edit(DamageCanvas.Active,0);Compare(this.health<this.lastHealth);Edit(DamageCanvas.Active,1);Edit(this.lastHealth,this.health);Compare(this.moving==0);Animate(Idle);Compare(this.moving==1);Animate(Move);Compare(this.moving==2);Animate(Death);Keyboard(RightArrow,press);Move(this.speed, 0, 90, 0);Edit(this.moving,1);Keyboard(LeftArrow,press);Move(this.speed, 0, -90, 0);Keyboard(UpArrow,press);Move(this.speed, 0, 0, 0);Keyboard(DownArrow,press);Move(this.speed, 0, 180, 0);Keyboard(RightArrow,up);Keyboard(LeftArrow,up);Keyboard(UpArrow,up);Keyboard(DownArrow,up);Edit(this.moving,0);Touch(press,false);Spawn(Bullet,this,this.despX,this.despY,this.despZ);Spawn(Laser,this,this.despX,this.despY,this.despZ);Edit(ShotLight.Active,1);PlaySound(PlayerGunShot);PlayParticles(GunBarrelEnd)");
         if (Active) gameObject.SetActive(true);
         else gameObject.SetActive(false);
     }
