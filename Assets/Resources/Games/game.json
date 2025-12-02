@@ -7,13 +7,7 @@
     "SunColor": [195, 184, 255],
     "SunAmbientColor": [170, 180, 200],
     "CustomVariables": [
-        {"name": "WaveNumber", "type": "int", "intValue": 1},
-        {"name": "TotalEnemies", "type": "int", "intValue": 10},
-        {"name": "GameDifficulty", "type": "string", "stringValue": "Hard"},
-        {"name": "PlayerLives", "type": "int", "intValue": 3},
-        {"name": "BonusActive", "type": "bool", "boolValue": true},
-        {"name": "RespawnPosition", "type": "Vector3", "arrayValue": [5, 0, 5]},
-        {"name": "GameSpeed", "type": "float", "floatValue": 1.5}
+        {"name": "Score", "type": "int", "intValue": 1}
     ],
     "Cast": [
         {
@@ -30,7 +24,7 @@
             "PrefabName": "Player",
             "Tag":"Player",
             "Position": [0.0, 0.0, 0.0],
-            "Properties": ["speed=5", "rotSpeed=360", "lastHealth=100.0", "health=100.0", "score=0", "desp=7", "despX=0.28", "despY=0.3", "despZ=0.7", "moving=0"],
+            "Properties": ["speed=5", "rotSpeed=360", "lastHealth=100.0", "health=100.0", "desp=7", "despX=0.28", "despY=0.3", "despZ=0.7", "moving=0"],
             "Script": [
                 {
                     "Do": ["RotateTo(this.rotSpeed,#MouseWorld.x,#MouseWorld.y,#MouseWorld.z,this.x,this.y,this.z)", "Edit(#CameraPosition.x,this.x)", "Edit(#CameraPosition.z,this.z-this.desp)"]
@@ -118,7 +112,7 @@
                 },
                 {
                     "When": ["Compare(this.health<=0)"],
-                    "Do": ["Edit(Player.score,Player.score+50)", "Spawn(HellephantDead,this)", "Delete(this)"]
+                    "Do": ["Edit(#Score,#Score+50)", "Spawn(HellephantDead,this)", "Delete(this)"]
                 },
                 {
                     "When": ["Compare(this.moving==0)"],
@@ -150,7 +144,7 @@
                 },
                 {
                     "When": ["Compare(this.health<=0)"],
-                    "Do": ["Edit(Player.score,Player.score+10)", "Spawn(ZomBearDead,this)", "Delete(this)"]
+                    "Do": ["Edit(#Score,#Score+10)", "Spawn(ZomBearDead,this)", "Delete(this)"]
                 },
                 {
                     "When": ["Compare(this.moving==0)"],
@@ -182,7 +176,7 @@
                 },
                 {
                     "When": ["Compare(this.health<=0)"],
-                    "Do": ["Edit(Player.score,Player.score+10)", "Spawn(ZomBunnyDead,this)", "Delete(this)"]
+                    "Do": ["Edit(#Score,#Score+10)", "Spawn(ZomBunnyDead,this)", "Delete(this)"]
                 },
                 {
                     "When": ["Compare(this.moving==0)"],
@@ -346,7 +340,7 @@
             "PrefabName":"HUDCanvas",
             "Script": [
                 {
-                    "Do": ["Edit(this.value,Player.health)", "Edit(this.text,Player.score)"]
+                    "Do": ["Edit(this.value,Player.health)", "Edit(this.text,#Score)"]
                 }
             ]
         },{

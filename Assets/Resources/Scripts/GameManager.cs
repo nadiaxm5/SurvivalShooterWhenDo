@@ -33,13 +33,7 @@ public class GameManager : MonoBehaviour
     public Vector3 MouseWorld = Vector3.zero;
 
     // Custom Global Variables
-    public int WaveNumber = 1;
-    public int TotalEnemies = 10;
-    public string GameDifficulty = "Hard";
-    public int PlayerLives = 3;
-    public bool BonusActive = true;
-    public Vector3 RespawnPosition = new Vector3(5f, 0f, 5f);
-    public float GameSpeed = 1.5f;
+    public int Score = 1;
     void Start()
     {
         if (Instance == null)

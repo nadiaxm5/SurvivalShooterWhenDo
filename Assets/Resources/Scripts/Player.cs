@@ -7,7 +7,6 @@ public class Player : MonoBehaviour {
     public float rotSpeed=360f;
     public float lastHealth=100.0f;
     public float health=100.0f;
-    public float score=0f;
     public float desp=7f;
     public float despX=0.28f;
     public float despY=0.3f;
@@ -100,7 +99,7 @@ public class Player : MonoBehaviour {
             TagCollisions[other.tag].Remove(other.gameObject);
     }
     void Awake() {
-        propertyList = Utils.CreateProperties("speed=5;rotSpeed=360;lastHealth=100.0;health=100.0;score=0;desp=7;despX=0.28;despY=0.3;despZ=0.7;moving=0");
+        propertyList = Utils.CreateProperties("speed=5;rotSpeed=360;lastHealth=100.0;health=100.0;desp=7;despX=0.28;despY=0.3;despZ=0.7;moving=0");
         TagCollisions["Untagged"] = new HashSet<GameObject>();
         TagCollisions["Respawn"] = new HashSet<GameObject>();
         TagCollisions["Finish"] = new HashSet<GameObject>();

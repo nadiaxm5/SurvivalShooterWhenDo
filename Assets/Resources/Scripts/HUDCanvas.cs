@@ -7,12 +7,12 @@ public class HUDCanvas : MonoBehaviour {
     void FixedUpdate(){
         {
             Action.Edit("this.value","Player.health",scopeList);
-            Action.Edit("this.text","Player.score",scopeList);
+            Action.Edit("this.text","#Score",scopeList);
         }
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
-        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Edit(this.value,Player.health);Edit(this.text,Player.score)");
+        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Edit(this.value,Player.health);Edit(this.text,#Score)");
         if (Active) gameObject.SetActive(true);
         else gameObject.SetActive(false);
     }
