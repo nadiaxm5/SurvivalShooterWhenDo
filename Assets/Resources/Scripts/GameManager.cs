@@ -33,7 +33,7 @@ public class GameManager : MonoBehaviour
     public Vector3 MouseWorld = Vector3.zero;
 
     // Custom Global Variables
-    public int Score = 1;
+    public float Score = 0f;
     void Start()
     {
         if (Instance == null)

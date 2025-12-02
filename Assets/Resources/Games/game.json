@@ -7,7 +7,7 @@
     "SunColor": [195, 184, 255],
     "SunAmbientColor": [170, 180, 200],
     "CustomVariables": [
-        {"name": "Score", "type": "int", "intValue": 1}
+        {"name": "Score", "type": "float", "floatValue": 0.0}
     ],
     "Cast": [
         {
@@ -359,7 +359,7 @@
                 },
                 {
                 "When":["Compare(this.counter==150)"],
-                "Do":["LoadScene()"]
+                "Do":["Edit(#Score,0)", "LoadScene()"]
                 },{
                 "When":["Compare(this.counter<=150)"],
                 "Do":["Edit(this.counter,this.counter+1)"]

@@ -99,10 +99,6 @@ public static class Utils
             {
                 return f;
             }
-            else if (value is int i)
-            {
-                return i;
-            }
 
             Debug.LogError($"Unsupported GameManager property type: {value.GetType()}");
         }
@@ -167,7 +163,29 @@ public static class Utils
 
         string[] parts = propertyPath.Split('.');
 
-        if (parts.Length == 2)
+        if (parts.Length == 1)
+        {
+            string mainProperty = parts[0];
+
+            var field = typeof(GameManager).GetField(mainProperty);
+            var propertyInfo = typeof(GameManager).GetProperty(mainProperty);
+
+            if (field != null && field.FieldType == typeof(float))
+            {
+                field.SetValue(gameManager, value);
+                return;
+            }
+
+            if (propertyInfo != null && propertyInfo.PropertyType == typeof(float))
+            {
+                propertyInfo.SetValue(gameManager, value);
+                return;
+            }
+
+            Debug.LogError($"Property '{mainProperty}' not found or not a float in GameManager.");
+            return;
+        }
+        else if (parts.Length == 2)
         {
             string mainProperty = parts[0];
             string subProperty = parts[1];

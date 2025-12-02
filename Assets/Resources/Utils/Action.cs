@@ -14,6 +14,7 @@ public static class Action
 
         float value = (float)parser.ParseNumber(valueExp).GetNumber();
         GameObject obj = scopeList[property];
+        Debug.Log($"Estoy en edit editando la property: {property} y obj ha detectado {obj.name}");
         Utils.SetProperty(property, value, obj);
     }
 
