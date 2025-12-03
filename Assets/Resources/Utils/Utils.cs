@@ -99,6 +99,10 @@ public static class Utils
             {
                 return f;
             }
+            else if (value is int i)
+            {
+                return i;
+            }
 
             Debug.LogError($"Unsupported GameManager property type: {value.GetType()}");
         }
