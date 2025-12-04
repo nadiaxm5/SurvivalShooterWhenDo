@@ -11,22 +11,13 @@ public class Bullet : MonoBehaviour {
         {
             Action.Move("this.speed","0","this.ry","0",gameObject,scopeList);
         }
-        if(Condition.Collision("Hellephant",gameObject)){
-            Action.Delete(gameObject);
-        }
-        if(Condition.Collision("ZomBear",gameObject)){
-            Action.Delete(gameObject);
-        }
-        if(Condition.Collision("ZomBunny",gameObject)){
-            Action.Delete(gameObject);
-        }
-        if(Condition.Collision("Obstacle",gameObject)){
+        if(Condition.Collision("Hellephant",gameObject) || Condition.Collision("ZomBear",gameObject) || Condition.Collision("ZomBunny",gameObject) || Condition.Collision("Obstacle",gameObject)){
             Action.Delete(gameObject);
         }
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
-        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Move(this.speed,0,this.ry,0);Collision(Hellephant);Delete(this);Collision(ZomBear);Collision(ZomBunny);Collision(Obstacle)");
+        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Move(this.speed,0,this.ry,0);Collision(Hellephant);Collision(ZomBear);Collision(ZomBunny);Collision(Obstacle);Delete(this)");
         if (Active) gameObject.SetActive(true);
         else gameObject.SetActive(false);
     }

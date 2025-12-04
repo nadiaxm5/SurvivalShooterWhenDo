@@ -28,16 +28,16 @@ public class Hellephant : MonoBehaviour {
             Action.Spawn("HellephantDead", gameObject, "0", "0", "0", "0", "0", "0", scopeList);
             Action.Delete(gameObject);
         }
-        if(Condition.Compare("this.moving==0",scopeList)){
+        if(!Condition.Check("this.moving",scopeList)){
             Action.Animate("Idle",gameObject);
         }
-        if(Condition.Compare("this.moving==1",scopeList)){
+        if(Condition.Check("this.moving",scopeList)){
             Action.Animate("Move",gameObject);
         }
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
-        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Edit(this.moving,1);NavigateTo(this.speed,Player.x,Player.y,Player.z);Compare(Player.health<0);Edit(this.moving,0);Edit(this.speed,0);Collision(Bullet);Edit(this.health,this.health-Bullet.damage);PlaySound(HellephantHurt);PlayParticles(HitParticles);Compare(this.health<=0);Edit(#Score,#Score+50);Spawn(HellephantDead,this);Delete(this);Compare(this.moving==0);Animate(Idle);Compare(this.moving==1);Animate(Move)");
+        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Edit(this.moving,1);NavigateTo(this.speed,Player.x,Player.y,Player.z);Compare(Player.health<0);Edit(this.moving,0);Edit(this.speed,0);Collision(Bullet);Edit(this.health,this.health-Bullet.damage);PlaySound(HellephantHurt);PlayParticles(HitParticles);Compare(this.health<=0);Edit(#Score,#Score+50);Spawn(HellephantDead,this);Delete(this);Check(this.moving);Animate(Idle);Animate(Move)");
         if (Active) gameObject.SetActive(true);
         else gameObject.SetActive(false);
     }

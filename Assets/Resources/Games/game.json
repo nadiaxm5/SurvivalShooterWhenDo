@@ -61,8 +61,8 @@
                     "Do": ["Edit(this.health,this.health-ZomBunny.damage)", "PlaySound(PlayerHurt)"]
                 },
                 {
-                    "When":["Compare(this.health<0)"],
-                    "Do":["Edit(GameOver.Active,1)", "PlaySound(PlayerDeath)", "Edit(this.moving,2)", "Edit(this.speed,0)"]
+                    "When":["Compare(this.health<=0)"],
+                    "Do":["Edit(GameOver.Active,1)", "PlaySound(PlayerDeath)", "Edit(this.moving,0)", "Edit(this.speed,0)"]
                 },
                 {
                     "When":["Compare(this.health==this.lastHealth)"],
@@ -77,15 +77,15 @@
                     "Do": ["Spawn(Bullet,this,this.despX,this.despY,this.despZ)", "Spawn(Laser,this,this.despX,this.despY,this.despZ)", "Edit(ShotLight.Active,1)", "PlaySound(PlayerGunShot)", "PlayParticles(GunBarrelEnd)"]
                 },
                 {
-                    "When": ["Compare(this.moving==0)"],
-                    "Do": ["Animate(Idle)"]
-                },
-                {
-                    "When": ["Compare(this.moving==1)"],
+                    "When": ["Check(this.moving)"],
                     "Do": ["Animate(Move)"]
                 },
                 {
-                    "When": ["Compare(this.moving==2)"],
+                    "When": ["!Check(this.moving) AND Compare(this.health>0)"],
+                    "Do": ["Animate(Idle)"]
+                },
+                {
+                    "When": ["!Check(this.moving) AND Compare(this.health<=0)"],
                     "Do": ["Animate(Death)"]
                 }
             ]
@@ -115,11 +115,11 @@
                     "Do": ["Edit(#Score,#Score+50)", "Spawn(HellephantDead,this)", "Delete(this)"]
                 },
                 {
-                    "When": ["Compare(this.moving==0)"],
+                    "When": ["!Check(this.moving)"],
                     "Do": ["Animate(Idle)"]
                 },
                 {
-                    "When": ["Compare(this.moving==1)"],
+                    "When": ["Check(this.moving)"],
                     "Do": ["Animate(Move)"]
                 }
             ]
@@ -147,11 +147,11 @@
                     "Do": ["Edit(#Score,#Score+10)", "Spawn(ZomBearDead,this)", "Delete(this)"]
                 },
                 {
-                    "When": ["Compare(this.moving==0)"],
+                    "When": ["!Check(this.moving)"],
                     "Do": ["Animate(Idle)"]
                 },
                 {
-                    "When": ["Compare(this.moving==1)"],
+                    "When": ["Check(this.moving)"],
                     "Do": ["Animate(Move)"]
                 }
             ]
@@ -179,11 +179,11 @@
                     "Do": ["Edit(#Score,#Score+10)", "Spawn(ZomBunnyDead,this)", "Delete(this)"]
                 },
                 {
-                    "When": ["Compare(this.moving==0)"],
+                    "When": ["!Check(this.moving)"],
                     "Do": ["Animate(Idle)"]
                 },
                 {
-                    "When": ["Compare(this.moving==1)"],
+                    "When": ["Check(this.moving)"],
                     "Do": ["Animate(Move)"]
                 }
             ]
@@ -193,14 +193,10 @@
             "PrefabName": "HellephantSpawner",
             "Position": [0.0, 0.0, 32.0],
             "Rotation": [0.0, -130.0, 0.0],
-            "Properties": ["spawnTime=300.0", "currentTime=0.0"],
             "Script": [
                 {
-                    "Do": ["Edit(this.currentTime,this.currentTime+1)"]
-                },
-                {
-                    "When": ["Compare(this.currentTime==this.spawnTime)"],
-                    "Do": ["Edit(this.currentTime,0)", "Spawn(Hellephant,this)"]
+                    "When": ["Timer(5)"],
+                    "Do": ["Spawn(Hellephant,this)"]
                 }
             ]
         },
@@ -209,14 +205,10 @@
             "PrefabName": "ZomBearSpawner",
             "Position": [22.5, 0.0, 15.0],
             "Rotation": [0.0, -120.0, 0.0],
-            "Properties": ["spawnTime=150.0", "currentTime=0.0"],
             "Script": [
                 {
-                    "Do": ["Edit(this.currentTime,this.currentTime+1)"]
-                },
-                {
-                    "When": ["Compare(this.currentTime==this.spawnTime)"],
-                    "Do": ["Edit(this.currentTime,0)", "Spawn(ZomBear,this)"]
+                    "When": ["Timer(2)"],
+                    "Do": ["Spawn(ZomBear,this)"]
                 }
             ]
         },
@@ -225,14 +217,10 @@
             "PrefabName": "ZomBunnySpawner",
             "Position": [-20.5, 0.0, 12.5],
             "Rotation": [0.0, 130.0, 0.0],
-            "Properties": ["spawnTime=150.0", "currentTime=0.0"],
             "Script": [
                 {
-                    "Do": ["Edit(this.currentTime,this.currentTime+1)"]
-                },
-                {
-                    "When": ["Compare(this.currentTime==this.spawnTime)"],
-                    "Do": ["Edit(this.currentTime,0)", "Spawn(ZomBunny,this)"]
+                    "When": ["Timer(3)"],
+                    "Do": ["Spawn(ZomBunny,this)"]
                 }
             ]
         },
@@ -240,13 +228,12 @@
             "ActorName":"HellephantDead",
             "PrefabName":"HellephantDead",
             "Active": false,
-            "Properties":["counter=30"],
             "Script": [
                 {
-                    "Do": ["Animate(Death)", "Edit(this.counter,this.counter-1)", "PlaySound(HellephantDeath)", "PlayParticles(DeathParticles)"]
+                    "Do": ["Animate(Death)", "PlaySound(HellephantDeath)", "PlayParticles(DeathParticles)"]
                 },
                 {
-                    "When": ["Compare(this.counter<0)"],
+                    "When": ["Timer(10)"],
                     "Do": ["Delete(this)"]
                 }
             ]
@@ -293,19 +280,7 @@
                     "Do": ["Move(this.speed,0,this.ry,0)"]
                 },
                 {
-                    "When": ["Collision(Hellephant)"],
-                    "Do": ["Delete(this)"]
-                },
-                {
-                    "When": ["Collision(ZomBear)"],
-                    "Do": ["Delete(this)"]
-                },
-                {
-                    "When": ["Collision(ZomBunny)"],
-                    "Do": ["Delete(this)"]
-                },
-                {
-                    "When": ["Collision(Obstacle)"],
+                    "When": ["Collision(Hellephant) OR Collision(ZomBear) OR Collision(ZomBunny) OR Collision(Obstacle)"],
                     "Do": ["Delete(this)"]
                 }
             ]

@@ -14,7 +14,6 @@ public static class Action
 
         float value = (float)parser.ParseNumber(valueExp).GetNumber();
         GameObject obj = scopeList[property];
-        Debug.Log($"Estoy en edit editando la property: {property} y obj ha detectado {obj.name}");
         Utils.SetProperty(property, value, obj);
     }
 
@@ -272,7 +271,7 @@ public static class Action
         Vector3 forceVector = direction * force;
         Rigidbody rb = obj.GetComponent<Rigidbody>();
 
-        if (rb != null) rb.AddForce(forceVector, ForceMode.Force); // F = m·a
+        if (rb != null) rb.AddForce(forceVector, ForceMode.Force);
         else obj.transform.position += forceVector * Time.deltaTime;
     }
 
