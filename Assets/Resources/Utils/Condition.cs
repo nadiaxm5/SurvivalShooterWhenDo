@@ -99,8 +99,13 @@ public static class Condition
 
         string key = "timer_" + secondsString;
 
-        float lastTime = 0f;
-        if (timers.ContainsKey(key)) lastTime = timers[key];
+        if (!timers.ContainsKey(key))
+        {
+            timers[key] = Time.time;
+            return false;
+        }
+
+        float lastTime = timers[key];
 
         if (Time.time - lastTime >= seconds)
         {

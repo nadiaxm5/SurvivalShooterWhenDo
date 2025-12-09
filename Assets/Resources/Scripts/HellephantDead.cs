@@ -10,13 +10,13 @@ public class HellephantDead : MonoBehaviour {
             Action.PlaySound("HellephantDeath",gameObject);
             Action.PlayParticles("DeathParticles",gameObject);
         }
-        if(Condition.Timer("10",gameObject)){
+        if(Condition.Timer("1",gameObject)){
             Action.Delete(gameObject);
         }
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
-        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Animate(Death);PlaySound(HellephantDeath);PlayParticles(DeathParticles);Timer(10);Delete(this)");
+        scopeList = Utils.CreateScope(gameObject.GetInstanceID(),"Animate(Death);PlaySound(HellephantDeath);PlayParticles(DeathParticles);Timer(1);Delete(this)");
         if (Active) gameObject.SetActive(true);
         else gameObject.SetActive(false);
     }

@@ -233,7 +233,7 @@
                     "Do": ["Animate(Death)", "PlaySound(HellephantDeath)", "PlayParticles(DeathParticles)"]
                 },
                 {
-                    "When": ["Timer(10)"],
+                    "When": ["Timer(1)"],
                     "Do": ["Delete(this)"]
                 }
             ]
@@ -242,13 +242,12 @@
             "ActorName":"ZomBearDead",
             "PrefabName":"ZomBearDead",
             "Active": false,
-            "Properties":["counter=30"],
             "Script": [
                 {
-                    "Do": ["Animate(Death)", "Edit(this.counter,this.counter-1)", "PlaySound(ZomBearDeath)", "PlayParticles(DeathParticles)"]
+                    "Do": ["Animate(Death)", "PlaySound(ZomBearDeath)", "PlayParticles(DeathParticles)"]
                 },
                 {
-                    "When": ["Compare(this.counter<0)"],
+                    "When": ["Timer(1)"],
                     "Do": ["Delete(this)"]
                 }
             ]
@@ -257,13 +256,12 @@
             "ActorName":"ZomBunnyDead",
             "PrefabName":"ZomBunnyDead",
             "Active": false,
-            "Properties":["counter=30"],
             "Script": [
                 {
-                    "Do": ["Animate(Death)", "Edit(this.counter,this.counter-1)", "PlaySound(ZomBunnyDeath)", "PlayParticles(DeathParticles)"]
+                    "Do": ["Animate(Death)", "PlaySound(ZomBunnyDeath)", "PlayParticles(DeathParticles)"]
                 },
                 {
-                    "When": ["Compare(this.counter<0)"],
+                    "When": ["Timer(1)"],
                     "Do": ["Delete(this)"]
                 }
             ]
@@ -322,22 +320,14 @@
             "ActorName":"GameOver",
             "PrefabName":"GameOver",
             "Active": false,
-            "Properties":["counter=0"],
             "Script":[
                 {
-                "When":["Compare(this.counter<100)"],
-                "Do":["Animate(Idle)"]
-                },
-                {
-                "When":["Compare(this.counter==100)"],
+                "When":["Timer(2)"],
                 "Do":["Animate(GameOver)"]
                 },
                 {
-                "When":["Compare(this.counter==150)"],
+                "When":["Timer(3)"],
                 "Do":["Edit(#Score,0)", "LoadScene()"]
-                },{
-                "When":["Compare(this.counter<=150)"],
-                "Do":["Edit(this.counter,this.counter+1)"]
                 }
             ]
         }
