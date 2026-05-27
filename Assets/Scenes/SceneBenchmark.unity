@@ -314,7 +314,7 @@ MonoBehaviour:
   warmUpSteps: 60
   recordSteps: 300
   gridSpacing: 2
-  quitOnFinish: 0
+  quitOnFinish: 1
 --- !u!4 &1793911341
 Transform:
   m_ObjectHideFlags: 0
