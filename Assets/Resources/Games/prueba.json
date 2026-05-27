@@ -1,0 +1,14 @@
+{
+    "GameName": "BENCHMARK",
+    "Cast": [
+        {
+            "ActorName": "Actor",
+            "PrefabName": "Actor",
+            "Script": [
+                {
+                    "Do": ["Move(5, 0, 180, 0)"]
+                }
+            ]
+        }
+    ]
+}
