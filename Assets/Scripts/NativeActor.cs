@@ -13,13 +13,14 @@ public class NativeActor : MonoBehaviour
 
     private float timerAccum = 0f;
 
-    private void Update()
+    private void FixedUpdate()
     {
-        // Regla 1: equivalente a when( Compare(Health > 0) ) do( Edit(Health, Health - 0.01) )
+        // Regla 1: equivalente a when( Compare(Health > 0) ) do( Edit(Health, Health - 1) )
         if (Health > 0f)
-            Health -= 0.01f;
+            Health -= 1f;
 
         // Regla 2: equivalente a when( Timer(2) ) do( Edit(Health, maxHealth) )
+        // En FixedUpdate, Time.deltaTime devuelve Time.fixedDeltaTime (0.02s a 50 Hz)
         timerAccum += Time.deltaTime;
         if (timerAccum >= 2f)
         {

@@ -7,15 +7,15 @@
             "Properties": ["Health=100.0", "maxHealth=100.0", "speed=1"],
             "Script": [
                 {
-                    "When": ["Compare(Health>0)"],
-                    "Do": ["Edit(Health,Health-0.01)"]
+                    "When": ["Compare(this.Health>0)"],
+                    "Do": ["Edit(this.Health,this.Health-1)"]
                 },
                 {
                     "When": ["Timer(2)"],
-                    "Do": ["Edit(Health,maxHealth)"]
+                    "Do": ["Edit(this.Health,this.maxHealth)"]
                 },
                 {
-                    "Do": ["Move(speed,0,90,0)"]
+                    "Do": ["Move(this.speed,0,90,0)"]
                 }
             ]
         }
