@@ -1,19 +1,21 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public class Bullet : MonoBehaviour {
+public class Bullet : MonoBehaviour, IGameRuleActor {
     public bool Active = false;
     public float speed=50f;
     public float damage=5f;
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     private Dictionary<string, float> timers = new Dictionary<string, float>();
-    void FixedUpdate(){
+    public void EvalFixedUpdate(){
         {
             Action.Move("this.speed","0","this.ry","0",gameObject,scopeList);
         }
         if(Condition.Collision("Hellephant",gameObject) || Condition.Collision("ZomBear",gameObject) || Condition.Collision("ZomBunny",gameObject) || Condition.Collision("Obstacle",gameObject)){
             Action.Delete(gameObject);
         }
+    }
+    public void EvalUpdate(){
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {

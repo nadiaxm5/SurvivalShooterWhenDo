@@ -53,6 +53,11 @@ public static class Action
             if (scriptType.GetField("propertyList")?.GetValue(script) is Dictionary<string, float> props)
                 foreach (var (prop, val) in props)
                     scriptType.GetField(prop)?.SetValue(script, val);
+
+            // Append the runtime actor to the central scheduler so it is
+            // evaluated in order from next iteration (Algorithm 1, line 11).
+            if (script is IGameRuleActor spawnedActor)
+                ActorScheduler.RegisterSpawned(spawnedActor);
         }
 
         if (newObj.TryGetComponent(out LineRenderer lr))
@@ -199,6 +204,9 @@ public static class Action
     public static void Delete(GameObject me)
     {
         Utils.RemoveFromCollisions(me);
+        // Deferred removal from the central scheduler (Algorithm 1, line 10).
+        if (me.TryGetComponent(out IGameRuleActor actor))
+            ActorScheduler.Unregister(actor);
         Object.Destroy(me);
     }
 

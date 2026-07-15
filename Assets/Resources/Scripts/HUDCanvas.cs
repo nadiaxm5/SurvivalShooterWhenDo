@@ -1,14 +1,16 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public class HUDCanvas : MonoBehaviour {
+public class HUDCanvas : MonoBehaviour, IGameRuleActor {
     public bool Active = true;
     private Dictionary<string, float> timers = new Dictionary<string, float>();
-    void FixedUpdate(){
+    public void EvalFixedUpdate(){
         {
             Action.Edit("this.value","Player.health",scopeList);
             Action.Edit("this.text","#Score",scopeList);
         }
+    }
+    public void EvalUpdate(){
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {

@@ -1,10 +1,10 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public class ZomBunnyDead : MonoBehaviour {
+public class ZomBunnyDead : MonoBehaviour, IGameRuleActor {
     public bool Active = false;
     private Dictionary<string, float> timers = new Dictionary<string, float>();
-    void FixedUpdate(){
+    public void EvalFixedUpdate(){
         {
             Action.Animate("Death",gameObject);
             Action.PlaySound("ZomBunnyDeath",gameObject);
@@ -13,6 +13,8 @@ public class ZomBunnyDead : MonoBehaviour {
         if(Condition.Timer("1",gameObject)){
             Action.Delete(gameObject);
         }
+    }
+    public void EvalUpdate(){
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {

@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEditor;
@@ -12,6 +13,10 @@ public static class Loader
         string jsonPath = Application.dataPath + "/Resources/Games/" + fileName;
         string json = File.ReadAllText(jsonPath);
         SceneJson scene = JsonUtility.FromJson<SceneJson>(json);
+        // Canonical evaluation order = order of declaration in the descriptor.
+        // Captured before the Reverse below (which the loader uses for
+        // instantiation) so it is not affected by it.
+        List<string> declarationOrder = scene.Cast.Select(a => a.ActorName).ToList();
         scene.Cast.Reverse();
         var newScene = EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
         newScene.name = scene.GameName;
@@ -36,7 +41,7 @@ public static class Loader
         // Load
         CreateTags(scene.Cast);
         LoadPrefabs(scene.Cast);
-        LoadScripts(scene);
+        LoadScripts(scene, declarationOrder);
     }
 
     public static void CreateTags(List<ActorJson> actorList)
@@ -124,13 +129,13 @@ public static class Loader
         AssetDatabase.Refresh();
     }
 
-    private static void LoadScripts(SceneJson scene)
+    private static void LoadScripts(SceneJson scene, List<string> declarationOrder)
     {
         if (Directory.Exists("Assets/Resources/Scripts/"))
             Directory.Delete("Assets/Resources/Scripts/", true);
         Directory.CreateDirectory("Assets/Resources/Scripts/");
 
-        Scripts.CreateGameManager(scene);
+        Scripts.CreateGameManager(scene, declarationOrder);
         Scripts.Create(scene.Cast);
         AssetDatabase.Refresh();
 

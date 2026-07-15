@@ -1,10 +1,10 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public class GameOver : MonoBehaviour {
+public class GameOver : MonoBehaviour, IGameRuleActor {
     public bool Active = false;
     private Dictionary<string, float> timers = new Dictionary<string, float>();
-    void FixedUpdate(){
+    public void EvalFixedUpdate(){
         if(Condition.Timer("2",gameObject)){
             Action.Animate("GameOver",gameObject);
         }
@@ -12,6 +12,8 @@ public class GameOver : MonoBehaviour {
             Action.Edit("#Score","0",scopeList);
             Action.LoadScene();
         }
+    }
+    public void EvalUpdate(){
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {
