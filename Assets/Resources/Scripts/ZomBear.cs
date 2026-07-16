@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public class ZomBear : MonoBehaviour {
+public class ZomBear : MonoBehaviour, IGameRuleActor {
     public bool Active = false;
     public float speed=3f;
     public float health=200f;
@@ -9,7 +9,7 @@ public class ZomBear : MonoBehaviour {
     public float moving=0f;
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     private Dictionary<string, float> timers = new Dictionary<string, float>();
-    void FixedUpdate(){
+    public void EvalFixedUpdate(){
         {
             Action.Edit("this.moving","1",scopeList);
             Action.NavigateTo("this.speed","Player.x","Player.y","Player.z",gameObject,scopeList);
@@ -34,6 +34,8 @@ public class ZomBear : MonoBehaviour {
         if(Condition.Check("this.moving",scopeList)){
             Action.Animate("Move",gameObject);
         }
+    }
+    public void EvalUpdate(){
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {

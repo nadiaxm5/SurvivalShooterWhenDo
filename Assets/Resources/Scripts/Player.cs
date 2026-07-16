@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public class Player : MonoBehaviour {
+public class Player : MonoBehaviour, IGameRuleActor {
     public bool Active = true;
     public float speed=5f;
     public float rotSpeed=360f;
@@ -14,7 +14,7 @@ public class Player : MonoBehaviour {
     public float moving=0f;
     public Dictionary<string, float> propertyList = new Dictionary<string, float>();
     private Dictionary<string, float> timers = new Dictionary<string, float>();
-    void FixedUpdate(){
+    public void EvalFixedUpdate(){
         {
             Action.RotateTo("this.rotSpeed","#MouseWorld.x","#MouseWorld.y","#MouseWorld.z","this.x","this.y","this.z",gameObject,scopeList);
             Action.Edit("#CameraPosition.x","this.x",scopeList);
@@ -55,7 +55,7 @@ public class Player : MonoBehaviour {
             Action.Animate("Death",gameObject);
         }
     }
-    void Update(){
+    public void EvalUpdate(){
         if(Condition.Keyboard("RightArrow","press")){
             Action.Move("this.speed"," 0"," 90"," 0",gameObject,scopeList);
             Action.Edit("this.moving","1",scopeList);

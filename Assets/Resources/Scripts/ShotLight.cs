@@ -1,16 +1,18 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public class ShotLight : MonoBehaviour {
+public class ShotLight : MonoBehaviour, IGameRuleActor {
     public bool Active = false;
     private Dictionary<string, float> timers = new Dictionary<string, float>();
-    void FixedUpdate(){
+    public void EvalFixedUpdate(){
         {
             Action.Edit("this.x","Player.x",scopeList);
             Action.Edit("this.y","Player.y",scopeList);
             Action.Edit("this.z","Player.z",scopeList);
             Action.Edit("this.Active","0",scopeList);
         }
+    }
+    public void EvalUpdate(){
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {

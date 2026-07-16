@@ -25,7 +25,7 @@ public static class Scripts
             outfile.WriteLine("using UnityEngine;");
             outfile.WriteLine("using System.Collections.Generic;");
             outfile.WriteLine("");
-            outfile.WriteLine("public class " + actor.ActorName + " : MonoBehaviour {");
+            outfile.WriteLine("public class " + actor.ActorName + " : MonoBehaviour, IGameRuleActor {");
 
             // Properties
             outfile.WriteLine("    public bool Active = " + actor.Active.ToString().ToLower() + ";");
@@ -56,75 +56,75 @@ public static class Scripts
                 else fixedSentences.Add(s);
             }
 
-            //FixedUpdate
-            if (fixedSentences.Any())
+            // EvalFixedUpdate: physics-phase rules, invoked by the central
+            // scheduler (GameManager) in declaration order, not by Unity.
+            // Always emitted (empty when the actor has no fixed rules) to
+            // satisfy the IGameRuleActor contract.
+            outfile.WriteLine("    public void EvalFixedUpdate(){");
+            foreach (SentenceJson s in fixedSentences)
             {
-                outfile.WriteLine("    void FixedUpdate(){");
-                foreach (SentenceJson s in fixedSentences)
+                if (s.When.Any())
                 {
-                    if (s.When.Any())
-                    {
-                        outfile.Write("        if(");
-                        string conditionExpression = ProcessCondition(s.When[0]);
-                        outfile.Write(conditionExpression);
-                        outfile.WriteLine("){");
+                    outfile.Write("        if(");
+                    string conditionExpression = ProcessCondition(s.When[0]);
+                    outfile.Write(conditionExpression);
+                    outfile.WriteLine("){");
 
-                        foreach (string c in ExtractIndividualConditions(s.When[0]))
-                        {
-                            if (c.Contains("Collision")) hasCollision = true;
-                            scope.Add(c);
-                        }
-                    }
-                    else
+                    foreach (string c in ExtractIndividualConditions(s.When[0]))
                     {
-                        outfile.WriteLine("        {");
+                        if (c.Contains("Collision")) hasCollision = true;
+                        scope.Add(c);
                     }
-
-                    foreach (string a in s.Do)
-                    {
-                        if (a.Contains("Spawn")) spawns.Add(StringToElement(a));
-                        scope.Add(a);
-                        outfile.WriteLine("            Action." + StringToCommand(a) + ";");
-                    }
-                    outfile.WriteLine("        }");
                 }
-                outfile.WriteLine("    }");
-            }
+                else
+                {
+                    outfile.WriteLine("        {");
+                }
 
-            // Update
-            if (updateSentences.Any())
+                foreach (string a in s.Do)
+                {
+                    if (a.Contains("Spawn")) spawns.Add(StringToElement(a));
+                    scope.Add(a);
+                    outfile.WriteLine("            Action." + StringToCommand(a) + ";");
+                }
+                outfile.WriteLine("        }");
+            }
+            outfile.WriteLine("    }");
+
+            // EvalUpdate: input-phase rules (Keyboard/Touch), invoked by the
+            // central scheduler (GameManager) in declaration order, not by
+            // Unity. Always emitted (empty when the actor has no input rules)
+            // to satisfy the IGameRuleActor contract.
+            outfile.WriteLine("    public void EvalUpdate(){");
+            foreach (SentenceJson s in updateSentences)
             {
-                outfile.WriteLine("    void Update(){");
-                foreach (SentenceJson s in updateSentences)
+                if (s.When.Any())
                 {
-                    if (s.When.Any())
-                    {
-                        outfile.Write("        if(");
-                        string conditionExpression = ProcessCondition(s.When[0]);
-                        outfile.Write(conditionExpression);
-                        outfile.WriteLine("){");
+                    outfile.Write("        if(");
+                    string conditionExpression = ProcessCondition(s.When[0]);
+                    outfile.Write(conditionExpression);
+                    outfile.WriteLine("){");
 
-                        foreach (string c in ExtractIndividualConditions(s.When[0]))
-                        {
-                            if (c.Contains("Collision")) hasCollision = true;
-                            scope.Add(c);
-                        }
-                    }
-                    else
+                    foreach (string c in ExtractIndividualConditions(s.When[0]))
                     {
-                        outfile.WriteLine("        {");
+                        if (c.Contains("Collision")) hasCollision = true;
+                        scope.Add(c);
                     }
-
-                    foreach (string a in s.Do)
-                    {
-                        if (a.Contains("Spawn")) spawns.Add(StringToElement(a));
-                        scope.Add(a);
-                        outfile.WriteLine("            Action." + StringToCommand(a) + ";");
-                    }
-                    outfile.WriteLine("        }");
                 }
-                outfile.WriteLine("    }");
+                else
+                {
+                    outfile.WriteLine("        {");
+                }
+
+                foreach (string a in s.Do)
+                {
+                    if (a.Contains("Spawn")) spawns.Add(StringToElement(a));
+                    scope.Add(a);
+                    outfile.WriteLine("            Action." + StringToCommand(a) + ";");
+                }
+                outfile.WriteLine("        }");
             }
+            outfile.WriteLine("    }");
 
             // Awake
             List<string> awakeLines = new List<string>();
@@ -265,20 +265,31 @@ public static class Scripts
         return conditions;
     }
 
-    public static void CreateGameManager(SceneJson scene)
+    public static void CreateGameManager(SceneJson scene, List<string> declarationOrder)
     {
         string path = "Assets/Resources/Scripts/GameManager.cs";
 
         using (StreamWriter outfile = new StreamWriter(path))
         {
             outfile.WriteLine("using UnityEngine;");
+            outfile.WriteLine("using System.Collections.Generic;");
+            outfile.WriteLine("using UnityEngine.SceneManagement;");
             outfile.WriteLine("");
+            // Runs its Awake/Start/Update/FixedUpdate before default-order
+            // scripts, so the actor list is built while every actor is still
+            // active (actors deactivate themselves in their own Start).
+            outfile.WriteLine("[DefaultExecutionOrder(-100)]");
             outfile.WriteLine("public class GameManager : MonoBehaviour");
             outfile.WriteLine("{");
             outfile.WriteLine("    public static GameManager Instance { get; private set; }");
             outfile.WriteLine("    private Camera mainCamera;");
             outfile.WriteLine("    private Light sunLight;");
             outfile.WriteLine("    private AudioSource audioSource;");
+            outfile.WriteLine("");
+
+            // Actor evaluation order = order of declaration in the descriptor.
+            string bakedOrder = string.Join(", ", declarationOrder.Select(n => "\"" + n + "\""));
+            outfile.WriteLine("    private static readonly string[] ActorOrder = new string[] { " + bakedOrder + " };");
             outfile.WriteLine("");
 
             outfile.WriteLine($"    public string GameName = \"{scene.GameName ?? "Unknown"}\";");
@@ -382,7 +393,10 @@ public static class Scripts
             outfile.WriteLine("            DontDestroyOnLoad(gameObject);");
             outfile.WriteLine("        }");
             outfile.WriteLine("        else");
+            outfile.WriteLine("        {");
             outfile.WriteLine("            Destroy(gameObject);");
+            outfile.WriteLine("            return;");
+            outfile.WriteLine("        }");
             outfile.WriteLine("        ");
             outfile.WriteLine("        mainCamera = GetComponentInChildren<Camera>();");
             outfile.WriteLine("        sunLight = GetComponentInChildren<Light>();");
@@ -391,18 +405,41 @@ public static class Scripts
             outfile.WriteLine("        ApplyCameraSettings();");
             outfile.WriteLine("        ApplySunSettings();");
             outfile.WriteLine("        ApplyGlobalSettings();");
+            outfile.WriteLine("        ");
+            outfile.WriteLine("        SceneManager.sceneLoaded += OnSceneLoaded;");
+            outfile.WriteLine("        ActorScheduler.Build(ActorOrder);");
+            outfile.WriteLine("    }");
+            outfile.WriteLine("");
+
+            outfile.WriteLine("    void OnDestroy()");
+            outfile.WriteLine("    {");
+            outfile.WriteLine("        if (Instance == this)");
+            outfile.WriteLine("            SceneManager.sceneLoaded -= OnSceneLoaded;");
+            outfile.WriteLine("    }");
+            outfile.WriteLine("");
+
+            // Rebuild the ordered actor list on scene reload (e.g. LoadScene).
+            // sceneLoaded fires after all actor Awake calls but before any
+            // actor Start, so every actor is still active and resolvable.
+            outfile.WriteLine("    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)");
+            outfile.WriteLine("    {");
+            outfile.WriteLine("        ActorScheduler.Build(ActorOrder);");
             outfile.WriteLine("    }");
             outfile.WriteLine("");
 
             outfile.WriteLine("    void Update()");
             outfile.WriteLine("    {");
             outfile.WriteLine("        UpdateRuntimeVariables();");
+            outfile.WriteLine("        ActorScheduler.RunUpdate();");
             outfile.WriteLine("    }");
             outfile.WriteLine("");
 
+            // Fresh engine input (mouse) before the actors read it; camera and
+            // sun applied after, so they reflect writes made this same step.
             outfile.WriteLine("    void FixedUpdate()");
             outfile.WriteLine("    {");
             outfile.WriteLine("        UpdateMousePosition();");
+            outfile.WriteLine("        ActorScheduler.RunFixedUpdate();");
             outfile.WriteLine("        ApplyCameraSettings();");
             outfile.WriteLine("        ApplySunSettings();");
             outfile.WriteLine("    }");

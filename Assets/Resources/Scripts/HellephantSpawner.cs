@@ -1,13 +1,15 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-public class HellephantSpawner : MonoBehaviour {
+public class HellephantSpawner : MonoBehaviour, IGameRuleActor {
     public bool Active = true;
     private Dictionary<string, float> timers = new Dictionary<string, float>();
-    void FixedUpdate(){
+    public void EvalFixedUpdate(){
         if(Condition.Timer("5",gameObject)){
             Action.Spawn("Hellephant", gameObject, "0", "0", "0", "0", "0", "0", scopeList);
         }
+    }
+    public void EvalUpdate(){
     }
     public Dictionary<string, GameObject> scopeList = new Dictionary<string, GameObject>();
     void Start() {

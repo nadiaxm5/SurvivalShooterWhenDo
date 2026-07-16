@@ -1,11 +1,16 @@
 using UnityEngine;
+using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 
+[DefaultExecutionOrder(-100)]
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance { get; private set; }
     private Camera mainCamera;
     private Light sunLight;
     private AudioSource audioSource;
+
+    private static readonly string[] ActorOrder = new string[] { "LightingReflection", "Environment", "Player", "Hellephant", "ZomBear", "ZomBunny", "HellephantSpawner", "ZomBearSpawner", "ZomBunnySpawner", "HellephantDead", "ZomBearDead", "ZomBunnyDead", "Bullet", "ShotLight", "Laser", "DamageCanvas", "HUDCanvas", "GameOver" };
 
     public string GameName = "SURVIVAL_SHOOTER";
     public Vector2 ScreenResolution = new Vector2(1920f, 1080f);
@@ -42,7 +47,10 @@ public class GameManager : MonoBehaviour
             DontDestroyOnLoad(gameObject);
         }
         else
+        {
             Destroy(gameObject);
+            return;
+        }
         
         mainCamera = GetComponentInChildren<Camera>();
         sunLight = GetComponentInChildren<Light>();
@@ -51,16 +59,32 @@ public class GameManager : MonoBehaviour
         ApplyCameraSettings();
         ApplySunSettings();
         ApplyGlobalSettings();
+        
+        SceneManager.sceneLoaded += OnSceneLoaded;
+        ActorScheduler.Build(ActorOrder);
+    }
+
+    void OnDestroy()
+    {
+        if (Instance == this)
+            SceneManager.sceneLoaded -= OnSceneLoaded;
+    }
+
+    private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        ActorScheduler.Build(ActorOrder);
     }
 
     void Update()
     {
         UpdateRuntimeVariables();
+        ActorScheduler.RunUpdate();
     }
 
     void FixedUpdate()
     {
         UpdateMousePosition();
+        ActorScheduler.RunFixedUpdate();
         ApplyCameraSettings();
         ApplySunSettings();
     }
