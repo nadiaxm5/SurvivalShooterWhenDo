@@ -80,18 +80,13 @@ public static class ActorScheduler
 
     public static void RunFixedUpdate()
     {
-        int count = actors.Count;
-        var order = new System.Text.StringBuilder();
+        int count = actors.Count; // snapshot: actors spawned this pass run next iteration
         for (int i = 0; i < count; i++)
         {
             Entry e = actors[i];
             if (e.Behaviour != null && e.Behaviour.isActiveAndEnabled)
-            {
-                order.Append(e.Behaviour.name).Append(" > ");
                 e.Actor.EvalFixedUpdate();
-            }
         }
-        Debug.Log($"[Frame {Time.frameCount}] " + order.ToString());
         Flush();
     }
 
