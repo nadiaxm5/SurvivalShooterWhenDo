@@ -2,23 +2,28 @@
 // Gestiona la ejecución del benchmark, el warm-up, la grabación de métricas
 // y la exportación a CSV.
 //
-// MÉTRICA PRINCIPAL: tiempo real por physics step (ms), medido con Stopwatch.
-// Con FixedUpdate, el FPS del render no es relevante; lo que escala con el número
-// de actores es el tiempo que Unity tarda en procesar cada physics step completo.
+// MÉTRICA PRINCIPAL: tiempo de cómputo real por physics step (ms).
+// El Stopwatch arranca al INICIO de este FixedUpdate (orden -1000, antes de
+// todos los actores) y se detiene al FINAL del FixedUpdate de BenchmarkEnd
+// (orden +1000, después de todos los actores). El intervalo medido es el tiempo
+// real que tardan en ejecutarse todos los FixedUpdate de los actores en ese
+// paso, sin incluir el tiempo de espera hasta el siguiente tick de física.
 //
-// EXECUTION ORDER: este script usa [DefaultExecutionOrder(-1000)] para que su
-// FixedUpdate corra antes que el de todos los actores. No hace falta configurar
-// nada en Project Settings > Script Execution Order.
+// EXECUTION ORDER:
+//   BenchmarkManager : -1000  (primero — arranca el cronómetro)
+//   Actores          :     0  (orden por defecto)
+//   BenchmarkEnd     : +1000  (último — detiene el cronómetro y registra)
 //
 // INSTRUCCIONES:
-// 1. Adjuntar a un GameObject vacío en la escena.
-// 2. Asignar NativeActorPrefab y GameRuleActorPrefab en el Inspector.
-// 3. Activar quitOnFinish en el Inspector.
-// 4. Hacer Build una sola vez y lanzar con run_benchmark.bat.
+// 1. Adjuntar BenchmarkManager a un GameObject vacío en la escena.
+// 2. Adjuntar BenchmarkEnd al MISMO GameObject (o a cualquier otro activo).
+// 3. Asignar NativeActorPrefab y GameRuleActorPrefab en el Inspector.
+// 4. Activar quitOnFinish en el Inspector.
+// 5. Hacer Build una sola vez y lanzar con run_benchmark.bat.
 //    Los parámetros se pasan por línea de comandos:
 //      BenchmarkBuild.exe -mode NativeActor -actorCount 100
 //    Si no se pasan argumentos, se usan los valores del Inspector.
-// 5. Los CSV se guardan en Application.persistentDataPath.
+// 6. Los CSV se guardan en Application.persistentDataPath.
 //    Windows: C:\Users\<usuario>\AppData\LocalLow\<Company>\<Product>\
 
 using System.Collections.Generic;
@@ -57,27 +62,26 @@ public class BenchmarkManager : MonoBehaviour
     private int currentStep = 0;
 
     private bool isDone = false;
-    private bool swStarted = false;
     private List<string> csvLines = new List<string>();
     private string outputPath;
-    private Stopwatch stopwatch = new Stopwatch();
+
+    // El Stopwatch es público para que BenchmarkEnd pueda leerlo.
+    // Se arranca aquí (orden -1000) y se detiene en BenchmarkEnd (orden +1000).
+    public Stopwatch stepwatch = new Stopwatch();
 
     private void Start()
     {
-        // Leer parámetros desde línea de comandos si los hay (sobreescriben el Inspector)
         ParseCommandLineArgs();
 
-        // Desactivar VSync y desbloquear FPS del render (no afecta a FixedUpdate)
         QualitySettings.vSyncCount = 0;
         Application.targetFrameRate = -1;
 
         string filename = $"benchmark_{mode}_{actorCount}actors.csv";
         outputPath = Path.Combine(Application.persistentDataPath, filename);
 
-        // step: número de physics step grabado
-        // stepTimeMs: tiempo real transcurrido desde el inicio del step anterior
-        //             hasta el inicio de este (incluye todos los FixedUpdate de actores)
-        csvLines.Add("step,stepTimeMs,actorCount,version");
+        // stepComputeMs: tiempo de cómputo real de todos los FixedUpdate de
+        // actores en ese paso (medido entre orden -1000 y orden +1000).
+        csvLines.Add("step,stepComputeMs,actorCount,version");
 
         SpawnActors();
 
@@ -90,33 +94,26 @@ public class BenchmarkManager : MonoBehaviour
     {
         if (isDone) return;
 
-        // Medir tiempo desde el inicio del step anterior hasta ahora.
-        // Como este script corre primero (order -1000), en el momento en que
-        // llegamos aquí ya han corrido todos los FixedUpdate de los actores
-        // del step anterior, por lo que el intervalo medido los incluye.
-        float stepTimeMs = 0f;
-        if (swStarted)
-            stepTimeMs = (float)stopwatch.Elapsed.TotalMilliseconds;
-
-        stopwatch.Restart();
-        swStarted = true;
+        // Arrancar el cronómetro al inicio del paso, antes de que corran los actores.
+        stepwatch.Restart();
 
         currentStep++;
 
-        // Fase de warm-up
-        if (currentStep <= warmUpSteps)
-        {
-            if (currentStep == warmUpSteps)
-                UnityEngine.Debug.Log("[Benchmark] Warm-up completado. Iniciando grabacion...");
-            return;
-        }
+        if (currentStep == warmUpSteps)
+            UnityEngine.Debug.Log("[Benchmark] Warm-up completado. Iniciando grabacion...");
+    }
 
-        // Fase de grabacion
-        // InvariantCulture evita que el separador decimal sea coma en locales españoles,
-        // lo que rompería el CSV al producir 5 columnas en vez de 4.
+    // Llamado por BenchmarkEnd al final del mismo paso de física.
+    public void RecordStep(float computeMs)
+    {
+        if (isDone) return;
+        if (currentStep <= warmUpSteps) return;
+
         int recordStep = currentStep - warmUpSteps;
-        string stepTimeFmt = stepTimeMs.ToString("F4", System.Globalization.CultureInfo.InvariantCulture);
-        csvLines.Add($"{recordStep},{stepTimeFmt},{actorCount},{mode}");
+
+        // InvariantCulture evita separador decimal coma en locales españoles.
+        string timeFmt = computeMs.ToString("F4", System.Globalization.CultureInfo.InvariantCulture);
+        csvLines.Add($"{recordStep},{timeFmt},{actorCount},{mode}");
 
         if (recordStep >= recordSteps)
             FinishBenchmark();
@@ -151,7 +148,7 @@ public class BenchmarkManager : MonoBehaviour
     private void FinishBenchmark()
     {
         isDone = true;
-        stopwatch.Stop();
+        stepwatch.Stop();
 
         File.WriteAllLines(outputPath, csvLines, Encoding.UTF8);
 
